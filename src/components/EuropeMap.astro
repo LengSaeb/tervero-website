@@ -1,0 +1,28 @@
+---
+// Static dot map of Europe, computed at build time from Natural Earth data (world-atlas, public domain).
+// EU member states are highlighted, Berlin is marked. No client-side JavaScript.
+import { W, H, dots, berlin } from './europe-dots';
+
+interface Props { class?: string; label?: string }
+const { class: cls, label } = Astro.props;
+
+---
+
+<svg class={cls} viewBox={`0 0 ${W} ${H}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} preserveAspectRatio="xMidYMid meet">
+  <g class="land">{dots.filter((d) => !d.eu).map((d) => <circle cx={d.x} cy={d.y} r="2.1" />)}</g>
+  <g class="eu">{dots.filter((d) => d.eu).map((d) => <circle cx={d.x} cy={d.y} r="2.6" />)}</g>
+  <g class="hub" transform={`translate(${berlin[0]} ${berlin[1]})`}>
+    <circle r="22" class="halo" />
+    <circle r="11" class="ring" />
+    <circle r="5" class="pin" />
+  </g>
+</svg>
+
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  .land circle { fill: var(--map-land, rgba(255, 255, 255, 0.3)); }
+  .eu circle { fill: var(--map-eu, #6f93ff); }
+  .halo { fill: var(--map-pin, #fff); opacity: 0.12; }
+  .ring { fill: none; stroke: var(--map-pin, #fff); stroke-width: 1.5; }
+  .pin { fill: var(--map-pin, #fff); }
+</style>

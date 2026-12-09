@@ -1,7 +1,7 @@
 ---
 // Standard consultancy header: logo left, inline navigation, language switch and CTA right.
 // Below 960px the navigation collapses into a dropdown panel.
-import { t, href, switchLocale, locales, type Locale } from '../i18n';
+import { t, href, switchLocale, locales, serviceKeys, type Locale } from '../i18n';
 import { localeLabel, localeName, site } from '../config';
 
 interface Props { locale: Locale }
@@ -9,7 +9,6 @@ const { locale } = Astro.props;
 const d = t(locale);
 const path = Astro.url.pathname;
 const links = [
-  ['services', d.nav.services],
   ['engagement', d.nav.engagement],
   ['about', d.nav.about],
   ['contact', d.nav.contact],
@@ -23,6 +22,17 @@ const links = [
       <span class="word">{site.brand}</span><span class="zh">{site.brandZh}</span>
     </a>
     <nav class="main" id="site-menu" aria-label="Main">
+      <div class="dd">
+        <a href={href(locale, 'services')} aria-current={path.startsWith(href(locale, 'services')) ? 'page' : undefined}>{d.nav.services}<span class="chev" aria-hidden="true"></span></a>
+        <div class="panel">
+          <div class="panel-in">
+            <a class="ov" href={href(locale, 'services')}><b>{d.cta.servicesShort}</b><small>{d.servicesPage.lead}</small></a>
+            {serviceKeys.map((k, i) => (
+              <a href={href(locale, `services/${k}`)}><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{d.services[k].title}</b><small>{d.services[k].tag}</small></a>
+            ))}
+          </div>
+        </div>
+      </div>
       {links.map(([page, label]) => (
         <a href={href(locale, page)} aria-current={path.startsWith(href(locale, page)) ? 'page' : undefined}>{label}</a>
       ))}
@@ -63,6 +73,17 @@ const links = [
   .main { display: none; }
   .main > a:not(.btn) { text-decoration: none; color: var(--text); font: 500 15px/1 var(--sans); padding: 8px 0; }
   .main > a:not(.btn):hover, .main > a[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+  .dd { position: relative; }
+  .dd > a { text-decoration: none; color: var(--text); font: 500 15px/1 var(--sans); padding: 8px 0; display: inline-flex; align-items: center; gap: 6px; }
+  .dd > a:hover, .dd > a[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+  .chev { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+  .panel { display: none; }
+  .panel-in a { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; text-decoration: none; padding: 16px; border-radius: var(--radius); }
+  .panel-in a:hover { background: var(--paper); }
+  .panel-in .n { grid-row: span 2; font: 600 13px/1.5 var(--sans); color: var(--accent); }
+  .panel-in b { font: 600 15px/1.35 var(--sans); color: var(--ink); }
+  .panel-in small { font-size: 13px; line-height: 1.45; color: var(--mute); margin-top: 4px; }
+  .panel-in .ov { grid-template-columns: minmax(0, 1fr); background: var(--paper); }
   .lang { display: flex; gap: 2px; padding-left: 20px; border-left: 1px solid var(--line); }
   .lang a { font: 500 13px/1 var(--sans); text-decoration: none; color: var(--mute); padding: 8px 6px; border-radius: 4px; }
   .lang a:hover { color: var(--ink); }
@@ -73,7 +94,12 @@ const links = [
   :global(.menu-open) .main { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 72px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 24px; box-shadow: 0 12px 24px rgba(14, 31, 47, 0.08); }
   :global(.menu-open) .main > a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); box-shadow: none; }
   :global(.menu-open) .lang { border: 0; padding: 16px 0; }
+  :global(.menu-open) .dd > a { padding: 14px 0; border-bottom: 1px solid var(--line); box-shadow: none; display: flex; }
+  :global(.menu-open) .chev { display: none; }
   @media (min-width: 960px) {
+    .dd { padding: 24px 0; }
+    .dd:hover .panel, .dd:focus-within .panel { display: block; position: absolute; top: 100%; left: -24px; width: min(860px, 80vw); background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 24px 48px rgba(11, 31, 51, 0.14); padding: 12px; }
+    .panel-in { display: grid; grid-template-columns: 1.1fr repeat(3, minmax(0, 1fr)); gap: 4px; }
     .menu-btn { display: none; }
     .main, :global(.menu-open) .main { display: flex; flex-direction: row; align-items: center; gap: 28px; position: static; padding: 0; border: 0; box-shadow: none; background: none; }
   }

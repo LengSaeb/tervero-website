@@ -29,7 +29,7 @@ const en = {
   },
   retail: {
     intro: 'Bringing a retail brand to Europe starts long before the first store opens: a company has to exist, the right locations have to be found, and taxes and payments have to work correctly in every country. We cover all of it, so you can expand with confidence.',
-    audience: 'Chinese retail, restaurant and consumer brands entering Europe or expanding to new countries and cities.',
+    audience: 'Retail, restaurant and consumer brands entering Europe or expanding to new countries and cities.',
     engagement: 'Entity setup and location studies as fixed-price projects, then ongoing tax and payment compliance as a monthly retainer.',
     rules: 'EU VAT (OSS/IOSS), e-invoicing, KassenSichV (TSE), PSD2, GmbHG, GDPR',
     challenges: [
@@ -52,7 +52,7 @@ const en = {
     modules: [
       { t: 'Legal entity setup', d: 'Choice of legal form, formation with a notary, commercial register entry, trade registration and bank account, coordinated end to end.' },
       { t: 'Tax registration and VAT compliance', d: 'Tax numbers, VAT IDs, OSS/IOSS, e-invoicing and fiscal till requirements, handled with licensed local tax advisors.' },
-      { t: 'Payment service providers (PSP)', d: 'Selection and integration of card acquiring, local payment methods and Chinese wallets, in line with PSD2 and your till and e-commerce systems.' },
+      { t: 'Payment service providers (PSP)', d: 'Selection and integration of card acquiring, local payment methods and international wallets such as Alipay and WeChat Pay, in line with PSD2 and your till and e-commerce systems.' },
       { t: 'Geo-data location analysis', d: 'Footfall, demographics, purchasing power, catchment areas and competitor density for each candidate location.' },
       { t: 'Expansion planning', d: 'A prioritised roll-out of cities and sites, with a business case for each location.' },
       { t: 'Ongoing compliance support', d: 'Deadlines, filings and rule changes tracked as you open new locations and countries.' },
@@ -66,14 +66,14 @@ const en = {
     ],
     cases: ['Lengsaeb Booking'],
     faq: [
-      { q: 'Do you replace lawyers and tax advisors?', a: 'No. Notarial deeds, legal advice and tax returns that require a licence are handled by accredited partners. We coordinate them, prepare everything and keep you informed in Chinese.' },
+      { q: 'Do you replace lawyers and tax advisors?', a: 'No. Notarial deeds, legal advice and tax returns that require a licence are handled by accredited partners. We coordinate them, prepare everything and keep you informed in your language.' },
       { q: 'What data do you use for location analysis?', a: 'Public statistics, map and points-of-interest data, commercial property listings and competitor locations, combined into one view per candidate site. Commercial datasets are added where a project needs them.' },
       { q: 'Which countries do you cover?', a: 'We are based in Berlin and most projects start in Germany. We support expansion into other EU countries and bring in local partners where country-specific rules apply.' },
     ],
   },
   compliance: {
     intro: 'Compliance in the EU is not a one-time certificate. Rules change, products change and authorities check. We keep your products, documents and systems compliant over time, and tell you early what is coming.',
-    audience: 'Chinese manufacturers, brands and software companies that sell products or digital services in the EU.',
+    audience: 'Manufacturers, brands and software companies that sell products or digital services in the EU.',
     engagement: 'Fixed-price assessment and remediation, then a monthly retainer for ongoing compliance.',
     rules: 'GPSR, CRA, AI Act, GDPR, EPR (packaging, WEEE, batteries), CE marking',
     challenges: [

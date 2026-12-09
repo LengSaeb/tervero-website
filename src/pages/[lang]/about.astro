@@ -9,16 +9,22 @@ const d = t(locale);
 
 <Base locale={locale} title={d.about.title} description={d.about.lead}>
   <section class="band page-head">
+    <div class="wrap">
+      <span class="cap">{d.home.aboutCaption}</span>
+      <h1>{d.about.title}</h1>
+      <p class="lead">{d.about.lead}</p>
+    </div>
+  </section>
+  <section class="band">
     <div class="wrap split">
       <div>
-        <h1>{d.about.title}</h1>
-        <p class="lead">{d.about.lead}</p>
+        <h2>{d.home.aboutTitle}</h2>
+        {d.about.paras.map((p) => <p>{p}</p>)}
+        <div class="ctas"><a class="btn primary" href={href(locale, 'contact')}>{d.cta.contact}</a></div>
       </div>
       <div>
-        {d.about.paras.map((p) => <p>{p}</p>)}
-        <h2 style="margin-top:28px">{d.about.factsTitle}</h2>
+        <h3>{d.about.factsTitle}</h3>
         <dl class="facts">{d.about.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <div class="ctas"><a class="btn primary" href={href(locale, 'contact')}>{d.cta.contact}</a></div>
       </div>
     </div>
   </section>

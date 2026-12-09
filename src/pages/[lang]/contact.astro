@@ -12,10 +12,16 @@ const live = site.contactEmail !== '';
 
 <Base locale={locale} title={c.title} description={c.lead}>
   <section class="band page-head">
+    <div class="wrap">
+      <h1>{c.title}</h1>
+      <p class="lead">{c.lead}</p>
+    </div>
+  </section>
+  <section class="band">
     <div class="wrap split">
       <div>
-        <h1>{c.title}</h1>
-        <p class="lead">{c.lead}</p>
+        <h2>{d.home.ctaTitle}</h2>
+        <p>{d.home.ctaText}</p>
         {site.bookingUrl && (
           <div class="card" style="margin-top:24px">
             <h3>{c.bookTitle}</h3>
