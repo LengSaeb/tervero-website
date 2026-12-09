@@ -1,5 +1,6 @@
 ---
-// Minimal header: wordmark left, mark centred, menu button right; the menu is a full-screen dark overlay.
+// Standard consultancy header: logo left, inline navigation, language switch and CTA right.
+// Below 960px the navigation collapses into a dropdown panel.
 import { t, href, switchLocale, locales, type Locale } from '../i18n';
 import { localeLabel, localeName, site } from '../config';
 
@@ -16,42 +17,35 @@ const links = [
 ---
 
 <header class="hdr">
-  <a class="word" href={href(locale)} aria-label={`${site.brand} home`}>{site.brand}<span>{site.brandZh}</span></a>
-  <a class="mark" href={href(locale)} aria-hidden="true" tabindex="-1">
-    <svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1" /><path d="M8 9.5h12M14 9.5v10" stroke="currentColor" stroke-width="1.6" /><circle cx="14" cy="22.5" r="1.6" fill="var(--signal)" stroke="currentColor" stroke-width=".8" /></svg>
-  </a>
-  <button class="menu-btn" type="button" aria-controls="site-menu" aria-expanded="false" data-open={d.nav.menu} data-close={d.nav.close}>
-    <span class="lbl">{d.nav.menu}</span><i aria-hidden="true"></i>
-  </button>
-</header>
-
-<div class="overlay" id="site-menu" hidden>
-  <nav aria-label="Main">
-    {links.map(([page, label], i) => (
-      <a href={href(locale, page)} style={`--i:${i}`} aria-current={path.startsWith(href(locale, page)) ? 'page' : undefined}>{label}</a>
-    ))}
-  </nav>
-  <div class="ov-foot">
-    <a class="btn light" href={href(locale, 'contact')}>{d.cta.book}</a>
-    <div class="lang" role="group" aria-label={d.nav.language}>
-      {locales.map((l) => (
-        <a href={switchLocale(path, l)} hreflang={l} lang={l} title={localeName[l]} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a>
+  <div class="bar">
+    <a class="logo" href={href(locale)} aria-label={`${site.brand} home`}>
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="6" fill="var(--ink)" /><path d="M8 9h16v4h-6v11h-4V13H8z" fill="#fff" /></svg>
+      <span class="word">{site.brand}</span><span class="zh">{site.brandZh}</span>
+    </a>
+    <nav class="main" id="site-menu" aria-label="Main">
+      {links.map(([page, label]) => (
+        <a href={href(locale, page)} aria-current={path.startsWith(href(locale, page)) ? 'page' : undefined}>{label}</a>
       ))}
-    </div>
+      <div class="lang" role="group" aria-label={d.nav.language}>
+        {locales.map((l) => (
+          <a href={switchLocale(path, l)} hreflang={l} lang={l} title={localeName[l]} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a>
+        ))}
+      </div>
+      <a class="btn primary sm" href={href(locale, 'contact')}>{d.cta.book}</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-controls="site-menu" aria-expanded="false" aria-label={d.nav.menu} data-open={d.nav.menu} data-close={d.nav.close}>
+      <i aria-hidden="true"></i>
+    </button>
   </div>
-</div>
+</header>
 
 <script>
   const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
-  const ov = document.querySelector<HTMLElement>('#site-menu');
-  const lbl = btn?.querySelector('.lbl');
   const set = (open: boolean) => {
-    if (!btn || !ov) return;
+    if (!btn) return;
     btn.setAttribute('aria-expanded', String(open));
-    if (lbl) lbl.textContent = (open ? btn.dataset.close : btn.dataset.open) ?? '';
+    btn.setAttribute('aria-label', (open ? btn.dataset.close : btn.dataset.open) ?? '');
     document.documentElement.classList.toggle('menu-open', open);
-    if (open) { ov.hidden = false; requestAnimationFrame(() => ov.classList.add('show')); }
-    else { ov.classList.remove('show'); setTimeout(() => { ov.hidden = true; }, 400); }
   };
   btn?.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
@@ -61,31 +55,27 @@ const links = [
 </script>
 
 <style>
-  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 30; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 16px var(--gutter); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); }
-  .word { justify-self: start; font: 600 14px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--ink); }
-  .word span { margin-left: 8px; letter-spacing: 0.02em; color: var(--mute); font-weight: 400; }
-  .mark { color: var(--ink); display: grid; }
-  .menu-btn { justify-self: end; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; font: 500 13px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
-  .menu-btn i { width: 18px; height: 18px; position: relative; }
-  .menu-btn i::before, .menu-btn i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; transition: transform 0.35s var(--ease); }
-  .menu-btn i::before { transform: translateY(-4px); }
-  .menu-btn i::after { transform: translateY(4px); }
-  :global(.menu-open) .hdr { background: transparent; backdrop-filter: none; }
-  :global(.menu-open) .hdr, :global(.menu-open) .word, :global(.menu-open) .mark, :global(.menu-open) .menu-btn { color: var(--on-night); }
-  :global(.menu-open) .word span { color: #8d989c; }
-  :global(.menu-open) .menu-btn i::before { transform: rotate(45deg); }
-  :global(.menu-open) .menu-btn i::after { transform: rotate(-45deg); }
-  :global(.menu-open) body { overflow: hidden; }
-  .overlay { position: fixed; inset: 0; z-index: 25; background: var(--night); color: var(--on-night); display: flex; flex-direction: column; justify-content: center; padding: 96px var(--gutter) 40px; opacity: 0; transition: opacity 0.4s var(--ease); }
-  .overlay.show { opacity: 1; }
-  .overlay nav { display: flex; flex-direction: column; gap: clamp(8px, 2vh, 20px); margin-left: clamp(0px, 32vw, 520px); }
-  .overlay nav a { font: var(--dw) clamp(40px, 7vw, 72px)/1.1 var(--serif); text-decoration: none; color: var(--on-night); opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), color 0.2s; transition-delay: calc(var(--i) * 60ms + 80ms); }
-  .overlay.show nav a { opacity: 1; transform: none; }
-  .overlay nav a:hover, .overlay nav a[aria-current='page'] { color: var(--signal); }
-  .ov-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin: clamp(32px, 6vh, 64px) 0 0 clamp(0px, 32vw, 520px); }
-  .lang { display: flex; gap: 18px; }
-  .lang a { font: 500 13px/1 var(--sans); letter-spacing: 0.08em; text-decoration: none; color: #8d989c; padding: 10px 0; }
-  .lang a[aria-current='true'] { color: var(--on-night); border-bottom: 1px solid currentColor; }
-  @media (max-width: 600px) { .word span { display: none; } .menu-btn .lbl { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .overlay, .overlay nav a { transition: none; } }
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 30; background: rgba(255, 255, 255, 0.96); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .word { font: 700 17px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; }
+  .zh { font: 400 14px/1 var(--sans); color: var(--mute); padding-left: 10px; border-left: 1px solid var(--line); }
+  .main { display: none; }
+  .main > a:not(.btn) { text-decoration: none; color: var(--text); font: 500 15px/1 var(--sans); padding: 8px 0; }
+  .main > a:not(.btn):hover, .main > a[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+  .lang { display: flex; gap: 2px; padding-left: 20px; border-left: 1px solid var(--line); }
+  .lang a { font: 500 13px/1 var(--sans); text-decoration: none; color: var(--mute); padding: 8px 6px; border-radius: 4px; }
+  .lang a:hover { color: var(--ink); }
+  .lang a[aria-current='true'] { color: var(--ink); background: var(--paper); }
+  .menu-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); cursor: pointer; }
+  .menu-btn i { width: 18px; height: 12px; position: relative; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+  .menu-btn i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -0.75px; background: currentColor; }
+  :global(.menu-open) .main { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 72px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 24px; box-shadow: 0 12px 24px rgba(14, 31, 47, 0.08); }
+  :global(.menu-open) .main > a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); box-shadow: none; }
+  :global(.menu-open) .lang { border: 0; padding: 16px 0; }
+  @media (min-width: 960px) {
+    .menu-btn { display: none; }
+    .main, :global(.menu-open) .main { display: flex; flex-direction: row; align-items: center; gap: 28px; position: static; padding: 0; border: 0; box-shadow: none; background: none; }
+  }
+  @media (max-width: 420px) { .zh { display: none; } }
 </style>

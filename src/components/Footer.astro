@@ -10,49 +10,48 @@ const path = Astro.url.pathname;
 
 <footer class="ftr">
   <div class="wrap top">
-    <div>
-      <p class="tag">{d.home.h1}</p>
-      <div class="ctas"><a class="btn light primary" href={href(locale, 'contact')}>{d.cta.book}</a><a class="btn light" href={href(locale, 'engagement')}>{d.cta.engagement}</a></div>
+    <div class="brand">
+      <span class="logo">{site.brand}<span>{site.brandZh}</span></span>
+      <p>{d.footer.tagline}</p>
+      <p class="loc">{site.legalName} · {site.city}</p>
     </div>
-    <div class="cols">
-      <nav aria-label={d.nav.services}>
-        <span class="cap">{d.nav.services}</span>
-        {(['compliance', 'fde', 'ai'] as const).map((k) => <a href={`${href(locale, 'services')}#${k}`}>{d.services[k].title}</a>)}
-      </nav>
-      <nav aria-label={site.brand}>
-        <span class="cap">{site.brand}</span>
-        <a href={href(locale, 'engagement')}>{d.nav.engagement}</a>
-        <a href={href(locale, 'about')}>{d.nav.about}</a>
-        <a href={href(locale, 'contact')}>{d.nav.contact}</a>
-      </nav>
-      <nav aria-label={d.legal.heading}>
-        <span class="cap">{d.legal.heading}</span>
-        <a href={href(locale, 'impressum')}>{d.legal.impressum}</a>
-        <a href={href(locale, 'privacy')}>{d.legal.privacy}</a>
-      </nav>
-    </div>
+    <nav aria-label={d.nav.services}>
+      <span class="h">{d.nav.services}</span>
+      {(['retail', 'compliance', 'ai'] as const).map((k) => <a href={`${href(locale, 'services')}#${k}`}>{d.services[k].title}</a>)}
+    </nav>
+    <nav aria-label={site.brand}>
+      <span class="h">{site.brand}</span>
+      <a href={href(locale, 'engagement')}>{d.nav.engagement}</a>
+      <a href={href(locale, 'about')}>{d.nav.about}</a>
+      <a href={href(locale, 'contact')}>{d.nav.contact}</a>
+    </nav>
+    <nav aria-label={d.legal.heading}>
+      <span class="h">{d.legal.heading}</span>
+      <a href={href(locale, 'impressum')}>{d.legal.impressum}</a>
+      <a href={href(locale, 'privacy')}>{d.legal.privacy}</a>
+    </nav>
   </div>
   <div class="wrap base">
     <span>© {year} {site.legalName}</span>
     <span class="langs">{locales.map((l) => <a href={switchLocale(path, l)} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a>)}</span>
   </div>
-  <div class="giant" aria-hidden="true">TERVERO</div>
 </footer>
 
 <style>
-  .ftr { background: var(--night); color: var(--on-night); padding: clamp(80px, 12vw, 140px) var(--gutter) 0; overflow: hidden; position: relative; }
-  .top { display: grid; gap: 56px; grid-template-columns: minmax(0, 1fr); }
-  .tag { font: var(--dw) clamp(30px, 4vw, 48px)/1.12 var(--serif); max-width: 14em; margin: 0; text-wrap: balance; }
-  :global(:lang(zh)) .tag { word-break: keep-all; }
-  .cols { display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); }
-  .cap { color: #8d989c; }
-  nav { display: flex; flex-direction: column; gap: 4px; }
-  nav a { color: var(--on-night); text-decoration: none; padding: 6px 0; font-size: 16px; }
-  nav a:hover { color: var(--signal); }
-  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 80px; padding: 24px 0; border-top: 1px solid #24363f; font: 500 12px/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: #8d989c; }
+  .ftr { background: #0a1724; color: var(--on-night); padding: clamp(56px, 7vw, 80px) var(--gutter) 0; border-top: 1px solid #1c2d3d; }
+  .top { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+  .logo { display: block; font: 700 17px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
+  .logo span { margin-left: 10px; letter-spacing: 0; font-weight: 400; font-size: 14px; color: var(--night-mute); }
+  .brand p { font-size: 15px; color: var(--night-mute); max-width: 30em; }
+  .brand .loc { font-size: 14px; }
+  .h { display: block; font: 600 13px/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: #fff; margin-bottom: 12px; }
+  nav { display: flex; flex-direction: column; gap: 2px; }
+  nav a { color: var(--night-mute); text-decoration: none; padding: 5px 0; font-size: 15px; }
+  nav a:hover { color: #fff; }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding: 22px 0; border-top: 1px solid #1c2d3d; font-size: 13px; color: var(--night-mute); }
   .langs { display: flex; gap: 16px; }
-  .langs a { color: #8d989c; text-decoration: none; }
-  .langs a[aria-current='true'] { color: var(--on-night); }
-  .giant { font: 300 clamp(80px, 22vw, 340px)/0.8 var(--serif); letter-spacing: -0.02em; color: #14262f; text-align: center; margin: 24px 0 -0.12em; user-select: none; white-space: nowrap; }
-  @media (min-width: 900px) { .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+  .langs a { color: var(--night-mute); text-decoration: none; }
+  .langs a[aria-current='true'] { color: #fff; }
+  @media (min-width: 720px) { .top { grid-template-columns: repeat(3, minmax(0, 1fr)); } .brand { grid-column: 1 / -1; } }
+  @media (min-width: 1024px) { .top { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); } .brand { grid-column: auto; } }
 </style>
