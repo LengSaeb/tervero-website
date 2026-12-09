@@ -48,7 +48,7 @@ Live project: Vercel team **Novawerk**, project `tervero-website`. Every push to
 
 1. In Vercel, "Add New Project" and import `LengSaeb/tervero-website`.
 2. Keep the detected "Astro" preset. Build command `npm run build`, output `dist`.
-3. Optional: set `SITE_URL` (e.g. `https://tervero-website.vercel.app`) so canonical and hreflang URLs use the final domain.
+3. The site URL defaults to `https://tervero.io` (canonical, hreflang, og:url). Set `SITE_URL` only to override it.
 
 ## Before going public
 
