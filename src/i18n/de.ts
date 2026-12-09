@@ -28,7 +28,7 @@ const de: Dictionary = {
   home: {
     h1: 'Ihr Team in Europa für Betrieb, Compliance und KI.',
     caption: 'Beratung und Umsetzung für chinesische Unternehmen in der EU',
-    lead: 'Wir unterstützen chinesische Handels- und Technologieunternehmen dabei, ihr Geschäft in Europa aufzubauen und zu betreiben: Wir richten Filialen und Systeme ein, halten Sie bei sich ändernden EU-Regeln konform und bringen KI in Ihren Arbeitsalltag.',
+    lead: 'Wir unterstützen chinesische Unternehmen dabei, ihr Geschäft in Europa aufzubauen und zu betreiben: Wir gründen Ihre Gesellschaft, finden die richtigen Standorte, halten Steuern, Zahlungen und EU-Compliance in Ordnung und bringen KI in Ihren Arbeitsalltag.',
     servicesPanel: 'Unsere Schwerpunkte',
     proof: ['Sitz in Berlin', 'Chinesisch, Englisch, Deutsch', 'Berater und Ingenieure in einem Team', 'Umfang und Preis schriftlich vereinbart'],
     servicesCaption: 'Leistungen',
@@ -53,10 +53,10 @@ const de: Dictionary = {
   services: {
     retail: {
       title: 'Retail-Betrieb und Rollout',
-      tag: 'Filialen, Systeme, Tagesgeschäft',
-      short: 'Wir bauen das operative Rückgrat für Handel, Gastronomie und Freizeitanlagen in Europa auf und betreiben es: Kassen- und Buchungssysteme, Filial-Rollout, Integrationen und Tagesgeschäft, im Einklang mit lokalen Vorgaben wie der deutschen Kassensicherungsverordnung.',
-      advise: ['Betriebsmodell und Markteintritt in Europa', 'Systemlandschaft: Kasse, Buchung, Zahlung, ERP', 'Rollout-Plan für Filialen und Standorte'],
-      deliver: ['Kassen- und Buchungssysteme eingerichtet und integriert', 'Kassen-Compliance (TSE, DSFinV-K) und Meldungen', 'Rollout von Filialen und Standorten, Einarbeitung der Mitarbeitenden', 'Betriebsunterstützung im Tagesgeschäft durch unsere Ingenieure'],
+      tag: 'Gesellschaft, Standorte, Steuern, Zahlungen',
+      short: 'Wir bringen Ihre Handelsmarke nach Europa: Gründung der Gesellschaft, Standortwahl und Expansion auf Basis von Geodaten sowie Steuer- und Zahlungs-Compliance (PSP) in allen EU-Ländern.',
+      advise: ['Markteintritt und Gesellschaftsstruktur in Europa', 'Standortstrategie auf Basis von Geo- und Marktdaten', 'Steuer- und Zahlungskonzept für EU-Länder (USt, OSS, PSP)'],
+      deliver: ['Gesellschaft gegründet, eingetragen und geschäftsbereit', 'Standort-Shortlist mit Einzugsgebiets- und Wettbewerbsanalyse', 'USt-Registrierungen, Meldungen und Kassen-Compliance', 'Zahlungsdienstleister (PSP) ausgewählt und angebunden'],
     },
     compliance: {
       title: 'Laufende Compliance',
