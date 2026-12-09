@@ -16,7 +16,7 @@ const e = d.engagement;
     </div>
   </section>
   {e.models.map((m, i) => (
-    <section class:list={['band', { paper: i % 2 === 0 }]}>
+    <section class:list={['band', { paper: i % 2 === 1 }]}>
       <div class="wrap split">
         <div>
           <h2>{m.t}</h2>
@@ -31,7 +31,7 @@ const e = d.engagement;
   ))}
   <section class="band">
     <div class="wrap">
-      <h2>{d.home.stepsTitle}</h2>
+      <h2>{d.home.engageTitle}</h2>
       <ol class="steps">{d.steps.map((s) => <li><b>{s.t}</b><span>{s.d}</span></li>)}</ol>
       <div class="ctas"><a class="btn primary" href={href(locale, 'contact')}>{d.cta.book}</a></div>
     </div>
