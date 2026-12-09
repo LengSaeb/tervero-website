@@ -32,7 +32,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     </div>
   </section>
 
-  <ul class="wrap proof">{h.proof.map((p) => <li>{p}</li>)}</ul>
+  <section class="proof-band"><ul class="wrap proof">{h.proof.map((p) => <li>{p}</li>)}</ul></section>
 
   <section class="band paper" id="services">
     <div class="wrap">
@@ -153,7 +153,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .pillars small { display: block; font-size: 14px; color: #9fb0c4; margin-top: 4px; }
   .pillars .go { color: #8fb0ff; transition: transform 0.15s; }
   .pillars a:hover .go { transform: translateX(4px); }
-  .proof { list-style: none; padding: 26px var(--gutter); margin: 0 auto; display: grid; gap: 12px 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--line); box-sizing: content-box; }
+  .proof-band { padding: 0 var(--gutter); border-bottom: 1px solid var(--line); }
+  .proof { list-style: none; padding: 26px 0; margin: 0 auto; display: grid; gap: 12px 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proof li { font: 500 15px/1.4 var(--sans); color: var(--ink); display: flex; gap: 10px; align-items: baseline; }
   .proof li::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); transform: translateY(-1px); }
 
