@@ -1,6 +1,9 @@
 import en from './en';
 import zh from './zh';
 import de from './de';
+import detailsEn from './details/en';
+import detailsZh from './details/zh';
+import detailsDe from './details/de';
 import { locales, defaultLocale, type Locale } from '../config';
 
 export const dictionaries = { en, zh, de } as const;
@@ -8,6 +11,17 @@ export const dictionaries = { en, zh, de } as const;
 export function t(locale: Locale) {
   return dictionaries[locale];
 }
+
+const detailDictionaries = { en: detailsEn, zh: detailsZh, de: detailsDe } as const;
+
+/** Content of the service detail pages. */
+export function details(locale: Locale) {
+  return detailDictionaries[locale];
+}
+
+/** The three core services, in display order. Each has a page at /<lang>/services/<key>/. */
+export const serviceKeys = ['retail', 'compliance', 'ai'] as const;
+export type ServiceKey = (typeof serviceKeys)[number];
 
 export function isLocale(value: string | undefined): value is Locale {
   return !!value && (locales as readonly string[]).includes(value);

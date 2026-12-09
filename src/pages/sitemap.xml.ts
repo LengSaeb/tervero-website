@@ -3,7 +3,7 @@ import { locales, href } from '../i18n';
 import { htmlLang } from '../config';
 
 // Every localized page, with hreflang alternates. Keep in sync with src/pages/[lang]/.
-const pages = ['', 'services', 'engagement', 'about', 'contact', 'impressum', 'privacy'];
+const pages = ['', 'services', 'services/retail', 'services/compliance', 'services/ai', 'engagement', 'about', 'contact', 'impressum', 'privacy'];
 
 export const GET: APIRoute = ({ site }) => {
   const abs = (p: string) => new URL(p, site).href;

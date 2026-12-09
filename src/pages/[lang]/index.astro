@@ -26,7 +26,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
         <span class="panel-title">{h.servicesPanel}</span>
         <ol>
           {order.map((k, i) => (
-            <li><a href={`${href(locale, 'services')}#${k}`}><span class="n">{num(i)}</span><span><b>{d.services[k].title}</b><small>{d.services[k].tag}</small></span></a></li>
+            <li><a href={href(locale, `services/${k}`)}><span class="n">{num(i)}</span><span><b>{d.services[k].title}</b><small>{d.services[k].tag}</small></span></a></li>
           ))}
         </ol>
       </aside>
@@ -50,7 +50,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
               <h3>{s.title}</h3>
               <p>{s.short}</p>
               <ul>{s.deliver.map((x) => <li>{x}</li>)}</ul>
-              <a class="arrow" href={`${href(locale, 'services')}#${k}`}>{d.cta.more}</a>
+              <a class="arrow" href={href(locale, `services/${k}`)}>{d.cta.more}</a>
             </article>
           );
         })}

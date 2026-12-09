@@ -1,0 +1,220 @@
+---
+// Detail page for one core service, structured like a consultancy service page:
+// intro and key facts, challenge, regulatory context, approach, offer, deliverables, work, FAQ, CTA.
+import Base from '../../../layouts/Base.astro';
+import { t, details, href, locales, serviceKeys, type Locale, type ServiceKey } from '../../../i18n';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) => serviceKeys.map((service) => ({ params: { lang, service } })));
+}
+
+const locale = Astro.params.lang as Locale;
+const key = Astro.params.service as ServiceKey;
+const d = t(locale);
+const x = details(locale);
+const L = x.labels;
+const s = d.services[key];
+const c = x[key];
+const idx = serviceKeys.indexOf(key);
+const num = (i: number) => String(i + 1).padStart(2, '0');
+const cases = c.cases.map((name) => d.work.items.find((w) => w.name === name)).filter((w) => !!w);
+const others = serviceKeys.filter((k) => k !== key);
+---
+
+<Base locale={locale} title={s.title} description={c.intro}>
+  <section class="band page-head d-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={href(locale)}>Tervero</a><span aria-hidden="true">/</span><a href={href(locale, 'services')}>{L.breadcrumb}</a><span aria-hidden="true">/</span><span aria-current="page">{s.title}</span>
+      </nav>
+      <div class="head-grid">
+        <div>
+          <span class="cap">{num(idx)} · {s.tag}</span>
+          <h1>{s.title}</h1>
+          <p class="lead">{c.intro}</p>
+          <div class="ctas">
+            <a class="btn primary" href={href(locale, 'contact')}>{d.cta.book}</a>
+            <a class="btn" href="#offer">{L.modulesTitle.replace(/[.。]$/, '')}</a>
+          </div>
+        </div>
+        <aside class="glance" aria-label={L.glance}>
+          <span class="g-title">{L.glance}</span>
+          <dl>
+            <div><dt>{L.audience}</dt><dd>{c.audience}</dd></div>
+            <div><dt>{L.engagement}</dt><dd>{c.engagement}</dd></div>
+            <div><dt>{L.rules}</dt><dd>{c.rules}</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="s-head"><span class="cap">{L.challengeCaption}</span><h2>{L.challengeTitle}</h2></div>
+      <div class="cols3">
+        {c.challenges.map((ch, i) => (<div class="ch"><span class="n">{num(i)}</span><h3>{ch.t}</h3><p>{ch.d}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap split">
+      <div><span class="cap">{L.contextCaption}</span><h2>{L.contextTitle}</h2></div>
+      <dl class="ctx">{c.context.map((r) => <div><dt>{r.t}</dt><dd>{r.d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="s-head"><span class="cap">{L.approachCaption}</span><h2>{L.approachTitle}</h2></div>
+      <ol class="steps">{c.approach.map((a) => <li><b>{a.t}</b><span>{a.d}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="band paper" id="offer">
+    <div class="wrap">
+      <div class="s-head"><span class="cap">{L.modulesCaption}</span><h2>{L.modulesTitle}</h2></div>
+      <div class="mods">
+        {c.modules.map((m) => (<article><h3>{m.t}</h3><p>{m.d}</p></article>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div><span class="cap">{L.deliverablesCaption}</span><h2>{L.deliverablesTitle}</h2></div>
+      <ul class="checks">{c.deliverables.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="band paper">
+      <div class="wrap">
+        <div class="s-head"><span class="cap">{L.casesCaption}</span><h2>{L.casesTitle}</h2></div>
+        <div class="cases">
+          {cases.map((w) => (
+            <article class="case">
+              <div class="case-top">
+                {w.logo && <img class="logo" src={w.logo} alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" />}
+                <span class="kind">{w.kind}</span>
+              </div>
+              <h3>{w.name}</h3>
+              <p>{w.d}</p>
+              {w.url && <a class="arrow" href={w.url} target="_blank" rel="noopener">{w.url.replace(/^https?:\/\//, '')}</a>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band">
+    <div class="wrap split">
+      <div><span class="cap">{L.faqCaption}</span><h2>{L.faqTitle}</h2></div>
+      <div class="faq">
+        {c.faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band talk">
+    <div class="wrap t-grid">
+      <div><h2>{L.ctaTitle}</h2><p class="lead">{L.ctaText}</p></div>
+      <div class="ctas"><a class="btn light primary" href={href(locale, 'contact')}>{d.cta.book}</a></div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap">
+      <h2 class="o-title">{L.otherTitle}</h2>
+      <div class="others">
+        {others.map((k) => (
+          <a class="other" href={href(locale, `services/${k}`)}>
+            <span class="n">{num(serviceKeys.indexOf(k))}</span>
+            <span><b>{d.services[k].title}</b><small>{d.services[k].short}</small></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .d-head { padding-bottom: clamp(56px, 7vw, 88px); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--mute); margin-bottom: clamp(28px, 4vw, 44px); }
+  .crumbs a { color: var(--mute); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs [aria-current] { color: var(--ink); }
+  .head-grid { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .d-head h1 { max-width: 16em; }
+  .glance { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 8px 24px 12px; }
+  .g-title { display: block; padding: 16px 0 12px; font: 600 13px/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--line); }
+  .glance dl { margin: 0; }
+  .glance dl div { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .glance dl div:last-child { border-bottom: 0; }
+  .glance dt { font: 600 14px/1.4 var(--sans); color: var(--ink); margin-bottom: 4px; }
+  .glance dd { margin: 0; font-size: 15px; color: var(--text); }
+
+  .n { display: block; font: 600 14px/1 var(--sans); color: var(--accent); margin-bottom: 16px; }
+  .cols3 { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+  .ch { border-top: 2px solid var(--ink); padding-top: 20px; }
+  .ch p { font-size: 16px; margin: 0; }
+
+  .ctx { margin: 0; border-top: 1px solid var(--ink); }
+  .ctx div { display: grid; gap: 6px 24px; grid-template-columns: minmax(0, 1fr); padding: 18px 0; border-bottom: 1px solid var(--hair); }
+  .ctx dt { font: var(--hw) 17px/1.4 var(--sans); color: var(--ink); }
+  .ctx dd { margin: 0; font-size: 16px; }
+
+  .mods { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  .mods article { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .mods article::before { content: ''; display: block; width: 28px; height: 3px; background: var(--accent); margin-bottom: 20px; }
+  .mods p { font-size: 16px; margin: 0; }
+
+  .checks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .checks li { position: relative; padding: 16px 0 16px 32px; border-bottom: 1px solid var(--line); color: var(--ink); }
+  .checks li::before { content: '✓'; position: absolute; left: 4px; top: 16px; color: var(--accent); font-weight: 700; }
+
+  .cases { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  .case { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; }
+  .case-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+  .case .logo { width: 40px; height: 40px; object-fit: contain; }
+  .kind { font: 500 12px/1.4 var(--sans); letter-spacing: 0.04em; color: var(--mute); background: var(--paper); border-radius: 999px; padding: 6px 10px; text-align: right; }
+  .case p { font-size: 15px; }
+  .case .arrow { margin-top: auto; font-size: 14px; }
+
+  .faq { border-top: 1px solid var(--ink); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 20px 0; font: var(--hw) 17px/1.4 var(--sans); color: var(--ink); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; flex: none; font-size: 22px; line-height: 1; color: var(--accent); }
+  .faq details[open] summary::after { content: '−'; }
+  .faq details p { margin: 0 0 20px; font-size: 16px; }
+
+  .talk { background: var(--night); color: var(--on-night); }
+  .talk h2 { color: #fff; }
+  .talk .lead { color: var(--night-mute); }
+  .t-grid { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-items: end; }
+  .t-grid .ctas { margin-top: 0; }
+
+  .o-title { font-size: 24px; margin-bottom: 24px; }
+  .others { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .other { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 8px 12px; align-items: start; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; transition: border-color 0.15s; }
+  .other:hover { border-color: var(--accent); }
+  .other .n { margin: 3px 0 0; }
+  .other b { display: block; font: var(--hw) 19px/1.3 var(--sans); color: var(--ink); margin-bottom: 6px; }
+  .other small { display: block; font-size: 15px; color: var(--mute); }
+  .go { color: var(--accent); font-size: 20px; }
+
+  @media (min-width: 720px) {
+    .ctx div { grid-template-columns: minmax(0, 12em) minmax(0, 1fr); }
+    .mods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 960px) {
+    .head-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); }
+    .cols3, .mods, .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .t-grid { grid-template-columns: minmax(0, 1.4fr) auto; }
+  }
+</style>
