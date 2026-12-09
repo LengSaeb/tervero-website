@@ -29,7 +29,7 @@ const en = {
   home: {
     h1: 'Your operations, compliance and AI team in Europe.',
     caption: 'Consulting and delivery for Chinese companies in the EU',
-    lead: 'We help Chinese retail and technology companies launch and run their business in Europe: we set up stores and systems, keep you compliant as EU rules change, and put AI to work in your daily operations.',
+    lead: 'We help Chinese companies launch and run their business in Europe: we set up your company, find the right locations, keep tax, payments and EU compliance in order as rules change, and put AI to work in your daily operations.',
     servicesPanel: 'What we do',
     proof: ['Based in Berlin', 'Chinese, English and German', 'Consultants and engineers in one team', 'Scope and price agreed in writing'],
     servicesCaption: 'Services',
@@ -54,10 +54,10 @@ const en = {
   services: {
     retail: {
       title: 'Retail business operation & deployment',
-      tag: 'Stores, systems and daily operations',
-      short: 'We set up and run the operational backbone of retail, restaurant and leisure businesses in Europe: point-of-sale and booking systems, store rollout, integrations and day-to-day operations, in line with local rules such as German till law.',
-      advise: ['Operating model and market entry in Europe', 'System landscape: POS, booking, payments, ERP', 'Rollout plan for stores and locations'],
-      deliver: ['POS and booking systems set up and integrated', 'Till compliance (TSE, DSFinV-K) and fiscal reporting', 'Store and location rollout, staff onboarding', 'Day-to-day operations support from our engineers'],
+      tag: 'Entity, locations, tax and payments',
+      short: 'We take your retail brand into Europe: setting up the legal entity, choosing and expanding locations based on geographic data, and keeping tax and payments (PSP) compliant across EU countries.',
+      advise: ['Market entry and entity structure in Europe', 'Location strategy based on geographic and market data', 'Tax and payment set-up across EU countries (VAT, OSS, PSP)'],
+      deliver: ['Legal entity set up, registered and ready to trade', 'Location shortlist with catchment and competitor analysis', 'VAT registrations, filings and fiscal till compliance', 'Payment service providers selected and integrated'],
     },
     compliance: {
       title: 'Ongoing compliance',
