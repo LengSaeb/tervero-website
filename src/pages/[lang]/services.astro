@@ -24,6 +24,7 @@ const order = ['retail', 'compliance', 'ai'] as const;
             <span class="num">0{i + 1}</span>
             <h2>{s.title}</h2>
             <p class="lead">{s.short}</p>
+            <a class="arrow" href={href(locale, `services/${key}`)}>{d.cta.more}</a>
           </div>
           <div class="cols">
             <div><h3>{d.servicesPage.advise}</h3><ul class="list">{s.advise.map((item) => <li>{item}</li>)}</ul></div>
