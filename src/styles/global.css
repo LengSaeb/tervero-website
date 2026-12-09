@@ -24,8 +24,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+html { overflow-x: hidden; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); overflow-x: hidden; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 :lang(zh-CN) body, html:lang(zh-CN) { line-height: 1.75; }
 :lang(de) { hyphens: auto; }
 /* Noto Sans SC ships 400/500 only */
@@ -96,6 +96,10 @@ p { margin: 0 0 14px; max-width: 64ch; }
 .facts div { display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .facts dt { font: 500 14px/1.6 var(--sans); color: var(--mute); }
 .facts dd { margin: 0; color: var(--ink); }
+.facts dt, .facts dd { overflow-wrap: anywhere; }
+@media (max-width: 479px) { .facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+/* long words (legal names, German compounds) must never widen the page */
+p, li, dd, h1, h2, h3, small, b { overflow-wrap: break-word; }
 
 /* lists on service pages */
 .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
