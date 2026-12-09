@@ -143,10 +143,10 @@ const others = serviceKeys.filter((k) => k !== key);
 
 <style>
   .d-head { padding-bottom: clamp(56px, 7vw, 88px); }
-  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--mute); margin-bottom: clamp(28px, 4vw, 44px); }
-  .crumbs a { color: var(--mute); text-decoration: none; }
-  .crumbs a:hover { color: var(--accent); }
-  .crumbs [aria-current] { color: var(--ink); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #8b9bb0; margin-bottom: clamp(28px, 4vw, 44px); }
+  .page-head .crumbs a { color: #9fb0c4; text-decoration: none; }
+  .page-head .crumbs a:hover { color: #fff; }
+  .crumbs [aria-current] { color: #fff; }
   .head-grid { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); align-items: start; }
   .d-head h1 { max-width: 16em; }
   .glance { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 8px 24px 12px; }

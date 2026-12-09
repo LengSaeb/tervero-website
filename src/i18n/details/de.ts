@@ -27,7 +27,7 @@ const de: ServiceDetails = {
   },
   retail: {
     intro: 'Der Weg einer Handelsmarke nach Europa beginnt lange vor der ersten Eröffnung: Eine Gesellschaft muss gegründet, die richtigen Standorte gefunden und Steuern und Zahlungen in jedem Land korrekt abgewickelt werden. Wir übernehmen all das, damit Sie mit Sicherheit expandieren.',
-    audience: 'Chinesische Handels-, Gastronomie- und Konsumgütermarken, die nach Europa kommen oder in neue Länder und Städte expandieren.',
+    audience: 'Handels-, Gastronomie- und Konsumgütermarken, die nach Europa kommen oder in neue Länder und Städte expandieren.',
     engagement: 'Gründung und Standortstudien als Festpreisprojekte, danach laufende Steuer- und Zahlungs-Compliance als monatliche Pauschale.',
     rules: 'EU-Umsatzsteuer (OSS/IOSS), E-Rechnung, KassenSichV (TSE), PSD2, GmbHG, DSGVO',
     challenges: [
@@ -50,7 +50,7 @@ const de: ServiceDetails = {
     modules: [
       { t: 'Gründung der Gesellschaft', d: 'Wahl der Rechtsform, notarielle Gründung, Handelsregistereintrag, Gewerbeanmeldung und Bankkonto, durchgehend koordiniert.' },
       { t: 'Steuerliche Registrierung und USt-Compliance', d: 'Steuernummern, USt-IdNr., OSS/IOSS, E-Rechnung und Kassenvorgaben, gemeinsam mit zugelassenen Steuerberatern vor Ort.' },
-      { t: 'Zahlungsdienstleister (PSP)', d: 'Auswahl und Anbindung von Kartenakzeptanz, lokalen Zahlarten und chinesischen Wallets, PSD2-konform und integriert mit Kasse und E-Commerce.' },
+      { t: 'Zahlungsdienstleister (PSP)', d: 'Auswahl und Anbindung von Kartenakzeptanz, lokalen Zahlarten und internationalen Wallets wie Alipay und WeChat Pay, PSD2-konform und integriert mit Kasse und E-Commerce.' },
       { t: 'Geodatenbasierte Standortanalyse', d: 'Frequenz, Demografie, Kaufkraft, Einzugsgebiet und Wettbewerbsdichte für jeden möglichen Standort.' },
       { t: 'Expansionsplanung', d: 'Priorisierter Rollout von Städten und Standorten, mit Business Case für jeden Standort.' },
       { t: 'Laufende Compliance-Begleitung', d: 'Fristen, Meldungen und Regeländerungen im Blick, während Sie neue Standorte und Länder eröffnen.' },
@@ -64,14 +64,14 @@ const de: ServiceDetails = {
     ],
     cases: ['Lengsaeb Booking'],
     faq: [
-      { q: 'Ersetzen Sie Anwälte und Steuerberater?', a: 'Nein. Notarielle Urkunden, Rechtsberatung und erlaubnispflichtige Steuererklärungen übernehmen akkreditierte Partner. Wir koordinieren sie, bereiten alles vor und halten Sie auf Chinesisch auf dem Laufenden.' },
+      { q: 'Ersetzen Sie Anwälte und Steuerberater?', a: 'Nein. Notarielle Urkunden, Rechtsberatung und erlaubnispflichtige Steuererklärungen übernehmen akkreditierte Partner. Wir koordinieren sie, bereiten alles vor und halten Sie in Ihrer Sprache auf dem Laufenden.' },
       { q: 'Welche Daten nutzen Sie für die Standortanalyse?', a: 'Öffentliche Statistiken, Karten- und POI-Daten, Gewerbeimmobilienangebote und Wettbewerberstandorte, zusammengeführt in einer Sicht je Standort. Kommerzielle Datensätze kommen hinzu, wenn ein Projekt sie braucht.' },
       { q: 'Welche Länder decken Sie ab?', a: 'Wir sitzen in Berlin, und die meisten Projekte beginnen in Deutschland. Wir begleiten die Expansion in weitere EU-Länder und ziehen lokale Partner hinzu, wo landesspezifische Regeln gelten.' },
     ],
   },
   compliance: {
     intro: 'Compliance in der EU ist kein einmaliges Zertifikat. Regeln ändern sich, Produkte ändern sich, und Behörden prüfen. Wir halten Ihre Produkte, Unterlagen und Systeme dauerhaft konform und sagen Ihnen früh, was kommt.',
-    audience: 'Chinesische Hersteller, Marken und Softwareunternehmen, die in der EU Produkte oder digitale Dienste anbieten.',
+    audience: 'Hersteller, Marken und Softwareunternehmen, die in der EU Produkte oder digitale Dienste anbieten.',
     engagement: 'Analyse und Umsetzung zum Festpreis, danach monatliche Pauschale für die laufende Compliance.',
     rules: 'GPSR, CRA, AI Act, DSGVO, EPR (Verpackung, WEEE, Batterien), CE-Kennzeichnung',
     challenges: [

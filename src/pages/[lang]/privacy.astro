@@ -12,8 +12,12 @@ const d = t(locale);
 
 <Base locale={locale} title={d.legal.privacy}>
   <section class="band page-head">
-    <div class="wrap prose" lang="de">
+    <div class="wrap" lang="de">
       <h1>Datenschutzerklärung</h1>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap prose" lang="de">
       <p class="notice" lang={locale === 'zh' ? 'zh-CN' : locale}>{d.legal.draft} {locale !== 'de' && d.legal.germanBinding}</p>
       <h2>1. Verantwortlicher</h2>
       <p>{site.legalName}, {site.city}. Kontaktdaten siehe Impressum.</p>

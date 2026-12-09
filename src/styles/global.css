@@ -4,12 +4,13 @@
 :root {
   --bg: #ffffff;
   --paper: #f4f6f8;
-  --ink: #0e1f2f;
+  --ink: #0b1f33;
   --text: #2b3a48;
   --mute: #5b6877;
   --line: #e2e6eb;
   --hair: #c8cfd7;
-  --night: #0e1f2f;
+  --night: #0a1e36;
+  --night-2: #0f2a4a;
   --on-night: #e9edf2;
   --night-mute: #9aa8b6;
   --accent: #1f4fd1;
@@ -17,6 +18,7 @@
   --radius: 6px;
   --max: 1200px;
   --gutter: max(5vw, 20px);
+  --serif: 'Source Serif 4 Variable', 'Noto Sans SC', Georgia, 'Times New Roman', serif;
   --sans: 'Inter Variable', 'Noto Sans SC', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --hw: 600;
 }
@@ -30,16 +32,19 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(
 :lang(zh) { --hw: 500; }
 img { max-width: 100%; height: auto; }
 a { color: inherit; }
-h1, h2, h3 { font-family: var(--sans); font-weight: var(--hw); color: var(--ink); letter-spacing: -0.02em; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--sans); font-weight: var(--hw); color: var(--ink); letter-spacing: -0.015em; line-height: 1.15; margin: 0; text-wrap: balance; }
+/* display headings: editorial serif for Latin scripts, as on PwC and McKinsey; Chinese stays sans */
+h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; }
+:lang(zh) h1, :lang(zh) h2 { font-family: var(--sans); font-weight: 500; }
 :lang(zh) h1, :lang(zh) h2, :lang(zh) h3 { letter-spacing: 0; }
-h1 { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.08; }
-h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 16px; }
+h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.06; }
+h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; margin-bottom: 16px; }
 h3 { font-size: clamp(19px, 1.6vw, 22px); margin-bottom: 8px; letter-spacing: -0.01em; }
 p { margin: 0 0 14px; max-width: 64ch; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .wrap { max-width: var(--max); margin: 0 auto; }
-.band { padding: clamp(64px, 9vw, 112px) var(--gutter); }
+.band { padding: clamp(72px, 10vw, 128px) var(--gutter); }
 .band.paper { background: var(--paper); }
 .band.rule { border-top: 1px solid var(--line); }
 .lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--text); max-width: 60ch; margin-top: 16px; }
@@ -109,7 +114,11 @@ p { margin: 0 0 14px; max-width: 64ch; }
 .prose h3 { margin-top: 24px; }
 
 /* page header used by inner pages */
-.page-head { padding-top: clamp(128px, 14vw, 176px); background: var(--paper); border-bottom: 1px solid var(--line); }
+.page-head { padding-top: clamp(150px, 15vw, 200px); background: var(--night); color: var(--on-night); }
+.page-head h1, .page-head h2 { color: #fff; }
+.page-head .lead, .page-head p { color: #c3cedb; }
+.page-head .cap { color: #8fb0ff; }
+.page-head a:not(.btn) { color: #fff; }
 
 @media (min-width: 720px) {
   .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }

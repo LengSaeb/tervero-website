@@ -4,7 +4,7 @@ const de: Dictionary = {
   meta: {
     title: 'Tervero: Retail-Betrieb, laufende Compliance und KI-Einführung in Europa',
     description:
-      'Retail-Betrieb und Rollout, laufende EU-Compliance und KI-Einführung für chinesische Unternehmen in Europa. Berater und Ingenieure in Berlin.',
+      'Retail-Betrieb und Rollout, laufende EU-Compliance und KI-Einführung für Unternehmen mit Geschäft in Europa. Berater und Ingenieure mit Sitz in Berlin.',
   },
   nav: {
     services: 'Leistungen',
@@ -27,10 +27,10 @@ const de: Dictionary = {
   },
   home: {
     h1: 'Ihr Team in Europa für Betrieb, Compliance und KI.',
-    caption: 'Beratung und Umsetzung für chinesische Unternehmen in der EU',
-    lead: 'Wir unterstützen chinesische Unternehmen dabei, ihr Geschäft in Europa aufzubauen und zu betreiben: Wir gründen Ihre Gesellschaft, finden die richtigen Standorte, halten Steuern, Zahlungen und EU-Compliance in Ordnung und bringen KI in Ihren Arbeitsalltag.',
+    caption: 'Beratung und Umsetzung in Europa',
+    lead: 'Tervero unterstützt Unternehmen dabei, ihr Geschäft in Europa aufzubauen, zu betreiben und auszubauen. Wir gründen Gesellschaften und erschließen Standorte, halten Steuern, Zahlungen und Regulierung aktuell und bringen KI in den Arbeitsalltag.',
     servicesPanel: 'Unsere Schwerpunkte',
-    proof: ['Sitz in Berlin', 'Chinesisch, Englisch, Deutsch', 'Berater und Ingenieure in einem Team', 'Umfang und Preis schriftlich vereinbart'],
+    proof: ['Sitz in Berlin', 'Deutsch, Englisch, Chinesisch', 'Berater und Ingenieure in einem Team', 'Umfang und Preis schriftlich vereinbart'],
     servicesCaption: 'Leistungen',
     servicesTitle: 'Drei Leistungen, ein Team vom Plan bis zum Betrieb.',
     servicesLead: 'Jede Leistung beginnt mit Beratung und einem schriftlichen Plan. Dann setzen unsere Berater und Ingenieure ihn gemeinsam mit Ihrem Team um.',
@@ -39,14 +39,17 @@ const de: Dictionary = {
     why: [
       { t: 'Ein Team vom Plan bis zum Betrieb', d: 'Die Berater, die die Regeln klären, arbeiten mit den Ingenieuren, die die Systeme anpassen. Bei der Übergabe geht nichts verloren.' },
       { t: 'Ingenieure in Ihrem Team', d: 'Unsere Ingenieure arbeiten auf Ihren echten Systemen, bis alles läuft, und übergeben mit Dokumentation und Schulung.' },
-      { t: 'Drei Arbeitssprachen', d: 'Mit Ihrer Zentrale sprechen wir Chinesisch, mit Partnern und Behörden in Europa Englisch und Deutsch.' },
+      { t: 'Drei Arbeitssprachen', d: 'Wir arbeiten auf Deutsch, Englisch und Chinesisch, mit Ihrer Zentrale, Ihren Partnern in Europa und den Behörden.' },
       { t: 'Fester Umfang, schriftlich', d: 'Jedes Projekt beginnt mit einer 30-minütigen Analyse. Umfang, Meilensteine und Preis stehen vor Projektstart fest.' },
     ],
     engageCaption: 'Vorgehen',
     engageTitle: 'So läuft ein Projekt ab.',
     engageLead: 'Projektbasiert. Umfang, Meilensteine und Preis vorab schriftlich vereinbart.',
     aboutCaption: 'Über uns',
-    aboutTitle: 'Eine Berliner Beratung für chinesische Unternehmen in Europa.',
+    aboutTitle: 'Ein Berliner Partner für Unternehmen mit Geschäft in Europa.',
+    topicsCaption: 'Themen',
+    topicsTitle: 'Direkter Zugang zu unserer Expertise.',
+    topics: [{ t: 'Gründung', k: 'retail' as const }, { t: 'Standortwahl', k: 'retail' as const }, { t: 'Umsatzsteuer und OSS', k: 'retail' as const }, { t: 'E-Rechnung', k: 'retail' as const }, { t: 'Zahlungsdienstleister (PSP)', k: 'retail' as const }, { t: 'Kassen (TSE)', k: 'retail' as const }, { t: 'GPSR', k: 'compliance' as const }, { t: 'Cyber Resilience Act', k: 'compliance' as const }, { t: 'Verpackung und EPR', k: 'compliance' as const }, { t: 'AI Act', k: 'ai' as const }, { t: 'KI-Agenten im Betrieb', k: 'ai' as const }],
     ctaTitle: 'Sprechen Sie mit unseren Beratern.',
     ctaText: 'Erzählen Sie uns von Ihren Plänen in Europa. In einem ersten 30-minütigen Gespräch ordnen wir Ihre Lage ein und schlagen die nächsten Schritte vor.',
   },
@@ -108,15 +111,15 @@ const de: Dictionary = {
   ],
   about: {
     title: 'Über Tervero',
-    lead: 'Tervero (泰帆诺) ist ein Beratungs- und Umsetzungsunternehmen mit Sitz in Berlin für chinesische Unternehmen, die in der EU verkaufen oder tätig sind.',
+    lead: 'Tervero (泰帆诺) ist ein Beratungs- und Umsetzungsunternehmen mit Sitz in Berlin für Unternehmen, die in der EU verkaufen, tätig sind oder expandieren.',
     paras: [
-      'Wir arbeiten auf Chinesisch, Englisch und Deutsch und sprechen direkt mit Ihrer Zentrale, Ihren Partnern in Europa und den Behörden.',
+      'Wir arbeiten auf Deutsch, Englisch und Chinesisch und sprechen direkt mit Ihrer Zentrale, Ihren Partnern in Europa und den Behörden.',
     ],
     factsTitle: 'Auf einen Blick',
     facts: [
       ['Unternehmen', 'Tervero UG (haftungsbeschränkt)'],
       ['Sitz', 'Berlin, Deutschland'],
-      ['Arbeitssprachen', 'Chinesisch, Englisch, Deutsch'],
+      ['Arbeitssprachen', 'Deutsch, Englisch, Chinesisch'],
       ['Leistungen', 'Retail-Betrieb, laufende Compliance, KI-Einführung'],
     ],
   },
@@ -143,7 +146,7 @@ const de: Dictionary = {
     draft: 'Entwurf. Die Unternehmensangaben werden nach der Eintragung ins Handelsregister ergänzt.',
   },
   footer: {
-    tagline: 'Retail-Betrieb, laufende Compliance und KI-Einführung für chinesische Unternehmen mit Geschäft in der EU.',
+    tagline: 'Retail-Betrieb, laufende Compliance und KI-Einführung für Unternehmen mit Geschäft in der EU.',
   },
   notFound: { title: 'Seite nicht gefunden', text: 'Diese Seite existiert nicht.', home: 'Zur Startseite' },
 };

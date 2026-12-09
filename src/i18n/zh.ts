@@ -3,7 +3,7 @@ import type { Dictionary } from './en';
 const zh: Dictionary = {
   meta: {
     title: '泰帆诺 Tervero：您在欧洲的零售运营、持续合规与 AI 落地团队',
-    description: '面向在欧洲开展业务的中国企业：零售业务运营与部署、持续合规、AI 落地。顾问与工程师常驻柏林。',
+    description: '面向在欧洲开展业务的企业：零售业务运营与部署、持续合规、AI 落地。顾问与工程师常驻柏林。',
   },
   nav: {
     services: '服务',
@@ -26,8 +26,8 @@ const zh: Dictionary = {
   },
   home: {
     h1: '您在欧洲的运营、合规与 AI 团队',
-    caption: '为在欧盟开展业务的中国企业提供咨询与落地',
-    lead: '我们帮助中国企业在欧洲开展并运营业务：落地法律实体、选址拓店，在法规变化时持续保持税务、支付与欧盟合规，并让 AI 真正进入日常运营。',
+    caption: '欧洲咨询与落地服务',
+    lead: '泰帆诺帮助企业在欧洲落地、运营和增长：设立法律实体、选址拓店，在法规变化时持续保持税务、支付与监管合规，并让 AI 真正进入日常运营。',
     servicesPanel: '核心业务',
     proof: ['总部位于柏林', '中文、英文、德文', '顾问与工程师同一团队', '范围和价格书面确认'],
     servicesCaption: '服务',
@@ -38,14 +38,17 @@ const zh: Dictionary = {
     why: [
       { t: '从方案到运营，一个团队', d: '梳理法规的顾问和改造系统的工程师在同一个团队里工作，交接中不丢信息。' },
       { t: '工程师进入您的团队', d: '我们的工程师在您的真实系统上工作，直到系统稳定运行，再附带文档和培训完成交接。' },
-      { t: '三种工作语言', d: '用中文与您的总部沟通，用英文和德文对接欧洲合作方与监管机构。' },
+      { t: '三种工作语言', d: '我们用中文、英文和德文工作，直接对接您的总部、欧洲合作方与监管机构。' },
       { t: '范围固定，书面确认', d: '每个项目从 30 分钟诊断开始，开工前书面确认范围、里程碑和价格。' },
     ],
     engageCaption: '方法',
     engageTitle: '项目流程',
     engageLead: '按项目交付，开工前书面确认范围、里程碑和价格。',
     aboutCaption: '关于我们',
-    aboutTitle: '扎根柏林，服务在欧洲的中国企业',
+    aboutTitle: '扎根柏林，服务在欧洲开展业务的企业',
+    topicsCaption: '专题',
+    topicsTitle: '快速了解我们的专业领域',
+    topics: [{ t: '公司设立', k: 'retail' as const }, { t: '品牌选址', k: 'retail' as const }, { t: '增值税与 OSS', k: 'retail' as const }, { t: '电子发票', k: 'retail' as const }, { t: '支付服务商（PSP）', k: 'retail' as const }, { t: '收银税控（TSE）', k: 'retail' as const }, { t: 'GPSR', k: 'compliance' as const }, { t: '网络弹性法案', k: 'compliance' as const }, { t: '包装与 EPR', k: 'compliance' as const }, { t: '人工智能法', k: 'ai' as const }, { t: '运营中的 AI 智能体', k: 'ai' as const }],
     ctaTitle: '与我们的顾问聊一聊',
     ctaText: '告诉我们您在欧洲的计划。首次 30 分钟通话中，我们会评估现状，并给出下一步建议。',
   },
@@ -107,7 +110,7 @@ const zh: Dictionary = {
   ],
   about: {
     title: '关于泰帆诺',
-    lead: '泰帆诺（Tervero）是一家总部位于柏林的咨询与落地公司，服务在欧盟销售或运营的中国企业。',
+    lead: '泰帆诺（Tervero）是一家总部位于柏林的咨询与落地公司，服务在欧盟销售、运营或拓展业务的企业。',
     paras: [
       '我们用中文、英文和德文工作，可以直接与您的总部、欧洲合作方和监管机构沟通。',
     ],
@@ -142,7 +145,7 @@ const zh: Dictionary = {
     draft: '草稿。公司信息将在商业登记完成后补全。',
   },
   footer: {
-    tagline: '为在欧盟开展业务的中国企业提供零售运营、持续合规与 AI 落地服务。',
+    tagline: '为在欧盟开展业务的企业提供零售运营、持续合规与 AI 落地服务。',
   },
   notFound: { title: '页面不存在', text: '您访问的页面不存在。', home: '返回首页' },
 };

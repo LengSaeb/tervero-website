@@ -5,7 +5,7 @@ const en = {
   meta: {
     title: 'Tervero: retail operations, ongoing compliance and AI deployment in Europe',
     description:
-      'Retail business operation and deployment, ongoing EU compliance and AI deployment for Chinese companies in Europe. Consultants and engineers in Berlin.',
+      'Retail business operation and deployment, ongoing EU compliance and AI deployment for companies doing business in Europe. Consultants and engineers based in Berlin.',
   },
   nav: {
     services: 'Services',
@@ -28,10 +28,10 @@ const en = {
   },
   home: {
     h1: 'Your operations, compliance and AI team in Europe.',
-    caption: 'Consulting and delivery for Chinese companies in the EU',
-    lead: 'We help Chinese companies launch and run their business in Europe: we set up your company, find the right locations, keep tax, payments and EU compliance in order as rules change, and put AI to work in your daily operations.',
+    caption: 'Consulting and delivery in Europe',
+    lead: 'Tervero helps companies establish, operate and grow their business in Europe. We set up entities and locations, keep tax, payments and regulation in order as rules change, and put AI to work in day-to-day operations.',
     servicesPanel: 'What we do',
-    proof: ['Based in Berlin', 'Chinese, English and German', 'Consultants and engineers in one team', 'Scope and price agreed in writing'],
+    proof: ['Based in Berlin', 'English, German and Chinese', 'Consultants and engineers in one team', 'Scope and price agreed in writing'],
     servicesCaption: 'Services',
     servicesTitle: 'Three services, one team from plan to operation.',
     servicesLead: 'Each service starts with advice and a written plan. Then our consultants and engineers carry it out with your team.',
@@ -40,14 +40,17 @@ const en = {
     why: [
       { t: 'One team, plan to operation', d: 'The consultants who map the rules work alongside the engineers who change the systems. Nothing gets lost in a handover.' },
       { t: 'Engineers inside your team', d: 'Our engineers work on your real systems and stay until things run, then hand over with documentation and training.' },
-      { t: 'Three working languages', d: 'We speak with your headquarters in Chinese and with partners and authorities in Europe in English and German.' },
+      { t: 'Three working languages', d: 'We work in English, German and Chinese, with your headquarters, your partners in Europe and the authorities.' },
       { t: 'Fixed scope, in writing', d: 'Every project starts with a 30-minute diagnosis. Scope, milestones and price are agreed before work starts.' },
     ],
     engageCaption: 'Approach',
     engageTitle: 'How a project runs.',
     engageLead: 'Project-based. Scope, milestones and price agreed in writing up front.',
     aboutCaption: 'About us',
-    aboutTitle: 'A Berlin consultancy for Chinese companies in Europe.',
+    aboutTitle: 'A Berlin firm for companies doing business in Europe.',
+    topicsCaption: 'Topics',
+    topicsTitle: 'Quick access to our expertise.',
+    topics: [{ t: 'Company formation', k: 'retail' as const }, { t: 'Site selection', k: 'retail' as const }, { t: 'VAT and OSS', k: 'retail' as const }, { t: 'E-invoicing', k: 'retail' as const }, { t: 'Payment providers (PSP)', k: 'retail' as const }, { t: 'Fiscal tills (TSE)', k: 'retail' as const }, { t: 'GPSR', k: 'compliance' as const }, { t: 'Cyber Resilience Act', k: 'compliance' as const }, { t: 'Packaging and EPR', k: 'compliance' as const }, { t: 'AI Act', k: 'ai' as const }, { t: 'AI agents in operations', k: 'ai' as const }],
     ctaTitle: 'Talk to our consultants.',
     ctaText: 'Tell us what you are planning in Europe. In a first 30-minute call we assess where you stand and suggest the next steps.',
   },
@@ -110,15 +113,15 @@ const en = {
   ],
   about: {
     title: 'About Tervero',
-    lead: 'Tervero (泰帆诺) is a consulting and delivery firm based in Berlin, working with Chinese companies that sell or operate in the EU.',
+    lead: 'Tervero (泰帆诺) is a consulting and delivery firm based in Berlin, working with companies that sell, operate or expand in the EU.',
     paras: [
-      'We work in Chinese, English and German and talk directly with your headquarters, your partners in Europe and the authorities.',
+      'We work in English, German and Chinese and talk directly with your headquarters, your partners in Europe and the authorities.',
     ],
     factsTitle: 'At a glance',
     facts: [
       ['Company', 'Tervero UG (haftungsbeschränkt)'],
       ['Based in', 'Berlin, Germany'],
-      ['Working languages', 'Chinese, English, German'],
+      ['Working languages', 'English, German, Chinese'],
       ['What we do', 'Retail operations, ongoing compliance, AI deployment'],
     ],
   },
@@ -145,7 +148,7 @@ const en = {
     draft: 'Draft. Company details will be completed after commercial register entry.',
   },
   footer: {
-    tagline: 'Retail operations, ongoing compliance and AI deployment for Chinese companies doing business in the EU.',
+    tagline: 'Retail operations, ongoing compliance and AI deployment for companies doing business in the EU.',
   },
   notFound: { title: 'Page not found', text: 'This page does not exist.', home: 'Back to home' },
 };
