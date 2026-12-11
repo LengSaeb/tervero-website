@@ -18,7 +18,7 @@ const links = [
 <header class="hdr">
   <div class="bar">
     <a class="logo" href={href(locale)} aria-label={`${site.brand} home`}>
-      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="6" fill="var(--ink)" /><path d="M8 9h16v4h-6v11h-4V13H8z" fill="#fff" /></svg>
+      <svg class="mark" viewBox="44 29 168 198" height="28" width="23.8" aria-hidden="true"><path fill="currentColor" d="M48.44 33.0H139.64C174.47 83.67 174.47 172.33 139.64 223.0H48.44C83.27 172.33 83.27 83.67 48.44 33.0Z M147.24 33.0H181.43C216.27 83.67 216.27 172.33 181.43 223.0H147.24C182.07 172.33 182.07 83.67 147.24 33.0Z" /></svg>
       <span class="word">{site.brand}</span><span class="zh">{site.brandZh}</span>
     </a>
     <nav class="main" id="site-menu" aria-label="Main">
@@ -67,7 +67,7 @@ const links = [
 <style>
   .hdr { position: fixed; inset: 0 0 auto 0; z-index: 30; background: rgba(255, 255, 255, 0.96); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
   .bar { max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
   .word { font: 700 17px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; }
   .zh { font: 400 14px/1 var(--sans); color: var(--mute); padding-left: 10px; border-left: 1px solid var(--line); }
   .main { display: none; }
