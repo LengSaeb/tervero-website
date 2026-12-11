@@ -11,7 +11,7 @@ const path = Astro.url.pathname;
 <footer class="ftr">
   <div class="wrap top">
     <div class="brand">
-      <span class="logo"><svg class="mark" viewBox="44 29 168 198" height="24" width="20.4" aria-hidden="true"><path fill="currentColor" d="M48.44 33.0H138.69C173.52 83.67 173.52 172.33 138.69 223.0H48.44C83.27 172.33 83.27 83.67 48.44 33.0Z M148.19 33.0H181.43C216.27 83.67 216.27 172.33 181.43 223.0H148.19C183.02 172.33 183.02 83.67 148.19 33.0Z" /></svg>{site.brand}<span>{site.brandZh}</span></span>
+      <span class="logo"><svg class="mark" viewBox="27 33 202 190" height="28" width="29.8" aria-hidden="true"><path fill="currentColor" d="M44.01 33.0H98.73C111.69 96.33 101.52 159.67 68.06 223.0H27.31C55.17 159.67 60.71 96.33 44.01 33.0ZM105.67 33.0H160.39C173.35 96.33 163.18 159.67 129.72 223.0H88.97C116.83 159.67 122.37 96.33 105.67 33.0ZM167.33 33.0H222.05C235.01 96.33 224.84 159.67 191.38 223.0H150.63C178.49 159.67 184.03 96.33 167.33 33.0Z" /></svg>{site.brand}<span>{site.brandZh}</span></span>
       <p>{d.footer.tagline}</p>
       <p class="loc">{site.legalName} · {site.city}</p>
     </div>
@@ -40,7 +40,7 @@ const path = Astro.url.pathname;
 <style>
   .ftr { background: #0a1724; color: var(--on-night); padding: clamp(56px, 7vw, 80px) var(--gutter) 0; border-top: 1px solid #1c2d3d; }
   .top { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
-  .logo { display: flex; align-items: center; gap: 10px; font: 700 17px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
+  .logo { display: flex; align-items: center; gap: 12px; font: 500 16px/1 var(--sans); letter-spacing: 0.235em; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
   .logo span { margin-left: 0; letter-spacing: 0; font-weight: 400; font-size: 14px; color: var(--night-mute); }
   .brand p { font-size: 15px; color: var(--night-mute); max-width: 30em; }
   .brand .loc { font-size: 14px; }
