@@ -48,6 +48,7 @@ const canonical = new URL(path, Astro.site);
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    {site.analytics && import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
   </head>
   <body>
     <a class="skip" href="#main">{d.nav.skip}</a>
