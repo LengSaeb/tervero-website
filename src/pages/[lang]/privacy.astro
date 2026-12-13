@@ -1,7 +1,8 @@
 ---
 // Privacy policy (Datenschutzerklärung). DRAFT, not legally reviewed. German text is binding.
 // Keep in sync with what the site actually does: no cookies, cookieless Vercel Web Analytics,
-// Cal.com booking (when site.bookingUrl is set), self-hosted fonts.
+// Cal.com booking (when site.bookingUrl is set), Brevo newsletter (when site.newsletter.enabled),
+// self-hosted fonts.
 import Base from '../../layouts/Base.astro';
 import { t, localePaths, type Locale } from '../../i18n';
 import { site } from '../../config';
@@ -9,6 +10,9 @@ import { site } from '../../config';
 export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
 const d = t(locale);
+// Section numbers shift with the optional sections.
+let n = 4;
+const num = { booking: site.bookingUrl ? ++n : 0, newsletter: site.newsletter.enabled ? ++n : 0, rights: ++n };
 ---
 
 <Base locale={locale} title={d.legal.privacy}>
@@ -36,11 +40,18 @@ const d = t(locale);
       <p>Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. b und f DSGVO) und löschen sie, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
       {site.bookingUrl && (
         <>
-          <h2>5. Terminbuchung</h2>
+          <h2>{num.booking}. Terminbuchung</h2>
           <p>Für die Buchung von Gesprächsterminen nutzen wir Cal.com. Wenn Sie einen Termin buchen, verarbeitet Cal.com die von Ihnen eingegebenen Daten (Name, E-Mail-Adresse, gewählter Termin, optionale Nachricht) in unserem Auftrag, um den Termin zu vereinbaren (Art. 6 Abs. 1 lit. b DSGVO). Die Buchungsseite wird erst aufgerufen, wenn Sie auf einen Buchungslink klicken.</p>
         </>
       )}
-      <h2>{site.bookingUrl ? 6 : 5}. Ihre Rechte</h2>
+      {site.newsletter.enabled && (
+        <>
+          <h2>{num.newsletter}. Newsletter</h2>
+          <p>Sie können unsere Insights-Artikel per E-Mail abonnieren. Dafür verarbeiten wir Ihre E-Mail-Adresse und die gewählte Sprache. Wir nutzen das Double-Opt-in-Verfahren: Nach der Anmeldung erhalten Sie eine E-Mail mit einem Bestätigungslink, und erst nach dem Klick darauf werden Sie in den Verteiler aufgenommen. Zum Nachweis Ihrer Einwilligung werden Zeitpunkt und IP-Adresse von Anmeldung und Bestätigung gespeichert. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 7 Abs. 2 Nr. 2 UWG).</p>
+          <p>Für den Versand nutzen wir Brevo der Sendinblue SAS, 106 boulevard Haussmann, 75008 Paris, Frankreich, als Auftragsverarbeiter; die Daten werden in der EU gespeichert. Mit Ihrer Einwilligung werten wir aus, ob ein Newsletter geöffnet und welche Links angeklickt wurden, um die Inhalte zu verbessern. Sie können den Newsletter jederzeit über den Abmeldelink in jeder E-Mail abbestellen; damit widerrufen Sie auch Ihre Einwilligung. Ihre Adresse wird dann aus dem Verteiler entfernt und nur so lange gesperrt gespeichert, wie es zum Nachweis der früheren Einwilligung erforderlich ist.</p>
+        </>
+      )}
+      <h2>{num.rights}. Ihre Rechte</h2>
       <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Sie können sich außerdem bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
     </div>
   </section>

@@ -1,0 +1,43 @@
+# Emails each newly published Insights article to the newsletter list of its language (Brevo).
+# Needs the repository secret BREVO_API_KEY and site.newsletter in src/config.ts.
+name: Newsletter
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/content/insights/**']
+  workflow_dispatch:
+    inputs:
+      files:
+        description: 'Article files, space separated (e.g. src/content/insights/en/my-article.md)'
+        required: true
+      test_email:
+        description: 'Send only a test to this address (leave empty to send to subscribers)'
+        required: false
+
+concurrency: newsletter
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Send
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          TEST_EMAIL: ${{ inputs.test_email }}
+          FILES: ${{ inputs.files }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$FILES" ]; then
+            node scripts/send-newsletter.ts $FILES
+          else
+            node scripts/send-newsletter.ts --before "$BEFORE"
+          fi
