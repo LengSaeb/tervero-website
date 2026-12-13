@@ -1,7 +1,7 @@
 ---
 // Standard consultancy header: logo left, inline navigation, language switch and CTA right.
 // Below 960px the navigation collapses into a dropdown panel.
-import { t, href, switchLocale, locales, serviceKeys, type Locale } from '../i18n';
+import { t, href, bookLink, switchLocale, locales, serviceKeys, type Locale } from '../i18n';
 import { localeLabel, localeName, site } from '../config';
 
 interface Props { locale: Locale }
@@ -41,7 +41,7 @@ const links = [
           <a href={switchLocale(path, l)} hreflang={l} lang={l} title={localeName[l]} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a>
         ))}
       </div>
-      <a class="btn primary sm" href={href(locale, 'contact')}>{d.cta.book}</a>
+      <a class="btn primary sm" {...bookLink(locale)}>{d.cta.book}</a>
     </nav>
     <button class="menu-btn" type="button" aria-controls="site-menu" aria-expanded="false" aria-label={d.nav.menu} data-open={d.nav.menu} data-close={d.nav.close}>
       <i aria-hidden="true"></i>

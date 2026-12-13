@@ -1,6 +1,7 @@
 ---
 // Privacy policy (Datenschutzerklärung). DRAFT, not legally reviewed. German text is binding.
-// Keep in sync with what the site actually does: no cookies, no analytics, self-hosted fonts.
+// Keep in sync with what the site actually does: no cookies, cookieless Vercel Web Analytics,
+// Cal.com booking (when site.bookingUrl is set), self-hosted fonts.
 import Base from '../../layouts/Base.astro';
 import { t, localePaths, type Locale } from '../../i18n';
 import { site } from '../../config';
@@ -23,11 +24,20 @@ const d = t(locale);
       <p>{site.legalName}, {site.city}. Kontaktdaten siehe Impressum.</p>
       <h2>2. Hosting</h2>
       <p>Diese Website wird bei Vercel Inc. (USA) gehostet. Beim Aufruf der Seiten verarbeitet der Hoster technisch notwendige Daten wie IP-Adresse, Zeitpunkt des Abrufs und Browserinformationen, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). Mit dem Hoster besteht ein Auftragsverarbeitungsvertrag; die Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework bzw. Standardvertragsklauseln.</p>
-      <h2>3. Keine Cookies, kein Tracking</h2>
-      <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Marketing-Dienste. Schriftarten werden von unserem eigenen Server geladen, nicht von Drittanbietern.</p>
+      <h2>3. Keine Cookies, Reichweitenmessung</h2>
+      <p>Diese Website setzt keine Cookies und verwendet keine Marketing-Dienste. Schriftarten werden von unserem eigenen Server geladen, nicht von Drittanbietern.</p>
+      {site.analytics && (
+        <p>Zur Reichweitenmessung nutzen wir Vercel Web Analytics. Der Dienst arbeitet ohne Cookies und ohne geräteübergreifende Kennungen: Besuche werden über einen täglich wechselnden, nicht umkehrbaren Hashwert gezählt, IP-Adressen werden nicht gespeichert. Erfasst werden aufgerufene Seiten, Referrer, Land, Browser, Betriebssystem und Gerätetyp, ausschließlich in zusammengefasster Form. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung der Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
+      )}
       <h2>4. Kontaktaufnahme</h2>
       <p>Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. b und f DSGVO) und löschen sie, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
-      <h2>5. Ihre Rechte</h2>
+      {site.bookingUrl && (
+        <>
+          <h2>5. Terminbuchung</h2>
+          <p>Für die Buchung von Gesprächsterminen nutzen wir Cal.com. Wenn Sie einen Termin buchen, verarbeitet Cal.com die von Ihnen eingegebenen Daten (Name, E-Mail-Adresse, gewählter Termin, optionale Nachricht) in unserem Auftrag, um den Termin zu vereinbaren (Art. 6 Abs. 1 lit. b DSGVO). Die Buchungsseite wird erst aufgerufen, wenn Sie auf einen Buchungslink klicken.</p>
+        </>
+      )}
+      <h2>{site.bookingUrl ? 6 : 5}. Ihre Rechte</h2>
       <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Sie können sich außerdem bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
     </div>
   </section>

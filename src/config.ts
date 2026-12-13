@@ -6,8 +6,12 @@ export const site = {
   city: 'Berlin',
   // TODO: public contact address, e.g. hello@<domain>. Leave empty to hide email links.
   contactEmail: '',
-  // TODO: booking link (e.g. Cal.com) for the 30-minute diagnosis. Leave empty to hide.
+  // Cal.com booking page for the 30-minute call, e.g. https://cal.com/tervero/30min.
+  // When set, every "Book a 30-minute call" button opens it; when empty they go to /contact.
   bookingUrl: '',
+  // Vercel Web Analytics (cookieless, no consent banner needed). Also enable it in the
+  // Vercel project under Analytics, otherwise the script request returns 404.
+  analytics: true,
   // false adds noindex to every page and disallows crawling in robots.txt.
   indexable: true,
 };

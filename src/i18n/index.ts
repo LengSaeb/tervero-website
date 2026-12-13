@@ -4,7 +4,7 @@ import de from './de';
 import detailsEn from './details/en';
 import detailsZh from './details/zh';
 import detailsDe from './details/de';
-import { locales, defaultLocale, type Locale } from '../config';
+import { locales, defaultLocale, site, type Locale } from '../config';
 
 export const dictionaries = { en, zh, de } as const;
 
@@ -36,6 +36,16 @@ export function localePaths() {
 export function href(locale: Locale, page = ''): string {
   const clean = page.replace(/^\/+|\/+$/g, '');
   return clean ? `/${locale}/${clean}/` : `/${locale}/`;
+}
+
+/**
+ * Link attributes for every "Book a 30-minute call" button: the Cal.com page when
+ * site.bookingUrl is set (opens in a new tab), otherwise the contact page.
+ */
+export function bookLink(locale: Locale): { href: string; target?: string; rel?: string } {
+  return site.bookingUrl
+    ? { href: site.bookingUrl, target: '_blank', rel: 'noopener' }
+    : { href: href(locale, 'contact') };
 }
 
 /** Swap the locale segment of a pathname, keeping the rest of the path. */
