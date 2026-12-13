@@ -85,3 +85,18 @@ draft: true                # optional; drafts show in `npm run dev` only
 
 The list page `/<lang>/insights/` and the "Insights" navigation link appear only for languages with at
 least one published article. Articles are added to the sitemap, `llms.txt` and get Article JSON-LD.
+
+## Newsletter (Brevo)
+
+Visitors can subscribe to Insights in the footer and under every article. The form posts to the
+Vercel Function `api/subscribe.ts`, which starts Brevo's double opt-in; confirmed subscribers land
+in the Brevo list of their language and then on `/<lang>/newsletter/confirmed/`.
+
+When an article is published (pushed to `main` and not a draft), `.github/workflows/newsletter.yml`
+runs `scripts/send-newsletter.ts`, which schedules a Brevo campaign to that language's list 20 minutes
+later (time for the deploy). Each article is mailed once per language; editing it later sends nothing.
+Run the workflow manually with `test_email` to send yourself a test.
+
+Setup: fill `site.newsletter` in `src/config.ts` (list IDs, double opt-in template IDs, verified
+sender) and set `enabled: true`; add `BREVO_API_KEY` to the Vercel project environment and to the
+GitHub repository secrets.

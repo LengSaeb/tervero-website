@@ -1,0 +1,21 @@
+---
+// Landing page after a subscriber clicks the confirmation link in Brevo's double opt-in email.
+import Base from '../../../layouts/Base.astro';
+import { t, href, localePaths, type Locale } from '../../../i18n';
+import { insightLocales } from '../../../insights';
+
+export const getStaticPaths = localePaths;
+const locale = Astro.params.lang as Locale;
+const n = t(locale).newsletter;
+const back = (await insightLocales()).includes(locale) ? href(locale, 'insights') : href(locale);
+---
+
+<Base locale={locale} title={n.confirmedTitle} noindex>
+  <section class="band page-head">
+    <div class="wrap">
+      <h1>{n.confirmedTitle}</h1>
+      <p class="lead">{n.confirmedText}</p>
+      <div class="ctas"><a class="btn light primary" href={back}>{n.confirmedBack}</a></div>
+    </div>
+  </section>
+</Base>

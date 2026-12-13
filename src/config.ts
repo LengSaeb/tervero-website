@@ -18,6 +18,19 @@ export const site = {
   // Official profiles (LinkedIn company page, Crunchbase, ...). Listed as sameAs in the
   // structured data so search and AI engines can link them to this site.
   sameAs: [] as string[],
+  // Newsletter via Brevo (EU). The signup form (article pages and footer) appears only when
+  // enabled is true. Subscribers confirm by email (double opt-in) and land in the list of the
+  // language they signed up in. New articles are mailed by .github/workflows/newsletter.yml.
+  // The API key is never stored here: set BREVO_API_KEY in Vercel and in the GitHub secrets.
+  newsletter: {
+    enabled: false,
+    /** Brevo contact list ID per language. */
+    lists: { en: 0, zh: 0, de: 0 },
+    /** Brevo double opt-in confirmation template ID per language. */
+    doiTemplates: { en: 0, zh: 0, de: 0 },
+    /** Sender of the article emails; the address must be a verified sender in Brevo. */
+    sender: { name: 'Tervero', email: '' },
+  },
   // false adds noindex to every page and disallows crawling in robots.txt.
   indexable: true,
 };

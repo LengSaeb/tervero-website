@@ -2,6 +2,7 @@
 // One Insights article: answer-first ("In brief"), body, official sources, disclaimer, related service CTA.
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import Newsletter from '../../../components/Newsletter.astro';
 import { articleGraph, breadcrumbs } from '../../../seo';
 import { t, href, bookLink, type Locale } from '../../../i18n';
 import { insights, translations, insightLocales, parseId, formatDate, isoDate, readingMinutes, type Insight } from '../../../insights';
@@ -79,6 +80,7 @@ const svc = d.services[a.service];
           </section>
         )}
         <p class="disclaimer">{L.disclaimer}</p>
+        <Newsletter locale={locale} />
       </article>
       <aside class="side">
         <div class="svc">
