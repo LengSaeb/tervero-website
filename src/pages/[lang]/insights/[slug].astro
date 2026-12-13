@@ -1,0 +1,183 @@
+---
+// One Insights article: answer-first ("In brief"), body, official sources, disclaimer, related service CTA.
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { articleGraph, breadcrumbs } from '../../../seo';
+import { t, href, bookLink, type Locale } from '../../../i18n';
+import { insights, translations, insightLocales, parseId, formatDate, isoDate, readingMinutes, type Insight } from '../../../insights';
+
+export async function getStaticPaths() {
+  return (await insights()).map((entry) => {
+    const { lang, slug } = parseId(entry.id);
+    return { params: { lang, slug }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props as { entry: Insight };
+const locale = Astro.params.lang as Locale;
+const slug = Astro.params.slug as string;
+const d = t(locale);
+const L = d.insights;
+const a = entry.data;
+const { Content } = await render(entry);
+const minutes = readingMinutes(entry.body, locale);
+const url = href(locale, `insights/${slug}`);
+
+// Language versions: the article where translated, otherwise that language's list (or home).
+const langs = await translations(slug);
+const lists = await insightLocales();
+const alternates = Object.fromEntries(langs.map((l) => [l, href(l, `insights/${slug}`)]));
+const langFallback = Object.fromEntries(lists.map((l) => [l, href(l, 'insights')]));
+
+const more = (await insights(locale)).filter((e) => e.id !== entry.id).slice(0, 3);
+const svc = d.services[a.service];
+---
+
+<Base
+  locale={locale}
+  title={a.title}
+  description={a.description}
+  ogType="article"
+  alternates={alternates}
+  langFallback={langFallback}
+  schema={[
+    articleGraph(locale, entry, slug, minutes, Astro.site),
+    breadcrumbs(locale, Astro.site, [[L.title, href(locale, 'insights')], [a.title, url]]),
+  ]}
+>
+  <section class="band page-head a-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={href(locale)}>Tervero</a><span aria-hidden="true">/</span><a href={href(locale, 'insights')}>{L.title}</a>
+      </nav>
+      <span class="cap">{svc.title}</span>
+      <h1>{a.title}</h1>
+      <p class="lead">{a.description}</p>
+      <p class="byline">
+        <span>Tervero</span>
+        <span>{L.published} <time datetime={isoDate(a.date)}>{formatDate(a.date, locale)}</time></span>
+        {a.updated && <span>{L.updated} <time datetime={isoDate(a.updated)}>{formatDate(a.updated, locale)}</time></span>}
+        <span>{minutes} {L.minRead}</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="band body-band">
+    <div class="wrap a-grid">
+      <article class="prose">
+        {a.summary.length > 0 && (
+          <aside class="brief" aria-label={L.inBrief}>
+            <span class="b-title">{L.inBrief}</span>
+            <ul>{a.summary.map((s) => <li>{s}</li>)}</ul>
+          </aside>
+        )}
+        <Content />
+        {a.sources.length > 0 && (
+          <section class="sources" aria-labelledby="sources">
+            <h2 id="sources">{L.sources}</h2>
+            <ol>{a.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.title}</a></li>)}</ol>
+          </section>
+        )}
+        <p class="disclaimer">{L.disclaimer}</p>
+      </article>
+      <aside class="side">
+        <div class="svc">
+          <span class="s-cap">{L.related}</span>
+          <a href={href(locale, `services/${a.service}`)}><b>{svc.title}</b><small>{svc.short}</small></a>
+          <a class="btn primary sm" {...bookLink(locale)}>{d.cta.book}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band talk">
+    <div class="wrap t-grid">
+      <div><h2>{L.ctaTitle}</h2><p class="lead">{L.ctaText}</p></div>
+      <div class="ctas"><a class="btn light primary" {...bookLink(locale)}>{d.cta.book}</a></div>
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="band rule">
+      <div class="wrap">
+        <div class="m-head"><h2 class="o-title">{L.more}</h2><a class="arrow" href={href(locale, 'insights')}>{L.all}</a></div>
+        <div class="more">
+          {more.map((e) => (
+            <a class="card" href={href(locale, `insights/${parseId(e.id).slug}`)}>
+              <span class="tag">{d.services[e.data.service].title}</span>
+              <b>{e.data.title}</b>
+              <small>{formatDate(e.data.date, locale)}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .a-head h1 { max-width: 20em; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.1; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #8b9bb0; margin-bottom: clamp(28px, 4vw, 44px); }
+  .page-head .crumbs a { color: #9fb0c4; text-decoration: none; }
+  .page-head .crumbs a:hover { color: #fff; }
+  .byline { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 28px 0 0; font-size: 14px; }
+  .page-head .byline { color: #9fb0c4; }
+  .byline span:first-child { color: #fff; font-weight: 500; }
+
+  .body-band { padding-top: clamp(48px, 6vw, 72px); }
+  .a-grid { display: grid; gap: 48px; grid-template-columns: minmax(0, 1fr); }
+
+  .brief { background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin-bottom: 40px; }
+  .b-title { display: block; font: 600 13px/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+  .brief ul { margin: 0; padding-left: 20px; }
+  .brief li { margin: 6px 0; color: var(--ink); }
+
+  .prose { max-width: 70ch; font-size: 18px; line-height: 1.7; }
+  :lang(zh-CN) .prose { line-height: 1.85; }
+  .prose :global(h2) { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.25; margin: 48px 0 14px; }
+  .prose :global(h3) { font-size: 20px; margin: 32px 0 10px; }
+  .prose :global(p) { max-width: none; margin: 0 0 18px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 22px; margin: 0 0 18px; }
+  .prose :global(li) { margin: 6px 0; }
+  .prose :global(a) { color: var(--accent); text-underline-offset: 3px; }
+  .prose :global(strong) { color: var(--ink); font-weight: 600; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 8px 0 24px; font-size: 16px; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .prose :global(th) { font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--ink); background: var(--paper); }
+  .prose :global(blockquote) { margin: 0 0 18px; padding: 4px 0 4px 20px; border-left: 3px solid var(--hair); color: var(--mute); }
+
+  .sources { margin-top: 48px; padding-top: 8px; border-top: 1px solid var(--ink); }
+  .sources h2 { font-size: 20px; margin: 16px 0 8px; }
+  .sources ol { font-size: 15px; }
+  .disclaimer { margin-top: 32px; font-size: 14px; color: var(--mute); }
+
+  .svc { border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 20px 24px 24px; display: grid; gap: 14px; }
+  .s-cap { font: 600 13px/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+  .svc a:not(.btn) { text-decoration: none; display: grid; gap: 6px; }
+  .svc b { font: var(--hw) 18px/1.3 var(--sans); color: var(--ink); }
+  .svc a:hover b { color: var(--accent); }
+  .svc small { font-size: 14px; color: var(--mute); line-height: 1.5; }
+  .svc .btn { justify-self: start; }
+
+  .talk { background: var(--night); color: var(--on-night); }
+  .talk h2 { color: #fff; }
+  .talk .lead { color: var(--night-mute); }
+  .t-grid { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-items: end; }
+  .t-grid .ctas { margin-top: 0; }
+
+  .m-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .o-title { font-size: 24px; margin: 0; }
+  .more { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .card { display: grid; gap: 8px; align-content: start; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; transition: border-color 0.15s; }
+  .card:hover { border-color: var(--accent); }
+  .card .tag { font: 600 12px/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  .card b { font: var(--hw) 18px/1.35 var(--sans); color: var(--ink); }
+  .card small { font-size: 14px; color: var(--mute); }
+
+  @media (min-width: 720px) { .more { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) {
+    .a-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(48px, 6vw, 96px); }
+    .side { position: sticky; top: 104px; align-self: start; }
+    .t-grid { grid-template-columns: minmax(0, 1.4fr) auto; }
+  }
+</style>

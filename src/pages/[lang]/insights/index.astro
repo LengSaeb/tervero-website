@@ -1,0 +1,70 @@
+---
+// Insights list: newest first. Built only for languages that have at least one article.
+import Base from '../../../layouts/Base.astro';
+import { breadcrumbs } from '../../../seo';
+import { insightsListGraph } from '../../../seo';
+import { t, href, type Locale } from '../../../i18n';
+import { insights, insightLocales, parseId, formatDate, isoDate } from '../../../insights';
+
+export async function getStaticPaths() {
+  return (await insightLocales()).map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const d = t(locale);
+const L = d.insights;
+const items = await insights(locale);
+const have = await insightLocales();
+const alternates = Object.fromEntries(have.map((l) => [l, href(l, 'insights')]));
+---
+
+<Base
+  locale={locale}
+  title={d.meta.titles.insights}
+  description={L.lead}
+  alternates={alternates}
+  schema={[insightsListGraph(locale, items, Astro.site), breadcrumbs(locale, Astro.site, [[L.title, href(locale, 'insights')]])]}
+>
+  <section class="band page-head">
+    <div class="wrap">
+      <span class="cap">{L.caption}</span>
+      <h1>{L.title}</h1>
+      <p class="lead">{L.lead}</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      {items.length === 0 ? <p class="muted">{L.empty}</p> : (
+        <ol class="list">
+          {items.map((e) => (
+            <li>
+              <article>
+                <div class="meta">
+                  <span class="tag">{d.services[e.data.service].title}</span>
+                  <time datetime={isoDate(e.data.date)}>{formatDate(e.data.date, locale)}</time>
+                </div>
+                <h2><a href={href(locale, `insights/${parseId(e.id).slug}`)}>{e.data.title}</a></h2>
+                <p>{e.data.description}</p>
+                <a class="arrow" href={href(locale, `insights/${parseId(e.id).slug}`)} aria-hidden="true" tabindex="-1">{L.read}</a>
+              </article>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .list li { border-bottom: 1px solid var(--line); }
+  .list article { padding: clamp(28px, 4vw, 40px) 0; display: grid; gap: 4px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; color: var(--mute); margin-bottom: 8px; }
+  .tag { font: 600 12px/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  :lang(zh) .tag { letter-spacing: 0.02em; }
+  .list h2 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25; margin: 0 0 8px; max-width: 32em; }
+  .list h2 a { text-decoration: none; }
+  .list h2 a:hover { color: var(--accent); }
+  .list p { color: var(--text); margin-bottom: 12px; }
+</style>

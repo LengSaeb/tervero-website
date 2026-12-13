@@ -1,10 +1,11 @@
 import type { APIRoute } from 'astro';
 import { site } from '../config';
 import { t, details, href, serviceKeys } from '../i18n';
+import { insights, parseId } from '../insights';
 
 // llms.txt (https://llmstxt.org): a plain Markdown summary of the site for AI assistants,
 // built from the same English content as the pages so it never drifts.
-export const GET: APIRoute = ({ site: base }) => {
+export const GET: APIRoute = async ({ site: base }) => {
   const d = t('en');
   const x = details('en');
   const url = (p: string) => new URL(p, base).href;
@@ -45,6 +46,14 @@ export const GET: APIRoute = ({ site: base }) => {
       ...c.faq.flatMap((f) => [`**${f.q}**`, '', f.a, '']),
     );
   }
+  // Articles: English versions, or the first available language when there is no English one.
+  const articles = new Map<string, string>();
+  for (const e of await insights()) {
+    const { lang, slug } = parseId(e.id);
+    if (articles.has(slug) && lang !== 'en') continue;
+    articles.set(slug, `- [${e.data.title}](${url(href(lang, `insights/${slug}`))})${lang === 'en' ? '' : ` (${lang})`}: ${e.data.description}`);
+  }
+  if (articles.size) lines.push('## Insights', '', ...articles.values(), '');
   lines.push(
     '## How we engage',
     '',

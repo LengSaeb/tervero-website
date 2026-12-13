@@ -4,6 +4,7 @@ const de: Dictionary = {
   meta: {
     title: 'Tervero: Retail-Betrieb, laufende Compliance und KI-Einführung in Europa',
     titles: {
+      insights: 'Insights: Geschäft in Europa, verständlich erklärt',
       services: 'Beratung für Unternehmen in Europa: Retail, Compliance, KI',
       retail: 'Retail-Expansion in Europa: Gesellschaft, Standorte, USt, PSP',
       compliance: 'Laufende EU-Compliance: GPSR, CRA, AI Act, EPR',
@@ -17,6 +18,7 @@ const de: Dictionary = {
   },
   nav: {
     services: 'Leistungen',
+    insights: 'Insights',
     engagement: 'Zusammenarbeit',
     about: 'Über uns',
     contact: 'Kontakt',
@@ -160,6 +162,24 @@ const de: Dictionary = {
     privacy: 'Datenschutz',
     germanBinding: 'Die deutsche Fassung dieser Seite ist verbindlich.',
     draft: 'Entwurf. Die Unternehmensangaben werden nach der Eintragung ins Handelsregister ergänzt.',
+  },
+  insights: {
+    caption: 'Insights',
+    title: 'Insights',
+    lead: 'Praxisnahe Antworten zu Gründung, Betrieb und Compliance in Europa: steuerliche Registrierung, Zahlungen, Produktvorschriften und KI-Regulierung. Von unseren Beratern und Engineers, mit Links zu den amtlichen Quellen.',
+    inBrief: 'Kurz gefasst',
+    published: 'Veröffentlicht',
+    updated: 'Aktualisiert',
+    minRead: 'Min. Lesezeit',
+    sources: 'Quellen',
+    related: 'Passende Leistung',
+    more: 'Weitere Insights',
+    all: 'Alle Insights',
+    read: 'Artikel lesen',
+    disclaimer: 'Dieser Artikel ist eine allgemeine Information und keine Rechts- oder Steuerberatung. Regeln ändern sich; prüfen Sie die Quellen und lassen Sie sich im Einzelfall beraten.',
+    ctaTitle: 'Fragen zu Ihrem Fall?',
+    ctaText: 'In einem 30-minütigen Gespräch sehen wir uns Ihre Situation an und sagen Ihnen, was gilt und was zuerst zu tun ist.',
+    empty: 'Die ersten Artikel sind in Vorbereitung.',
   },
   footer: {
     tagline: 'Retail-Betrieb, laufende Compliance und KI-Einführung für Unternehmen mit Geschäft in der EU.',
