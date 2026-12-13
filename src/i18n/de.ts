@@ -3,6 +3,15 @@ import type { Dictionary } from './en';
 const de: Dictionary = {
   meta: {
     title: 'Tervero: Retail-Betrieb, laufende Compliance und KI-Einführung in Europa',
+    titles: {
+      services: 'Beratung für Unternehmen in Europa: Retail, Compliance, KI',
+      retail: 'Retail-Expansion in Europa: Gesellschaft, Standorte, USt, PSP',
+      compliance: 'Laufende EU-Compliance: GPSR, CRA, AI Act, EPR',
+      ai: 'KI-Einführung: KI-Agenten im Betrieb, AI-Act-konform',
+      engagement: 'Zusammenarbeit: Projekte, FDE und laufender Support',
+      about: 'Über Tervero, Beratungs- und Umsetzungsfirma in Berlin',
+      contact: 'Kontakt zu Tervero in Berlin',
+    },
     description:
       'Retail-Betrieb und Rollout, laufende EU-Compliance und KI-Einführung für Unternehmen mit Geschäft in Europa. Berater und Ingenieure mit Sitz in Berlin.',
   },

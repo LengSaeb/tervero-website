@@ -2,6 +2,7 @@
 // Detail page for one core service, structured like a consultancy service page:
 // intro and key facts, challenge, regulatory context, approach, offer, deliverables, work, FAQ, CTA.
 import Base from '../../../layouts/Base.astro';
+import { serviceGraph } from '../../../seo';
 import { t, details, href, bookLink, locales, serviceKeys, type Locale, type ServiceKey } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -21,7 +22,7 @@ const cases = c.cases.map((name) => d.work.items.find((w) => w.name === name)).f
 const others = serviceKeys.filter((k) => k !== key);
 ---
 
-<Base locale={locale} title={s.title} description={c.intro}>
+<Base locale={locale} title={d.meta.titles[key]} description={c.intro} schema={serviceGraph(locale, key, Astro.site)}>
   <section class="band page-head d-head">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">

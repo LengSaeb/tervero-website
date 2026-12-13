@@ -15,6 +15,9 @@ export const site = {
   // Google Analytics 4 measurement ID (G-XXXXXXXXXX). When set, a cookie consent banner
   // appears and GA4 loads only after the visitor accepts. Leave empty to disable.
   ga4Id: 'G-Q17ZCC4QZ0',
+  // Official profiles (LinkedIn company page, Crunchbase, ...). Listed as sameAs in the
+  // structured data so search and AI engines can link them to this site.
+  sameAs: [] as string[],
   // false adds noindex to every page and disallows crawling in robots.txt.
   indexable: true,
 };
@@ -25,4 +28,5 @@ export const defaultLocale: Locale = 'en';
 
 export const htmlLang: Record<Locale, string> = { en: 'en', zh: 'zh-CN', de: 'de' };
 export const localeLabel: Record<Locale, string> = { en: 'EN', zh: '中', de: 'DE' };
+export const ogLocale: Record<Locale, string> = { en: 'en_US', zh: 'zh_CN', de: 'de_DE' };
 export const localeName: Record<Locale, string> = { en: 'English', zh: '中文', de: 'Deutsch' };
