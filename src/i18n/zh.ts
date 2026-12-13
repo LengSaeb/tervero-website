@@ -4,6 +4,7 @@ const zh: Dictionary = {
   meta: {
     title: '泰帆诺 Tervero：您在欧洲的零售运营、持续合规与 AI 落地团队',
     titles: {
+      insights: '洞察：在欧洲开展业务的实务解答',
       services: '欧洲业务咨询服务：零售运营、持续合规、AI 落地',
       retail: '欧洲零售拓展：公司设立、选址、增值税与支付（PSP）',
       compliance: '欧盟持续合规：GPSR、CRA、AI 法案、包装 EPR',
@@ -16,6 +17,7 @@ const zh: Dictionary = {
   },
   nav: {
     services: '服务',
+    insights: '洞察',
     engagement: '合作方式',
     about: '关于',
     contact: '联系',
@@ -159,6 +161,24 @@ const zh: Dictionary = {
     privacy: '隐私政策',
     germanBinding: '本页以德文版本为准。',
     draft: '草稿。公司信息将在商业登记完成后补全。',
+  },
+  insights: {
+    caption: '洞察',
+    title: '洞察',
+    lead: '关于在欧洲设立、运营与持续合规的实务解答：税务登记、支付、产品法规与 AI 监管。由我们的顾问与工程师撰写，并附官方来源链接。',
+    inBrief: '要点',
+    published: '发布于',
+    updated: '更新于',
+    minRead: '分钟阅读',
+    sources: '参考来源',
+    related: '相关服务',
+    more: '更多洞察',
+    all: '全部洞察',
+    read: '阅读全文',
+    disclaimer: '本文为一般性信息，不构成法律或税务建议。法规可能变化，请核对所列来源，并就具体情况寻求专业意见。',
+    ctaTitle: '想了解您的具体情况？',
+    ctaText: '30 分钟通话里，我们看看您的情况，告诉您哪些规定适用、第一步该做什么。',
+    empty: '首批文章正在准备中。',
   },
   footer: {
     tagline: '为在欧盟开展业务的企业提供零售运营、持续合规与 AI 落地服务。',

@@ -2,6 +2,7 @@
 // Only facts that are on the site: no street address, phone or founders until they are published.
 import { site, htmlLang, type Locale } from './config';
 import { t, details, href, serviceKeys, type ServiceKey } from './i18n';
+import { parseId, isoDate, type Insight } from './insights';
 
 type Json = Record<string, unknown>;
 
@@ -93,6 +94,56 @@ export function serviceGraph(locale: Locale, key: ServiceKey, base: URL | undefi
       [s.title, href(locale, `services/${key}`)],
     ]),
   ];
+}
+
+/** Article for one Insights page. Author and publisher are the firm (no named authors yet). */
+export function articleGraph(locale: Locale, entry: Insight, slug: string, minutes: number, base: URL | undefined): Json {
+  const a = entry.data;
+  const url = abs(href(locale, `insights/${slug}`), base);
+  const node: Json = {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: a.title,
+    description: a.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: htmlLang[locale],
+    datePublished: isoDate(a.date),
+    dateModified: isoDate(a.updated ?? a.date),
+    author: { '@id': orgId(base) },
+    publisher: { '@id': orgId(base) },
+    image: abs('/og-image.png', base),
+    timeRequired: `PT${minutes}M`,
+    articleSection: t(locale).services[a.service].title,
+    about: { '@id': abs(`${href(locale, `services/${a.service}`)}#service`, base) },
+    isPartOf: { '@id': abs(`${href(locale, 'insights')}#list`, base) },
+  };
+  if (a.summary.length) node.abstract = a.summary.join(' ');
+  if (a.sources.length) node.citation = a.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url }));
+  return node;
+}
+
+/** CollectionPage + ItemList for the Insights list page. */
+export function insightsListGraph(locale: Locale, items: Insight[], base: URL | undefined): Json {
+  const url = abs(href(locale, 'insights'), base);
+  return {
+    '@type': 'CollectionPage',
+    '@id': `${url}#list`,
+    url,
+    name: t(locale).insights.title,
+    description: t(locale).insights.lead,
+    inLanguage: htmlLang[locale],
+    publisher: { '@id': orgId(base) },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: items.map((e, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: abs(href(locale, `insights/${parseId(e.id).slug}`), base),
+        name: e.data.title,
+      })),
+    },
+  };
 }
 
 /** BreadcrumbList starting at the locale home page. */

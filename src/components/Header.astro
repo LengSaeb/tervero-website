@@ -1,14 +1,21 @@
 ---
 // Standard consultancy header: logo left, inline navigation, language switch and CTA right.
 // Below 960px the navigation collapses into a dropdown panel.
-import { t, href, bookLink, switchLocale, locales, serviceKeys, type Locale } from '../i18n';
+import { t, href, bookLink, locales, serviceKeys, type Locale } from '../i18n';
 import { localeLabel, localeName, site } from '../config';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props {
+  locale: Locale;
+  /** Target of each language link (same page in that language, or a fallback). */
+  langLinks: Record<Locale, string>;
+  /** Show the Insights link (only once this language has published articles). */
+  hasInsights: boolean;
+}
+const { locale, langLinks, hasInsights } = Astro.props;
 const d = t(locale);
 const path = Astro.url.pathname;
 const links = [
+  ...(hasInsights ? ([['insights', d.nav.insights]] as const) : []),
   ['engagement', d.nav.engagement],
   ['about', d.nav.about],
   ['contact', d.nav.contact],
@@ -38,7 +45,7 @@ const links = [
       ))}
       <div class="lang" role="group" aria-label={d.nav.language}>
         {locales.map((l) => (
-          <a href={switchLocale(path, l)} hreflang={l} lang={l} title={localeName[l]} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a>
+          <a href={langLinks[l]} hreflang={l} lang={l} title={localeName[l]} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a>
         ))}
       </div>
       <a class="btn primary sm" {...bookLink(locale)}>{d.cta.book}</a>
@@ -68,7 +75,7 @@ const links = [
   .hdr { position: fixed; inset: 0 0 auto 0; z-index: 30; background: rgba(255, 255, 255, 0.96); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
   .bar { max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .logo { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); }
-  .word { font: 700 17px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; }
+  .word { white-space: nowrap; hyphens: none; font: 700 17px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; }
   .zh { font: 400 14px/1 var(--sans); color: var(--mute); padding-left: 10px; border-left: 1px solid var(--line); }
   .main { display: none; }
   .main > a:not(.btn) { text-decoration: none; color: var(--text); font: 500 15px/1 var(--sans); padding: 8px 0; }
@@ -103,5 +110,13 @@ const links = [
     .menu-btn { display: none; }
     .main, :global(.menu-open) .main { display: flex; flex-direction: row; align-items: center; gap: 28px; position: static; padding: 0; border: 0; box-shadow: none; background: none; }
   }
+  .main > a:not(.btn), .dd > a { white-space: nowrap; }
+  @media (min-width: 960px) and (max-width: 1279px) {
+    .main, :global(.menu-open) .main { gap: 20px; }
+    .zh { display: none; }
+    .lang { padding-left: 14px; }
+  }
+  /* German labels are long: the header CTA returns at 1140px; every page has its own booking CTA */
+  @media (min-width: 960px) and (max-width: 1139px) { :lang(de) .main > .btn { display: none; } }
   @media (max-width: 420px) { .zh { display: none; } }
 </style>

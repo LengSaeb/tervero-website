@@ -62,3 +62,26 @@ Live project: Vercel team **Novawerk**, project `tervero-website`. Every push to
 
 - `LengSaeb/project-draco`: DPP (Digital Product Passport) knowledge base, source for the Insights section.
 - `LengSaeb/draco-epr-check`: EPR registration self-check (WeChat mini program + registry verification backend).
+
+## Insights (articles)
+
+Articles live in `src/content/insights/<lang>/<slug>.md` (`en`, `zh`, `de`). The same file name in
+several language folders marks translations of one article; a language without the file simply has no
+version (hreflang and the language switcher handle that). Front matter (schema in `src/content.config.ts`):
+
+```yaml
+title: What VAT registrations does a retailer need in Germany?
+description: One or two sentences; used as lead, meta description and in llms.txt.
+date: 2027-01-15
+updated: 2027-02-01        # optional
+service: retail            # retail | compliance | ai
+summary:                   # "In brief" box, answer first
+  - ...
+sources:                   # official sources, listed at the end and as citations
+  - title: Bundeszentralamt für Steuern
+    url: https://www.bzst.de/
+draft: true                # optional; drafts show in `npm run dev` only
+```
+
+The list page `/<lang>/insights/` and the "Insights" navigation link appear only for languages with at
+least one published article. Articles are added to the sitemap, `llms.txt` and get Article JSON-LD.

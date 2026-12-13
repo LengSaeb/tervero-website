@@ -6,6 +6,7 @@ const en = {
     title: 'Tervero: retail operations, ongoing compliance and AI deployment in Europe',
     // Search-result titles (the <title> tag) for inner pages; " · Tervero" is appended.
     titles: {
+      insights: 'Insights: doing business in Europe, explained',
       services: 'Consulting services in Europe: retail, compliance, AI',
       retail: 'Retail expansion in Europe: entity, locations, VAT, PSP',
       compliance: 'Ongoing EU compliance: GPSR, CRA, AI Act, EPR',
@@ -19,6 +20,7 @@ const en = {
   },
   nav: {
     services: 'Services',
+    insights: 'Insights',
     engagement: 'How we engage',
     about: 'About',
     contact: 'Contact',
@@ -163,6 +165,24 @@ const en = {
     privacy: 'Privacy policy',
     germanBinding: 'The German version of this page is legally binding.',
     draft: 'Draft. Company details will be completed after commercial register entry.',
+  },
+  insights: {
+    caption: 'Insights',
+    title: 'Insights',
+    lead: 'Practical answers on setting up, operating and staying compliant in Europe: tax registration, payments, product rules and AI regulation. Written by our consultants and engineers, with links to the official sources.',
+    inBrief: 'In brief',
+    published: 'Published',
+    updated: 'Updated',
+    minRead: 'min read',
+    sources: 'Sources',
+    related: 'Related service',
+    more: 'More insights',
+    all: 'All insights',
+    read: 'Read article',
+    disclaimer: 'This article is general information, not legal or tax advice. Rules change; check the sources and get advice for your specific case.',
+    ctaTitle: 'Questions about your case?',
+    ctaText: 'In a 30-minute call we look at your situation and tell you what applies and what to do first.',
+    empty: 'The first articles are in preparation.',
   },
   footer: {
     tagline: 'Retail operations, ongoing compliance and AI deployment for companies doing business in the EU.',

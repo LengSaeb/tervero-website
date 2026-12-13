@@ -1,11 +1,10 @@
 ---
-import { t, href, switchLocale, locales, type Locale } from '../i18n';
+import { t, href, locales, type Locale } from '../i18n';
 import { site, localeLabel } from '../config';
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; langLinks: Record<Locale, string>; hasInsights: boolean }
+const { locale, langLinks, hasInsights } = Astro.props;
 const d = t(locale);
 const year = new Date().getFullYear();
-const path = Astro.url.pathname;
 ---
 
 <footer class="ftr">
@@ -21,6 +20,7 @@ const path = Astro.url.pathname;
     </nav>
     <nav aria-label={site.brand}>
       <span class="h">{site.brand}</span>
+      {hasInsights && <a href={href(locale, 'insights')}>{d.nav.insights}</a>}
       <a href={href(locale, 'engagement')}>{d.nav.engagement}</a>
       <a href={href(locale, 'about')}>{d.nav.about}</a>
       <a href={href(locale, 'contact')}>{d.nav.contact}</a>
@@ -34,7 +34,7 @@ const path = Astro.url.pathname;
   </div>
   <div class="wrap base">
     <span>© {year} {site.legalName}</span>
-    <span class="langs">{locales.map((l) => <a href={switchLocale(path, l)} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a>)}</span>
+    <span class="langs">{locales.map((l) => <a href={langLinks[l]} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a>)}</span>
   </div>
 </footer>
 

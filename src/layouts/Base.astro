@@ -9,7 +9,8 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Consent from '../components/Consent.astro';
-import { t, switchLocale, locales, defaultLocale, type Locale } from '../i18n';
+import { t, href, switchLocale, locales, defaultLocale, type Locale } from '../i18n';
+import { insightLocales } from '../insights';
 import { htmlLang, ogLocale, site } from '../config';
 import { siteGraph, ldJson } from '../seo';
 
@@ -21,15 +22,28 @@ interface Props {
   schema?: Record<string, unknown>[];
   /** Keep this page out of search results (e.g. 404). */
   noindex?: boolean;
+  /** og:type; articles pass 'article'. */
+  ogType?: 'website' | 'article';
+  /**
+   * Language versions of this page, for hreflang and the language switchers. Defaults to the
+   * same path in every locale. Pages that do not exist in every language (articles) pass the
+   * ones that do; the switchers then send the other languages to `langFallback`.
+   */
+  alternates?: Partial<Record<Locale, string>>;
+  langFallback?: Partial<Record<Locale, string>>;
 }
 
-const { locale, title, description, schema = [], noindex = false } = Astro.props;
+const { locale, title, description, schema = [], noindex = false, ogType = 'website', alternates, langFallback = {} } = Astro.props;
 const d = t(locale);
 const pageTitle = title ? `${title} · Tervero` : d.meta.title;
 const pageDescription = description ?? d.meta.description;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
 const graph = ldJson([...siteGraph(locale, Astro.site), ...schema]);
+const alts: Partial<Record<Locale, string>> = alternates ?? Object.fromEntries(locales.map((l) => [l, switchLocale(path, l)]));
+const langLinks = Object.fromEntries(locales.map((l) => [l, alts[l] ?? langFallback[l] ?? href(l)])) as Record<Locale, string>;
+const hasInsights = (await insightLocales()).includes(locale);
+const xDefault = alts[defaultLocale] ?? alts[locale];
 ---
 
 <!doctype html>
@@ -42,12 +56,12 @@ const graph = ldJson([...siteGraph(locale, Astro.site), ...schema]);
     {locale === 'zh' && [notoSc400, notoSc500].map((h) => <link rel="stylesheet" href={h} />)}
     {(!site.indexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    {locales.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(switchLocale(path, l), Astro.site)} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(switchLocale(path, defaultLocale), Astro.site)} />
-    <meta property="og:type" content="website" />
+    {locales.filter((l) => alts[l]).map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(alts[l]!, Astro.site)} />)}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault, Astro.site)} />}
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Tervero" />
     <meta property="og:locale" content={ogLocale[locale]} />
-    {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    {locales.filter((l) => l !== locale && alts[l]).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
@@ -68,11 +82,11 @@ const graph = ldJson([...siteGraph(locale, Astro.site), ...schema]);
   </head>
   <body>
     <a class="skip" href="#main">{d.nav.skip}</a>
-    <Header locale={locale} />
+    <Header locale={locale} langLinks={langLinks} hasInsights={hasInsights} />
     <main id="main">
       <slot />
     </main>
-    <Footer locale={locale} />
+    <Footer locale={locale} langLinks={langLinks} hasInsights={hasInsights} />
     {site.ga4Id && <Consent locale={locale} />}
   </body>
 </html>
