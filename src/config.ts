@@ -14,7 +14,7 @@ export const site = {
   analytics: true,
   // Google Analytics 4 measurement ID (G-XXXXXXXXXX). When set, a cookie consent banner
   // appears and GA4 loads only after the visitor accepts. Leave empty to disable.
-  ga4Id: '',
+  ga4Id: 'G-Q17ZCC4QZ0',
   // false adds noindex to every page and disallows crawling in robots.txt.
   indexable: true,
 };
