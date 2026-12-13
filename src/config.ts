@@ -12,6 +12,9 @@ export const site = {
   // Vercel Web Analytics (cookieless, no consent banner needed). Also enable it in the
   // Vercel project under Analytics, otherwise the script request returns 404.
   analytics: true,
+  // Google Analytics 4 measurement ID (G-XXXXXXXXXX). When set, a cookie consent banner
+  // appears and GA4 loads only after the visitor accepts. Leave empty to disable.
+  ga4Id: 'G-Q17ZCC4QZ0',
   // false adds noindex to every page and disallows crawling in robots.txt.
   indexable: true,
 };

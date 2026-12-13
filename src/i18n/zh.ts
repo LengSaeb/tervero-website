@@ -137,6 +137,13 @@ const zh: Dictionary = {
     bookTitle: '希望直接通话？',
     bookText: '在我们的日历中直接预约 30 分钟通话。',
   },
+  consent: {
+    text: '我们希望使用 Google Analytics cookie 了解访客如何使用本网站。仅在您同意后才会设置。',
+    accept: '同意',
+    decline: '拒绝',
+    more: '隐私政策',
+    settings: 'Cookie 设置',
+  },
   legal: {
     heading: '法律',
     impressum: '法律声明',
