@@ -4,6 +4,16 @@
 const en = {
   meta: {
     title: 'Tervero: retail operations, ongoing compliance and AI deployment in Europe',
+    // Search-result titles (the <title> tag) for inner pages; " · Tervero" is appended.
+    titles: {
+      services: 'Consulting services in Europe: retail, compliance, AI',
+      retail: 'Retail expansion in Europe: entity, locations, VAT, PSP',
+      compliance: 'Ongoing EU compliance: GPSR, CRA, AI Act, EPR',
+      ai: 'AI deployment: AI agents in production, AI Act ready',
+      engagement: 'How we engage: projects, FDE and ongoing support',
+      about: 'About Tervero, consulting and delivery firm in Berlin',
+      contact: 'Contact Tervero in Berlin',
+    },
     description:
       'Retail business operation and deployment, ongoing EU compliance and AI deployment for companies doing business in Europe. Consultants and engineers based in Berlin.',
   },

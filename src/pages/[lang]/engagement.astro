@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { breadcrumbs } from '../../seo';
 import { t, href, bookLink, localePaths, type Locale } from '../../i18n';
 
 export const getStaticPaths = localePaths;
@@ -8,7 +9,7 @@ const d = t(locale);
 const e = d.engagement;
 ---
 
-<Base locale={locale} title={e.title} description={e.lead}>
+<Base locale={locale} schema={[breadcrumbs(locale, Astro.site, [[e.title, href(locale, 'engagement')]])]} title={d.meta.titles.engagement} description={e.lead}>
   <section class="band page-head">
     <div class="wrap">
       <h1>{e.title}</h1>

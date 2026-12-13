@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { breadcrumbs } from '../../seo';
 import { t, href, localePaths, type Locale } from '../../i18n';
 import { site } from '../../config';
 
@@ -10,7 +11,7 @@ const c = d.contact;
 const live = site.contactEmail !== '';
 ---
 
-<Base locale={locale} title={c.title} description={c.lead}>
+<Base locale={locale} schema={[breadcrumbs(locale, Astro.site, [[c.title, href(locale, 'contact')]])]} title={d.meta.titles.contact} description={c.lead}>
   <section class="band page-head">
     <div class="wrap">
       <h1>{c.title}</h1>

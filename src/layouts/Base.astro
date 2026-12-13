@@ -1,27 +1,35 @@
 ---
 import '@fontsource-variable/inter/wght.css';
-import '@fontsource/noto-sans-sc/400.css';
-import '@fontsource/noto-sans-sc/500.css';
+// Noto Sans SC is ~100 KB of @font-face rules (gzipped), so only Chinese pages load it.
+// Elsewhere the few Chinese labels (language switcher) fall back to system fonts.
+import notoSc400 from '@fontsource/noto-sans-sc/400.css?url';
+import notoSc500 from '@fontsource/noto-sans-sc/500.css?url';
 import '@fontsource-variable/source-serif-4/opsz.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Consent from '../components/Consent.astro';
 import { t, switchLocale, locales, defaultLocale, type Locale } from '../i18n';
-import { htmlLang, site } from '../config';
+import { htmlLang, ogLocale, site } from '../config';
+import { siteGraph, ldJson } from '../seo';
 
 interface Props {
   locale: Locale;
   title?: string;
   description?: string;
+  /** Extra schema.org nodes for this page (Organization and WebSite are always included). */
+  schema?: Record<string, unknown>[];
+  /** Keep this page out of search results (e.g. 404). */
+  noindex?: boolean;
 }
 
-const { locale, title, description } = Astro.props;
+const { locale, title, description, schema = [], noindex = false } = Astro.props;
 const d = t(locale);
 const pageTitle = title ? `${title} · Tervero` : d.meta.title;
 const pageDescription = description ?? d.meta.description;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
+const graph = ldJson([...siteGraph(locale, Astro.site), ...schema]);
 ---
 
 <!doctype html>
@@ -31,18 +39,25 @@ const canonical = new URL(path, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    {!site.indexable && <meta name="robots" content="noindex, nofollow" />}
+    {locale === 'zh' && [notoSc400, notoSc500].map((h) => <link rel="stylesheet" href={h} />)}
+    {(!site.indexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     {locales.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(switchLocale(path, l), Astro.site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(switchLocale(path, defaultLocale), Astro.site)} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tervero" />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tervero" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+    <script type="application/ld+json" set:html={graph} />
     <meta name="theme-color" content="#0a1e36" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

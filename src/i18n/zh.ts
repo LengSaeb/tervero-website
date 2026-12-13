@@ -3,6 +3,15 @@ import type { Dictionary } from './en';
 const zh: Dictionary = {
   meta: {
     title: '泰帆诺 Tervero：您在欧洲的零售运营、持续合规与 AI 落地团队',
+    titles: {
+      services: '欧洲业务咨询服务：零售运营、持续合规、AI 落地',
+      retail: '欧洲零售拓展：公司设立、选址、增值税与支付（PSP）',
+      compliance: '欧盟持续合规：GPSR、CRA、AI 法案、包装 EPR',
+      ai: 'AI 落地：生产环境中的 AI 智能体，符合欧盟 AI 法案',
+      engagement: '合作方式：项目交付、驻场工程师（FDE）、持续支持',
+      about: '关于泰帆诺：柏林的咨询与交付公司',
+      contact: '联系泰帆诺（柏林）',
+    },
     description: '面向在欧洲开展业务的企业：零售业务运营与部署、持续合规、AI 落地。顾问与工程师常驻柏林。',
   },
   nav: {
