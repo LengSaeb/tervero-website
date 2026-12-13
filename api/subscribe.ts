@@ -1,7 +1,7 @@
 // Vercel Function: POST /api/subscribe  { email, lang, website }
 // Starts Brevo's double opt-in: Brevo emails a confirmation link, and only after the click is the
 // address added to the newsletter list of that language. Needs BREVO_API_KEY in the Vercel env.
-import { site, locales, type Locale } from '../src/config';
+import { site, locales, type Locale } from '../src/config.js'; // .js: Vercel compiles config.ts next to this function
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const json = (status: number, body: object) =>
