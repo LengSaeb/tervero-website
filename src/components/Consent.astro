@@ -10,10 +10,12 @@ const c = t(locale).consent;
 ---
 
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label={c.settings} data-ga={site.ga4Id} hidden>
-  <p>{c.text} <a href={href(locale, 'privacy')}>{c.more}</a></p>
-  <div class="actions">
-    <button class="btn sm" type="button" data-consent="denied">{c.decline}</button>
-    <button class="btn sm" type="button" data-consent="granted">{c.accept}</button>
+  <div class="inner">
+    <p><strong>{c.settings}</strong>{c.text} <a href={href(locale, 'privacy')}>{c.more}</a></p>
+    <div class="actions">
+      <button class="btn light primary" type="button" data-consent="denied">{c.decline}</button>
+      <button class="btn light primary" type="button" data-consent="granted">{c.accept}</button>
+    </div>
   </div>
 </div>
 
@@ -68,10 +70,13 @@ const c = t(locale).consent;
 </script>
 
 <style>
-  .consent { position: fixed; z-index: 50; left: var(--gutter); right: var(--gutter); bottom: 20px; max-width: 640px; margin: 0 auto; background: #fff; color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(11, 31, 51, 0.16); padding: 18px 20px; display: grid; gap: 14px; font-size: 14px; line-height: 1.55; }
+  .consent { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; background: var(--night); color: var(--on-night); border-top: 3px solid var(--accent); box-shadow: 0 -12px 40px rgba(11, 31, 51, 0.35); padding: 24px var(--gutter); }
   .consent[hidden] { display: none; }
-  .consent p { margin: 0; }
-  .consent a { color: var(--accent); }
-  .actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
-  .actions .btn { min-width: 112px; }
+  .inner { max-width: var(--max); margin: 0 auto; display: grid; gap: 18px; align-items: center; }
+  .consent p { margin: 0; font-size: 16px; line-height: 1.6; }
+  .consent strong { display: block; color: #fff; font-size: 18px; margin-bottom: 6px; }
+  .consent a { color: #fff; text-decoration: underline; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .actions .btn { flex: 1 1 160px; min-height: 50px; font-size: 16px; font-weight: 600; }
+  @media (min-width: 860px) { .inner { grid-template-columns: minmax(0, 1fr) auto; gap: 40px; } .actions { flex-wrap: nowrap; } .actions .btn { flex: 0 0 180px; } }
 </style>
