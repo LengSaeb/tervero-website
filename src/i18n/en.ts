@@ -140,6 +140,13 @@ const en = {
     bookTitle: 'Prefer a call?',
     bookText: 'Book a 30-minute call directly in our calendar.',
   },
+  consent: {
+    text: 'We would like to use Google Analytics cookies to understand how visitors use this site. They are only set if you agree.',
+    accept: 'Accept',
+    decline: 'Decline',
+    more: 'Privacy policy',
+    settings: 'Cookie settings',
+  },
   legal: {
     heading: 'Legal',
     impressum: 'Legal notice',

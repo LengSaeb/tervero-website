@@ -1,0 +1,77 @@
+---
+// Cookie consent for Google Analytics 4. GA4 (gtag.js) is not requested and no cookie is
+// set until the visitor clicks Accept. The choice is kept in localStorage; "Cookie settings"
+// in the footer reopens the banner so consent can be withdrawn (GA cookies are then deleted).
+import { t, href, type Locale } from '../i18n';
+import { site } from '../config';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = t(locale).consent;
+---
+
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label={c.settings} data-ga={site.ga4Id} hidden>
+  <p>{c.text} <a href={href(locale, 'privacy')}>{c.more}</a></p>
+  <div class="actions">
+    <button class="btn sm" type="button" data-consent="denied">{c.decline}</button>
+    <button class="btn sm" type="button" data-consent="granted">{c.accept}</button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'consent-ga4';
+  const box = document.getElementById('consent') as HTMLElement | null;
+  const id = box?.dataset.ga ?? '';
+  let loaded = false;
+
+  function load() {
+    if (loaded || !id) return;
+    loaded = true;
+    const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void };
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    w.gtag('js', new Date());
+    w.gtag('config', id);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(s);
+  }
+
+  function clearCookies() {
+    const host = location.hostname.split('.').slice(-2).join('.');
+    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga')).forEach((n) => {
+      for (const d of ['', `; domain=.${host}`, `; domain=${location.hostname}`]) document.cookie = `${n}=; Max-Age=0; path=/${d}`;
+    });
+  }
+
+  function get(): string | null { try { return localStorage.getItem(KEY); } catch { return null; } }
+  function set(v: string) { try { localStorage.setItem(KEY, v); } catch { /* storage unavailable */ } }
+
+  const choice = get();
+  if (choice === 'granted') load();
+  else if (choice !== 'denied' && box) box.hidden = false;
+
+  box?.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const v = b.dataset.consent!;
+      set(v);
+      box.hidden = true;
+      if (v === 'granted') load();
+      else if (loaded) { clearCookies(); location.reload(); }
+      else clearCookies();
+    }),
+  );
+  document.querySelectorAll('[data-consent-open]').forEach((a) =>
+    a.addEventListener('click', (e) => { e.preventDefault(); if (box) box.hidden = false; }),
+  );
+</script>
+
+<style>
+  .consent { position: fixed; z-index: 50; left: var(--gutter); right: var(--gutter); bottom: 20px; max-width: 640px; margin: 0 auto; background: #fff; color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(11, 31, 51, 0.16); padding: 18px 20px; display: grid; gap: 14px; font-size: 14px; line-height: 1.55; }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0; }
+  .consent a { color: var(--accent); }
+  .actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  .actions .btn { min-width: 112px; }
+</style>

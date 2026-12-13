@@ -29,6 +29,7 @@ const path = Astro.url.pathname;
       <span class="h">{d.legal.heading}</span>
       <a href={href(locale, 'impressum')}>{d.legal.impressum}</a>
       <a href={href(locale, 'privacy')}>{d.legal.privacy}</a>
+      {site.ga4Id && <a href="#" data-consent-open>{d.consent.settings}</a>}
     </nav>
   </div>
   <div class="wrap base">

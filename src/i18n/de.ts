@@ -138,6 +138,13 @@ const de: Dictionary = {
     bookTitle: 'Lieber telefonieren?',
     bookText: 'Buchen Sie ein 30-minütiges Gespräch direkt in unserem Kalender.',
   },
+  consent: {
+    text: 'Wir möchten Cookies von Google Analytics verwenden, um zu verstehen, wie Besucher diese Website nutzen. Sie werden nur mit Ihrer Einwilligung gesetzt.',
+    accept: 'Akzeptieren',
+    decline: 'Ablehnen',
+    more: 'Datenschutz',
+    settings: 'Cookie-Einstellungen',
+  },
   legal: {
     heading: 'Rechtliches',
     impressum: 'Impressum',
