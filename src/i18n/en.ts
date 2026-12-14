@@ -114,7 +114,7 @@ const en = {
     items: [
       { name: 'Novawerk', kind: 'Partner · AI in operations', d: 'An open, non-profit community. We built the AI agents that run its day-to-day work: drafting emails, preparing meetings and keeping the task board in order. Nothing goes out until a member has approved it.', url: 'https://novawerk.io', logo: '/logos/novawerk.svg' },
       { name: 'Aaden POS', kind: 'Project · AI in operations', d: 'Point-of-sale system for retail and restaurants in Europe. We deployed several AI agents in Aaden’s day-to-day operations, lowering operating and automation costs.', url: 'https://aaden-pos.com', logo: '/logos/aaden.png' },
-      { name: 'Lengsaeb Booking', kind: 'Our product · Compliance and AI', d: 'Tickets, till and loyalty for leisure venues such as trampoline parks and climbing gyms, compliant with German till rules (TSE, DSFinV-K). We are building an AI phone assistant for it that answers calls, handles questions and books directly into the system.', url: 'https://site.lengsaeb.com', logo: '/logos/lengsaeb.svg' },
+      { name: 'Lengsaeb Booking', kind: 'Our product · Compliance and AI', d: 'Tickets, till and loyalty for leisure venues such as trampoline parks and climbing gyms, compliant with German till rules (TSE, DSFinV-K). We are building an AI phone assistant for it that answers calls, handles questions and books directly into the system.', url: 'https://lengsaeb.com', logo: '/logos/lengsaeb.svg' },
     ],
   },
   steps: [

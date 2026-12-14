@@ -111,7 +111,7 @@ const de: Dictionary = {
     items: [
       { name: 'Novawerk', kind: 'Partner · KI im Betrieb', d: 'Eine offene Non-Profit-Community. Wir haben die KI-Agenten aufgebaut, die den Arbeitsalltag erledigen: E-Mails entwerfen, Meetings vorbereiten, das Aufgabenboard pflegen. Nach außen geht nichts ohne Freigabe eines Mitglieds.', url: 'https://novawerk.io', logo: '/logos/novawerk.svg' },
       { name: 'Aaden POS', kind: 'Projekt · KI im Betrieb', d: 'Kassensystem für Handel und Gastronomie in Europa. Wir haben im laufenden Betrieb von Aaden mehrere KI-Agenten eingesetzt und so Betriebs- und Automatisierungskosten gesenkt.', url: 'https://aaden-pos.com', logo: '/logos/aaden.png' },
-      { name: 'Lengsaeb Booking', kind: 'Eigenes Produkt · Compliance und KI', d: 'Tickets, Kasse und Kundenbindung für Freizeitanlagen wie Trampolinparks und Kletterhallen, konform mit den deutschen Kassenvorgaben (TSE, DSFinV-K). Wir entwickeln dafür einen KI-Telefonassistenten, der Anrufe annimmt, Fragen beantwortet und direkt bucht.', url: 'https://site.lengsaeb.com', logo: '/logos/lengsaeb.svg' },
+      { name: 'Lengsaeb Booking', kind: 'Eigenes Produkt · Compliance und KI', d: 'Tickets, Kasse und Kundenbindung für Freizeitanlagen wie Trampolinparks und Kletterhallen, konform mit den deutschen Kassenvorgaben (TSE, DSFinV-K). Wir entwickeln dafür einen KI-Telefonassistenten, der Anrufe annimmt, Fragen beantwortet und direkt bucht.', url: 'https://lengsaeb.com', logo: '/logos/lengsaeb.svg' },
     ],
   },
   steps: [
