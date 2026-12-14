@@ -43,10 +43,16 @@ const links = [
       {links.map(([page, label]) => (
         <a href={href(locale, page)} aria-current={path.startsWith(href(locale, page)) ? 'page' : undefined}>{label}</a>
       ))}
-      <div class="lang" role="group" aria-label={d.nav.language}>
-        {locales.map((l) => (
-          <a href={langLinks[l]} hreflang={l} lang={l} title={localeName[l]} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a>
-        ))}
+      <div class="lang">
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label={`${d.nav.language}: ${localeName[locale]}`}>
+          <svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></g></svg>
+          <span class="cur">{localeLabel[locale]}</span><span class="chev" aria-hidden="true"></span>
+        </button>
+        <ul class="lang-menu" id="lang-menu" aria-label={d.nav.language}>
+          {locales.map((l) => (
+            <li><a href={langLinks[l]} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}><span class="nm">{localeName[l]}</span><span class="cd">{localeLabel[l]}</span></a></li>
+          ))}
+        </ul>
       </div>
       <a class="btn primary sm" {...bookLink(locale)}>{d.cta.book}</a>
     </nav>
@@ -66,6 +72,16 @@ const links = [
   };
   btn?.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  const langBtn = document.querySelector<HTMLButtonElement>('.lang-btn');
+  const setLang = (open: boolean) => langBtn?.setAttribute('aria-expanded', String(open));
+  langBtn?.addEventListener('click', (e) => { e.stopPropagation(); setLang(langBtn.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest?.('.lang')) setLang(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && langBtn?.getAttribute('aria-expanded') === 'true') { setLang(false); langBtn.focus(); }
+  });
+  document.querySelector('.lang')?.addEventListener('focusout', (e) => {
+    if (!(e.currentTarget as Element).contains((e as FocusEvent).relatedTarget as Node)) setLang(false);
+  });
   document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach((a) =>
     a.addEventListener('click', () => { try { localStorage.setItem('lang', a.hreflang); } catch { /* storage unavailable */ } }),
   );
@@ -91,16 +107,20 @@ const links = [
   .panel-in b { font: 600 15px/1.35 var(--sans); color: var(--ink); }
   .panel-in small { font-size: 13px; line-height: 1.45; color: var(--mute); margin-top: 4px; }
   .panel-in .ov { grid-template-columns: minmax(0, 1fr); background: var(--paper); }
-  .lang { display: flex; gap: 2px; padding-left: 20px; border-left: 1px solid var(--line); }
-  .lang a { font: 500 13px/1 var(--sans); text-decoration: none; color: var(--mute); padding: 8px 6px; border-radius: 4px; }
-  .lang a:hover { color: var(--ink); }
-  .lang a[aria-current='true'] { color: var(--ink); background: var(--paper); }
+  /* Language switch: globe button with a small menu on desktop, segmented control in the mobile menu */
+  .lang { position: relative; }
+  .lang-btn { display: none; }
+  .lang-menu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+  .lang-menu a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 5px; text-decoration: none; color: var(--text); font: 500 14px/1 var(--sans); }
+  .lang-menu .cd { display: none; }
+  .lang-menu a:hover { color: var(--ink); }
+  .lang-menu a[aria-current='true'] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(11, 31, 51, 0.1), 0 0 0 1px var(--line); }
   .menu-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); cursor: pointer; }
   .menu-btn i { width: 18px; height: 12px; position: relative; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
   .menu-btn i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -0.75px; background: currentColor; }
   :global(.menu-open) .main { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 72px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 24px; box-shadow: 0 12px 24px rgba(14, 31, 47, 0.08); }
   :global(.menu-open) .main > a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); box-shadow: none; }
-  :global(.menu-open) .lang { border: 0; padding: 16px 0; }
+  :global(.menu-open) .lang { padding: 16px 0 20px; }
   :global(.menu-open) .dd > a { padding: 14px 0; border-bottom: 1px solid var(--line); box-shadow: none; display: flex; }
   :global(.menu-open) .chev { display: none; }
   @media (min-width: 960px) {
@@ -109,12 +129,25 @@ const links = [
     .panel-in { display: grid; grid-template-columns: 1.1fr repeat(3, minmax(0, 1fr)); gap: 4px; }
     .menu-btn { display: none; }
     .main, :global(.menu-open) .main { display: flex; flex-direction: row; align-items: center; gap: 28px; position: static; padding: 0; border: 0; box-shadow: none; background: none; }
+    .lang, :global(.menu-open) .lang { padding: 0 0 0 20px; border-left: 1px solid var(--line); }
+    .lang-btn { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--text); font: 600 13px/1 var(--sans); letter-spacing: 0.04em; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+    .lang-btn:hover, .lang-btn[aria-expanded='true'] { border-color: var(--hair); color: var(--ink); }
+    .lang-btn .globe { color: var(--mute); }
+    .lang-btn .chev { margin-left: 1px; transition: transform 0.15s; }
+    .lang-btn[aria-expanded='true'] .chev { transform: translateY(1px) rotate(-135deg); }
+    .lang-menu { display: none; position: absolute; top: calc(100% + 10px); right: 0; min-width: 184px; grid-template-columns: 1fr; gap: 2px; padding: 6px; background: #fff; border-radius: 8px; box-shadow: 0 16px 36px rgba(11, 31, 51, 0.14); z-index: 5; }
+    .lang-btn[aria-expanded='true'] + .lang-menu { display: grid; }
+    .lang-menu a { justify-content: space-between; height: 38px; padding: 0 12px; font-size: 14px; }
+    .lang-menu .cd { display: inline; font: 500 12px/1 var(--sans); letter-spacing: 0.04em; color: var(--mute); }
+    .lang-menu a:hover { background: var(--paper); }
+    .lang-menu a[aria-current='true'] { background: var(--paper); box-shadow: none; }
+    .lang-menu a[aria-current='true'] .cd { color: var(--accent); }
   }
   .main > a:not(.btn), .dd > a { white-space: nowrap; }
   @media (min-width: 960px) and (max-width: 1279px) {
     .main, :global(.menu-open) .main { gap: 20px; }
     .zh { display: none; }
-    .lang { padding-left: 14px; }
+    .lang, :global(.menu-open) .lang { padding-left: 14px; }
   }
   /* German labels are long: the header CTA returns at 1140px; every page has its own booking CTA */
   @media (min-width: 960px) and (max-width: 1139px) { :lang(de) .main > .btn { display: none; } }

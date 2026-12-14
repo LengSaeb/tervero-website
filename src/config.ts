@@ -40,6 +40,6 @@ export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
 
 export const htmlLang: Record<Locale, string> = { en: 'en', zh: 'zh-CN', de: 'de' };
-export const localeLabel: Record<Locale, string> = { en: 'EN', zh: '中', de: 'DE' };
+export const localeLabel: Record<Locale, string> = { en: 'EN', zh: 'ZH', de: 'DE' };
 export const ogLocale: Record<Locale, string> = { en: 'en_US', zh: 'zh_CN', de: 'de_DE' };
 export const localeName: Record<Locale, string> = { en: 'English', zh: '中文', de: 'Deutsch' };
