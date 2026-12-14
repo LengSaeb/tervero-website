@@ -3,20 +3,26 @@
 
 const en = {
   meta: {
-    title: 'Tervero: community retail, store analytics and ongoing compliance in Europe',
+    title: 'Tervero: booking, POS and CRM, site selection and EU compliance for stores in Europe',
     // Search-result titles (the <title> tag) for inner pages; " · Tervero" is appended.
     titles: {
       insights: 'Insights: doing business in Europe, explained',
-      services: 'Services in Europe: community retail, store analytics, compliance',
-      retail: 'Community retail in Europe: CRM, POS, bookings and online shop',
-      analytics: 'Store opening and location analytics in Europe',
-      compliance: 'Ongoing EU compliance: tills, VAT, GPSR, CRA, AI Act, EPR',
+      services: 'Services: booking, POS and CRM, site selection, EU compliance',
+      retail: 'Booking, POS and CRM for workshops, studios and stores in Europe',
+      analytics: 'Retail site selection and location analytics in Europe',
+      compliance: 'EU compliance for sellers: VAT and OSS, GPSR, EPR packaging, TSE tills',
       engagement: 'How we engage: projects, FDE and ongoing support',
       about: 'About Tervero, consulting and delivery firm in Berlin',
       contact: 'Contact Tervero in Berlin',
     },
     description:
-      'Community retail, store opening and operations analytics, and ongoing compliance for retail stores, workshops and studios doing business in Europe. Based in Berlin.',
+      'Booking, POS and CRM for workshops, studios and community stores, retail site selection and location analytics, and ongoing EU compliance (VAT and OSS, GPSR, EPR packaging, TSE tills). Based in Berlin.',
+    // Meta descriptions for the service pages: what searchers look for, in under ~160 characters.
+    descriptions: {
+      retail: 'One connected setup for workshops, studios and community stores: event booking, on-site POS with refunds (TSE-compliant in Germany), a lightweight CRM and an online shop for repeat orders.',
+      analytics: 'Where to open or close a store in Europe: site selection with catchment and competitor analysis, real-time store performance and geographic analysis, so investment rests on data.',
+      compliance: 'Ongoing EU compliance for online and in-store sales: VAT and OSS, e-invoicing, TSE fiscal tills, GPSR, EPR for packaging, EU representatives, CRA and AI Act, kept current as rules change.',
+    },
   },
   nav: {
     services: 'Services',
@@ -103,6 +109,7 @@ const en = {
   services: {
     retail: {
       title: 'Community retail, end to end',
+      h1: 'Booking, POS and CRM for workshops, studios and community stores',
       tag: 'Experience offline, sales online',
       short: 'For retail stores, workshops and studios built around a community: one connected setup of in-store system, website and CRM that brings customers in and brings them back.',
       advise: ['Where your customers come from and which channels bring them back', 'Events, bookings and on-site sales set up as one flow', 'A start without a heavyweight system'],
@@ -110,6 +117,7 @@ const en = {
     },
     analytics: {
       title: 'Store opening and operations analytics',
+      h1: 'Site selection and store analytics in Europe',
       tag: 'Where to open, how stores perform',
       short: 'Decide where to open or close a store, follow operations in real time and analyse locations geographically, so investment decisions in Europe rest on data.',
       advise: ['Location strategy based on geographic and market data', 'Opening and closing decisions with a business case', 'The figures to follow in daily operations'],
@@ -117,6 +125,7 @@ const en = {
     },
     compliance: {
       title: 'Ongoing compliance',
+      h1: 'Ongoing EU compliance for online and in-store sales',
       tag: 'Online and offline, kept current',
       short: 'Compliance for what you sell, online and offline. We identify which EU rules apply, handle what they require, and keep tills, invoices, products, documents and registrations current as rules change.',
       advise: ['Applicable rules and gap assessment', 'VAT, e-invoicing and fiscal till rules (TSE)', 'Monitoring of rule changes (GPSR, CRA, AI Act, EPR)'],
