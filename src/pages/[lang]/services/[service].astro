@@ -21,7 +21,7 @@ const cases = c.cases.map((name) => d.work.items.find((w) => w.name === name)).f
 const others = serviceKeys.filter((k) => k !== key);
 ---
 
-<Base locale={locale} title={d.meta.titles[key]} description={c.intro} schema={serviceGraph(locale, key, Astro.site)}>
+<Base locale={locale} title={d.meta.titles[key]} description={d.meta.descriptions[key]} schema={serviceGraph(locale, key, Astro.site)}>
   <section class="band page-head d-head">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -29,8 +29,8 @@ const others = serviceKeys.filter((k) => k !== key);
       </nav>
       <div class="head-grid">
         <div>
-          <span class="cap">{s.tag}</span>
-          <h1>{s.title}</h1>
+          <span class="cap">{s.title}</span>
+          <h1>{s.h1}</h1>
           <p class="lead">{c.intro}</p>
           <div class="ctas">
             <a class="btn primary" {...bookLink(locale)}>{d.cta.book}</a>

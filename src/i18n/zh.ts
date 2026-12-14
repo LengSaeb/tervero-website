@@ -2,18 +2,25 @@ import type { Dictionary } from './en';
 
 const zh: Dictionary = {
   meta: {
-    title: '泰帆诺 Tervero：欧洲社群零售、门店经营分析与持续合规',
+    title: '泰帆诺 Tervero：欧洲门店预约收银与会员 CRM、开店选址分析、欧盟合规服务',
     titles: {
       insights: '洞察：在欧洲开展业务的实务解答',
-      services: '欧洲业务服务：社群零售、门店经营分析、持续合规',
-      retail: '欧洲社群零售方案：CRM、POS、预约与线上网店',
-      analytics: '欧洲开店选址与门店经营分析',
-      compliance: '欧盟持续合规：收银、增值税、GPSR、CRA、AI 法案、包装 EPR',
+      services: '服务：门店预约收银与会员 CRM、开店选址分析、欧盟合规',
+      retail: '欧洲门店预约、收银与会员 CRM 一体化方案：workshop、studio、社群零售',
+      analytics: '德国与欧洲开店选址分析、门店经营数据分析',
+      compliance: '欧盟合规服务：VAT 与 OSS、GPSR、包装法 EPR、欧代、德国收银 TSE',
       engagement: '合作方式：项目交付、驻场工程师（FDE）、持续支持',
       about: '关于泰帆诺：柏林的咨询与交付公司',
       contact: '联系泰帆诺（柏林）',
     },
-    description: '为在欧洲经营的零售门店、workshop 和 studio 提供社群零售一体化方案、开关店与经营分析、可持续合规服务。总部位于柏林。',
+    description:
+      '为在欧洲经营的零售门店、workshop 和 studio 提供预约、收银（符合德国 TSE 要求）与会员 CRM 一体化方案，开店选址与门店经营分析，以及 VAT/OSS、GPSR、包装法 EPR 等欧盟合规服务。总部位于柏林。',
+    // Meta descriptions for the service pages: what searchers look for, in under ~160 characters.
+    descriptions: {
+      retail: '为 workshop、studio 和社群门店打通活动预约、现场收银（可退款，符合德国 TSE 要求）、轻量会员 CRM 和线上网店，获客和回购都看得清。',
+      analytics: '在欧洲哪里开店、哪家店该关：结合商圈和竞品分析选址，实时查看门店经营数据，用地理分析支撑投资决策。',
+      compliance: '欧盟线上线下销售的持续合规：VAT 与 OSS、电子发票、德国收银 TSE、GPSR、包装法 EPR、欧代、CRA 和 AI 法案，随法规变化持续更新。',
+    },
   },
   nav: {
     services: '服务',
@@ -100,6 +107,7 @@ const zh: Dictionary = {
   services: {
     retail: {
       title: '社群零售一体化方案',
+      h1: '门店预约、收银与会员 CRM，一套打通',
       tag: '线下重体验，线上能出货',
       short: '为以社群为核心的零售门店、workshop 和 studio，把线下门店系统、网站和 CRM 串成一套，帮您获客，也让客户回来。',
       advise: ['客户从哪里来、通过什么渠道回来', '活动、预约和现场销售打通成一个流程', '不必上重量级系统也能开始'],
@@ -107,6 +115,7 @@ const zh: Dictionary = {
     },
     analytics: {
       title: '开关店与经营分析',
+      h1: '欧洲开店选址与门店经营分析',
       tag: '在哪开店，门店经营得怎样',
       short: '开店、关店决策，实时运营分析和地理分析，让您在欧洲的每一笔投资都有数据支撑。',
       advise: ['基于地理和市场数据的选址策略', '附商业论证的开店与关店决策', '日常经营该盯哪些数字'],
@@ -114,6 +123,7 @@ const zh: Dictionary = {
     },
     compliance: {
       title: '可持续合规服务',
+      h1: '欧盟线上线下销售的持续合规',
       tag: '线上线下，持续更新',
       short: '无论线上还是线下，我们识别适用的欧盟规则，完成合规要求，并在规则变化时持续更新收银、发票、产品、文件和注册。',
       advise: ['适用法规识别与差距评估', '增值税、电子发票与收银税控（TSE）', '法规变化跟踪（GPSR、CRA、AI 法案、EPR）'],

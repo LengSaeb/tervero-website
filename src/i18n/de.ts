@@ -2,19 +2,25 @@ import type { Dictionary } from './en';
 
 const de: Dictionary = {
   meta: {
-    title: 'Tervero: Community-Retail, Standortanalyse und laufende Compliance in Europa',
+    title: 'Tervero: Buchung, Kasse und CRM, Standortanalyse und EU-Compliance für Läden in Europa',
     titles: {
       insights: 'Insights: Geschäft in Europa, verständlich erklärt',
-      services: 'Leistungen in Europa: Community-Retail, Standortanalyse, Compliance',
-      retail: 'Community-Retail in Europa: CRM, Kasse, Buchungen und Online-Shop',
-      analytics: 'Filialeröffnung und Standortanalyse in Europa',
-      compliance: 'Laufende EU-Compliance: Kassen, Umsatzsteuer, GPSR, CRA, AI Act, EPR',
+      services: 'Leistungen: Buchung, Kasse und CRM, Standortanalyse, EU-Compliance',
+      retail: 'Buchungssystem, Kasse mit TSE und CRM für Workshops, Studios und Läden',
+      analytics: 'Standortanalyse im Einzelhandel: Standortwahl und Filialplanung in Europa',
+      compliance: 'EU-Compliance für Händler: Umsatzsteuer und OSS, GPSR, Verpackungsgesetz, TSE',
       engagement: 'Zusammenarbeit: Projekte, FDE und laufender Support',
       about: 'Über Tervero, Beratungs- und Umsetzungsfirma in Berlin',
       contact: 'Kontakt zu Tervero in Berlin',
     },
     description:
-      'Community-Retail, Standort- und Betriebsanalyse sowie laufende Compliance für Läden, Workshops und Studios mit Geschäft in Europa. Sitz in Berlin.',
+      'Buchungssystem, Kassensystem mit TSE und CRM für Workshops, Studios und Läden, Standortanalyse für den Einzelhandel und laufende EU-Compliance (Umsatzsteuer und OSS, GPSR, Verpackungsgesetz). Sitz in Berlin.',
+    // Meta descriptions for the service pages: what searchers look for, in under ~160 characters.
+    descriptions: {
+      retail: 'Ein verbundenes System für Workshops, Studios und Community-Läden: Buchung von Events, Kasse vor Ort mit Erstattung und TSE, schlankes CRM und Online-Shop für Nachbestellungen.',
+      analytics: 'Wo lohnt sich eine Filiale? Standortanalyse mit Einzugsgebiet und Wettbewerb, Echtzeit-Überblick über Ihre Filialen und Geoanalyse für Eröffnung, Umzug oder Schließung.',
+      compliance: 'Laufende EU-Compliance für Online- und Ladenverkauf: Umsatzsteuer und OSS, E-Rechnung, TSE-Kasse, GPSR, Verpackungsgesetz (EPR), EU-Vertreter, CRA und AI Act, immer aktuell.',
+    },
   },
   nav: {
     services: 'Leistungen',
@@ -101,6 +107,7 @@ const de: Dictionary = {
   services: {
     retail: {
       title: 'Community-Retail aus einer Hand',
+      h1: 'Buchung, Kasse und CRM für Workshops, Studios und Läden',
       tag: 'Erlebnis vor Ort, Verkauf online',
       short: 'Für Läden, Workshops und Studios rund um eine Community: Kassensystem, Website und CRM als ein verbundenes System, das Kunden gewinnt und zurückbringt.',
       advise: ['Woher Ihre Kunden kommen und welche Kanäle sie zurückbringen', 'Events, Buchungen und Verkauf vor Ort als ein Ablauf', 'Ein Start ohne schwergewichtiges System'],
@@ -108,6 +115,7 @@ const de: Dictionary = {
     },
     analytics: {
       title: 'Standort- und Betriebsanalyse',
+      h1: 'Standortanalyse und Filialplanung in Europa',
       tag: 'Wo eröffnen, wie laufen Filialen',
       short: 'Entscheiden, wo Sie Filialen eröffnen oder schließen, den Betrieb in Echtzeit verfolgen und Standorte geografisch analysieren, damit Investitionen in Europa auf Daten beruhen.',
       advise: ['Standortstrategie auf Basis von Geo- und Marktdaten', 'Eröffnungs- und Schließungsentscheidungen mit Business Case', 'Die Kennzahlen für den täglichen Betrieb'],
@@ -115,6 +123,7 @@ const de: Dictionary = {
     },
     compliance: {
       title: 'Laufende Compliance',
+      h1: 'Laufende EU-Compliance für Online- und Ladenverkauf',
       tag: 'Online und offline, immer aktuell',
       short: 'Compliance für das, was Sie verkaufen, online wie offline. Wir ermitteln, welche EU-Regeln gelten, setzen sie um und halten Kassen, Rechnungen, Produkte, Dokumente und Registrierungen aktuell, wenn sich Regeln ändern.',
       advise: ['Anwendbare Vorschriften und Gap-Analyse', 'Umsatzsteuer, E-Rechnung und Kassenregeln (TSE)', 'Beobachtung von Regeländerungen (GPSR, CRA, AI Act, EPR)'],
