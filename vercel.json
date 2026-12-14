@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/:lang(en|zh|de)/services/ai", "destination": "/:lang/services/", "permanent": true },
+    { "source": "/:lang(en|zh|de)/services/ai/", "destination": "/:lang/services/", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/logos/aaden.png",

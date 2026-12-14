@@ -2,18 +2,18 @@ import type { Dictionary } from './en';
 
 const zh: Dictionary = {
   meta: {
-    title: '泰帆诺 Tervero：您在欧洲的零售运营、持续合规与 AI 落地团队',
+    title: '泰帆诺 Tervero：欧洲社群零售、门店经营分析与持续合规',
     titles: {
       insights: '洞察：在欧洲开展业务的实务解答',
-      services: '欧洲业务咨询服务：零售运营、持续合规、AI 落地',
-      retail: '欧洲零售拓展：公司设立、选址、增值税与支付（PSP）',
-      compliance: '欧盟持续合规：GPSR、CRA、AI 法案、包装 EPR',
-      ai: 'AI 落地：生产环境中的 AI 智能体，符合欧盟 AI 法案',
+      services: '欧洲业务服务：社群零售、门店经营分析、持续合规',
+      retail: '欧洲社群零售方案：CRM、POS、预约与线上网店',
+      analytics: '欧洲开店选址与门店经营分析',
+      compliance: '欧盟持续合规：收银、增值税、GPSR、CRA、AI 法案、包装 EPR',
       engagement: '合作方式：项目交付、驻场工程师（FDE）、持续支持',
       about: '关于泰帆诺：柏林的咨询与交付公司',
       contact: '联系泰帆诺（柏林）',
     },
-    description: '面向在欧洲开展业务的企业：零售业务运营与部署、持续合规、AI 落地。顾问与工程师常驻柏林。',
+    description: '为在欧洲经营的零售门店、workshop 和 studio 提供社群零售一体化方案、开关店与经营分析、可持续合规服务。总部位于柏林。',
   },
   nav: {
     services: '服务',
@@ -44,7 +44,7 @@ const zh: Dictionary = {
     biz: {
       caption: '我们的业务',
       title: '让中小商户在欧洲省心、放心、安心',
-      lead: '从获客、回购到开店决策和合规，我们为新型零售门店、workshop 和 studio 提供一套串起来的方案，并用 AI 自动化背后的日常工作。',
+      lead: '获客与回购、开店与投资决策、持续合规：三项业务面向新型零售门店、workshop 和 studio，可单独使用，也可组合，背后的日常工作由 AI 帮您自动化。',
       items: [
         {
           motto: '在欧洲卖得省心',
@@ -93,38 +93,38 @@ const zh: Dictionary = {
     aboutTitle: '扎根柏林，服务在欧洲开展业务的企业',
     topicsCaption: '专题',
     topicsTitle: '快速了解我们的专业领域',
-    topics: [{ t: '公司设立', k: 'retail' as const }, { t: '品牌选址', k: 'retail' as const }, { t: '增值税与 OSS', k: 'retail' as const }, { t: '电子发票', k: 'retail' as const }, { t: '支付服务商（PSP）', k: 'retail' as const }, { t: '收银税控（TSE）', k: 'retail' as const }, { t: 'GPSR', k: 'compliance' as const }, { t: '网络弹性法案', k: 'compliance' as const }, { t: '包装与 EPR', k: 'compliance' as const }, { t: '人工智能法', k: 'ai' as const }, { t: '运营中的 AI 智能体', k: 'ai' as const }],
+    topics: [{ t: '社群活动与 workshop', k: 'retail' as const }, { t: 'CRM 与回购', k: 'retail' as const }, { t: '品牌选址', k: 'analytics' as const }, { t: '开店', k: 'analytics' as const }, { t: '公司设立', k: 'analytics' as const }, { t: '支付服务商（PSP）', k: 'analytics' as const }, { t: '增值税与 OSS', k: 'compliance' as const }, { t: '电子发票', k: 'compliance' as const }, { t: '收银税控（TSE）', k: 'compliance' as const }, { t: 'GPSR', k: 'compliance' as const }, { t: '包装与 EPR', k: 'compliance' as const }, { t: '人工智能法', k: 'compliance' as const }],
     ctaTitle: '与我们的顾问聊一聊',
     ctaText: '告诉我们您在欧洲的计划。首次 30 分钟通话中，我们会评估现状，并给出下一步建议。',
   },
   services: {
     retail: {
-      title: '零售业务运营与部署',
-      tag: '法律实体、选址、税务与支付',
-      short: '帮助您的零售品牌进入欧洲：落地法律实体，基于地理信息数据选址和拓店，并在欧盟各国保持税务与支付（PSP）合规。',
-      advise: ['欧洲市场进入与法律实体架构', '基于地理信息和市场数据的选址策略', '欧盟各国的税务与支付方案（增值税、OSS、PSP）'],
-      deliver: ['法律实体完成注册，可以开展经营', '附商圈和竞争分析的候选店址清单', '增值税注册、申报与收银税控合规', '支付服务商（PSP）的选型与接入'],
+      title: '社群零售一体化方案',
+      tag: '线下重体验，线上能出货',
+      short: '为以社群为核心的零售门店、workshop 和 studio，把线下门店系统、网站和 CRM 串成一套，帮您获客，也让客户回来。',
+      advise: ['客户从哪里来、通过什么渠道回来', '活动、预约和现场销售打通成一个流程', '不必上重量级系统也能开始'],
+      deliver: ['轻量化 CRM', '场地订阅与预约', '现场可退款 POS', '用于回购的线上网店'],
+    },
+    analytics: {
+      title: '开关店与经营分析',
+      tag: '在哪开店，门店经营得怎样',
+      short: '开店、关店决策，实时运营分析和地理分析，让您在欧洲的每一笔投资都有数据支撑。',
+      advise: ['基于地理和市场数据的选址策略', '附商业论证的开店与关店决策', '日常经营该盯哪些数字'],
+      deliver: ['附商圈和竞争分析的候选店址清单', '门店运营的实时视图', '新门店的法律实体、注册与支付', '经营不佳门店的评估'],
     },
     compliance: {
-      title: '持续合规',
-      tag: '持续更新，而不是查一次',
-      short: '欧盟法规在不断变化。我们明确哪些法规适用于您的产品和业务，完成相应工作，并在法规和产品变化时持续更新文件、注册和系统。',
-      advise: ['适用法规梳理与差距评估', '合规路线图与优先级', '法规变化跟踪（GPSR、CRA、AI Act、EPR）'],
-      deliver: ['技术文件、符合性声明与标签', '注册、申报与欧盟代表对接', '将合规要求落实到流程和系统中', '定期复核，随法规变化更新'],
-    },
-    ai: {
-      title: 'AI 落地',
-      tag: '接入您现有的系统',
-      short: '让 AI 智能体在您正在运行的系统中真正工作，配套监控、评估，以及欧盟《人工智能法》要求的管控措施。',
-      advise: ['业务场景筛选与可行性评估', '架构、数据与《人工智能法》合规设计'],
-      deliver: ['将 AI 智能体集成到现有生产系统', '智能助手、文档处理与流程自动化上线', '生产环境中的监控、评估与回滚'],
+      title: '可持续合规服务',
+      tag: '线上线下，持续更新',
+      short: '无论线上还是线下，我们识别适用的欧盟规则，完成合规要求，并在规则变化时持续更新收银、发票、产品、文件和注册。',
+      advise: ['适用法规识别与差距评估', '增值税、电子发票与收银税控（TSE）', '法规变化跟踪（GPSR、CRA、AI 法案、EPR）'],
+      deliver: ['技术文件、符合性声明与标签', '注册、申报与欧盟代表', '把合规要求落实到流程和系统中', '随法规变化定期复核与更新'],
     },
   },
   servicesPage: {
     title: '服务',
-    lead: '每项服务分两步：先咨询，与您书面确定方案和范围；再由我们的顾问和工程师实施。',
-    advise: '咨询',
-    deliver: '落地',
+    lead: '三项业务并列：社群零售帮您获客和回购，经营分析帮您决定在哪开店、怎么投资，合规服务让您持续安心。可以单独使用，也可以组合，背后的日常工作由 AI 帮您自动化。',
+    advise: '关注点',
+    deliver: '您得到的',
   },
   engagement: {
     title: '合作方式',
@@ -164,7 +164,7 @@ const zh: Dictionary = {
       ['公司', 'Tervero UG (haftungsbeschränkt)'],
       ['所在地', '德国柏林'],
       ['工作语言', '中文、英文、德文'],
-      ['业务', '零售业务运营与部署、持续合规、AI 落地'],
+      ['业务', '社群零售、门店经营分析、持续合规'],
     ],
   },
   contact: {
@@ -232,7 +232,7 @@ const zh: Dictionary = {
     confirmedBack: '阅读最新文章',
   },
   footer: {
-    tagline: '为在欧盟开展业务的企业提供零售运营、持续合规与 AI 落地服务。',
+    tagline: '为在欧洲销售的商户提供社群零售、门店经营分析与持续合规服务。',
   },
   notFound: { title: '页面不存在', text: '您访问的页面不存在。', home: '返回首页' },
 };

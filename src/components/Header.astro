@@ -33,9 +33,9 @@ const links = [
         <a href={href(locale, 'services')} aria-current={path.startsWith(href(locale, 'services')) ? 'page' : undefined}>{d.nav.services}<span class="chev" aria-hidden="true"></span></a>
         <div class="panel">
           <div class="panel-in">
-            <a class="ov" href={href(locale, 'services')}><b>{d.cta.servicesShort}</b><small>{d.servicesPage.lead}</small></a>
-            {serviceKeys.map((k, i) => (
-              <a href={href(locale, `services/${k}`)}><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{d.services[k].title}</b><small>{d.services[k].tag}</small></a>
+            <a class="ov" href={href(locale, 'services')}><b>{d.cta.servicesShort}</b><small>{d.home.biz.title}</small></a>
+            {serviceKeys.map((k) => (
+              <a href={href(locale, `services/${k}`)}><b>{d.services[k].title}</b><small>{d.services[k].tag}</small></a>
             ))}
           </div>
         </div>
@@ -101,9 +101,8 @@ const links = [
   .dd > a:hover, .dd > a[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
   .chev { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
   .panel { display: none; }
-  .panel-in a { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; text-decoration: none; padding: 16px; border-radius: var(--radius); }
+  .panel-in a { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; text-decoration: none; padding: 16px; border-radius: var(--radius); }
   .panel-in a:hover { background: var(--paper); }
-  .panel-in .n { grid-row: span 2; font: 600 13px/1.5 var(--sans); color: var(--accent); }
   .panel-in b { font: 600 15px/1.35 var(--sans); color: var(--ink); }
   .panel-in small { font-size: 13px; line-height: 1.45; color: var(--mute); margin-top: 4px; }
   .panel-in .ov { grid-template-columns: minmax(0, 1fr); background: var(--paper); }

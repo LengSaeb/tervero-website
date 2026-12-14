@@ -2,19 +2,19 @@ import type { Dictionary } from './en';
 
 const de: Dictionary = {
   meta: {
-    title: 'Tervero: Retail-Betrieb, laufende Compliance und KI-Einführung in Europa',
+    title: 'Tervero: Community-Retail, Standortanalyse und laufende Compliance in Europa',
     titles: {
       insights: 'Insights: Geschäft in Europa, verständlich erklärt',
-      services: 'Beratung für Unternehmen in Europa: Retail, Compliance, KI',
-      retail: 'Retail-Expansion in Europa: Gesellschaft, Standorte, USt, PSP',
-      compliance: 'Laufende EU-Compliance: GPSR, CRA, AI Act, EPR',
-      ai: 'KI-Einführung: KI-Agenten im Betrieb, AI-Act-konform',
+      services: 'Leistungen in Europa: Community-Retail, Standortanalyse, Compliance',
+      retail: 'Community-Retail in Europa: CRM, Kasse, Buchungen und Online-Shop',
+      analytics: 'Filialeröffnung und Standortanalyse in Europa',
+      compliance: 'Laufende EU-Compliance: Kassen, Umsatzsteuer, GPSR, CRA, AI Act, EPR',
       engagement: 'Zusammenarbeit: Projekte, FDE und laufender Support',
       about: 'Über Tervero, Beratungs- und Umsetzungsfirma in Berlin',
       contact: 'Kontakt zu Tervero in Berlin',
     },
     description:
-      'Retail-Betrieb und Rollout, laufende EU-Compliance und KI-Einführung für Unternehmen mit Geschäft in Europa. Berater und Ingenieure mit Sitz in Berlin.',
+      'Community-Retail, Standort- und Betriebsanalyse sowie laufende Compliance für Läden, Workshops und Studios mit Geschäft in Europa. Sitz in Berlin.',
   },
   nav: {
     services: 'Leistungen',
@@ -45,7 +45,7 @@ const de: Dictionary = {
     biz: {
       caption: 'Was wir tun',
       title: 'Verkaufen und wachsen in Europa, aus einer Hand.',
-      lead: 'Von der Kundengewinnung über Standortentscheidungen bis zur Compliance: ein verbundenes System für Läden, Workshops und Studios der neuen Generation, bei dem KI die Routinearbeit übernimmt.',
+      lead: 'Kunden gewinnen und halten, über Standorte und Investitionen entscheiden, konform bleiben: drei Leistungen für Läden, Workshops und Studios der neuen Generation, einzeln oder kombiniert, und KI übernimmt die Routinearbeit dahinter.',
       items: [
         {
           motto: 'Entspannt verkaufen in Europa.',
@@ -94,38 +94,38 @@ const de: Dictionary = {
     aboutTitle: 'Ein Berliner Partner für Unternehmen mit Geschäft in Europa.',
     topicsCaption: 'Themen',
     topicsTitle: 'Direkter Zugang zu unserer Expertise.',
-    topics: [{ t: 'Gründung', k: 'retail' as const }, { t: 'Standortwahl', k: 'retail' as const }, { t: 'Umsatzsteuer und OSS', k: 'retail' as const }, { t: 'E-Rechnung', k: 'retail' as const }, { t: 'Zahlungsdienstleister (PSP)', k: 'retail' as const }, { t: 'Kassen (TSE)', k: 'retail' as const }, { t: 'GPSR', k: 'compliance' as const }, { t: 'Cyber Resilience Act', k: 'compliance' as const }, { t: 'Verpackung und EPR', k: 'compliance' as const }, { t: 'AI Act', k: 'ai' as const }, { t: 'KI-Agenten im Betrieb', k: 'ai' as const }],
+    topics: [{ t: 'Community-Events und Workshops', k: 'retail' as const }, { t: 'CRM und Wiederkauf', k: 'retail' as const }, { t: 'Standortwahl', k: 'analytics' as const }, { t: 'Filialeröffnung', k: 'analytics' as const }, { t: 'Gründung', k: 'analytics' as const }, { t: 'Zahlungsdienstleister (PSP)', k: 'analytics' as const }, { t: 'Umsatzsteuer und OSS', k: 'compliance' as const }, { t: 'E-Rechnung', k: 'compliance' as const }, { t: 'Kassen (TSE)', k: 'compliance' as const }, { t: 'GPSR', k: 'compliance' as const }, { t: 'Verpackung und EPR', k: 'compliance' as const }, { t: 'AI Act', k: 'compliance' as const }],
     ctaTitle: 'Sprechen Sie mit unseren Beratern.',
     ctaText: 'Erzählen Sie uns von Ihren Plänen in Europa. In einem ersten 30-minütigen Gespräch ordnen wir Ihre Lage ein und schlagen die nächsten Schritte vor.',
   },
   services: {
     retail: {
-      title: 'Retail-Betrieb und Rollout',
-      tag: 'Gesellschaft, Standorte, Steuern, Zahlungen',
-      short: 'Wir bringen Ihre Handelsmarke nach Europa: Gründung der Gesellschaft, Standortwahl und Expansion auf Basis von Geodaten sowie Steuer- und Zahlungs-Compliance (PSP) in allen EU-Ländern.',
-      advise: ['Markteintritt und Gesellschaftsstruktur in Europa', 'Standortstrategie auf Basis von Geo- und Marktdaten', 'Steuer- und Zahlungskonzept für EU-Länder (USt, OSS, PSP)'],
-      deliver: ['Gesellschaft gegründet, eingetragen und geschäftsbereit', 'Standort-Shortlist mit Einzugsgebiets- und Wettbewerbsanalyse', 'USt-Registrierungen, Meldungen und Kassen-Compliance', 'Zahlungsdienstleister (PSP) ausgewählt und angebunden'],
+      title: 'Community-Retail aus einer Hand',
+      tag: 'Erlebnis vor Ort, Verkauf online',
+      short: 'Für Läden, Workshops und Studios rund um eine Community: Kassensystem, Website und CRM als ein verbundenes System, das Kunden gewinnt und zurückbringt.',
+      advise: ['Woher Ihre Kunden kommen und welche Kanäle sie zurückbringen', 'Events, Buchungen und Verkauf vor Ort als ein Ablauf', 'Ein Start ohne schwergewichtiges System'],
+      deliver: ['Schlankes CRM', 'Raum-Abos und Buchungen', 'Kasse vor Ort mit Erstattung', 'Online-Shop für Nachbestellungen'],
+    },
+    analytics: {
+      title: 'Standort- und Betriebsanalyse',
+      tag: 'Wo eröffnen, wie laufen Filialen',
+      short: 'Entscheiden, wo Sie Filialen eröffnen oder schließen, den Betrieb in Echtzeit verfolgen und Standorte geografisch analysieren, damit Investitionen in Europa auf Daten beruhen.',
+      advise: ['Standortstrategie auf Basis von Geo- und Marktdaten', 'Eröffnungs- und Schließungsentscheidungen mit Business Case', 'Die Kennzahlen für den täglichen Betrieb'],
+      deliver: ['Standort-Shortlist mit Einzugsgebiets- und Wettbewerbsanalyse', 'Echtzeit-Sicht auf den Filialbetrieb', 'Gesellschaft, Registrierungen und Zahlungen für neue Standorte', 'Bewertung schwacher Standorte'],
     },
     compliance: {
       title: 'Laufende Compliance',
-      tag: 'Aktuell gehalten, nicht einmal geprüft',
-      short: 'EU-Regeln ändern sich laufend. Wir klären, welche für Ihre Produkte und Ihr Geschäft gelten, erledigen, was sie verlangen, und halten Unterlagen, Registrierungen und Systeme aktuell, wenn sich Regeln und Produkte ändern.',
-      advise: ['Anwendbare Regeln und Gap-Analyse', 'Compliance-Roadmap und Prioritäten', 'Beobachtung von Regeländerungen (GPSR, CRA, AI Act, EPR)'],
-      deliver: ['Technische Unterlagen, Konformitätserklärungen und Kennzeichnung', 'Registrierungen, Meldungen und EU-Vertreter', 'Anforderungen in Prozesse und Systeme eingebaut', 'Regelmäßige Überprüfung und Aktualisierung'],
-    },
-    ai: {
-      title: 'KI-Einführung',
-      tag: 'In Ihre laufenden Systeme',
-      short: 'Wir bringen KI-Agenten in den Systemen zum Einsatz, die Sie bereits betreiben, mit Monitoring, Evaluierung und den Kontrollen, die der AI Act verlangt.',
-      advise: ['Auswahl der Anwendungsfälle und Machbarkeit', 'Architektur, Daten und AI-Act-Konzept'],
-      deliver: ['KI-Agenten in bestehende Produktivsysteme integriert', 'Assistenten, Dokumentenverarbeitung und Automatisierung im laufenden Betrieb', 'Monitoring, Evaluierung und Rollback im Produktivbetrieb'],
+      tag: 'Online und offline, immer aktuell',
+      short: 'Compliance für das, was Sie verkaufen, online wie offline. Wir ermitteln, welche EU-Regeln gelten, setzen sie um und halten Kassen, Rechnungen, Produkte, Dokumente und Registrierungen aktuell, wenn sich Regeln ändern.',
+      advise: ['Anwendbare Vorschriften und Gap-Analyse', 'Umsatzsteuer, E-Rechnung und Kassenregeln (TSE)', 'Beobachtung von Regeländerungen (GPSR, CRA, AI Act, EPR)'],
+      deliver: ['Technische Unterlagen, Erklärungen und Kennzeichnungen', 'Registrierungen, Meldungen und EU-Vertreter', 'Anforderungen in Prozesse und Systeme integriert', 'Regelmäßige Reviews und Updates bei Regeländerungen'],
     },
   },
   servicesPage: {
     title: 'Leistungen',
-    lead: 'Jede Leistung hat zwei Teile: Zuerst beraten wir Sie und legen Plan und Umfang schriftlich fest. Dann setzen unsere Berater und Ingenieure ihn um.',
-    advise: 'Beratung',
-    deliver: 'Umsetzung',
+    lead: 'Drei Leistungen nebeneinander: Community-Retail, um Kunden zu gewinnen und zu halten, Analysen für Standort- und Investitionsentscheidungen und Compliance, die aktuell bleibt. Einzeln oder kombiniert, und KI übernimmt die Routinearbeit dahinter.',
+    advise: 'Schwerpunkte',
+    deliver: 'Was Sie bekommen',
   },
   engagement: {
     title: 'Zusammenarbeit',
@@ -165,7 +165,7 @@ const de: Dictionary = {
       ['Unternehmen', 'Tervero UG (haftungsbeschränkt)'],
       ['Sitz', 'Berlin, Deutschland'],
       ['Arbeitssprachen', 'Deutsch, Englisch, Chinesisch'],
-      ['Leistungen', 'Retail-Betrieb, laufende Compliance, KI-Einführung'],
+      ['Leistungen', 'Community-Retail, Standortanalyse, laufende Compliance'],
     ],
   },
   contact: {
@@ -233,7 +233,7 @@ const de: Dictionary = {
     confirmedBack: 'Zu den aktuellen Insights',
   },
   footer: {
-    tagline: 'Retail-Betrieb, laufende Compliance und KI-Einführung für Unternehmen mit Geschäft in der EU.',
+    tagline: 'Community-Retail, Standortanalyse und laufende Compliance für Unternehmen, die in Europa verkaufen.',
   },
   notFound: { title: 'Seite nicht gefunden', text: 'Diese Seite existiert nicht.', home: 'Zur Startseite' },
 };
