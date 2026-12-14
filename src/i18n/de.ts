@@ -39,15 +39,13 @@ const de: Dictionary = {
   home: {
     h1: 'In Europa entspannt verkaufen, sicher investieren, konform bleiben.',
     caption: 'Retail, Analysen und Compliance in Europa',
-    lead: 'Tervero ist gebaut wie sein Logo: ein Schiff mit drei Segeln, getragen von KI. Wir geben Läden, Workshops und Studios der neuen Generation ein verbundenes System, um Kunden zu gewinnen und zurückzuholen, Daten für Standort- und Investitionsentscheidungen und Compliance, die online wie offline aktuell bleibt.',
+    lead: 'Wir geben Läden, Workshops und Studios der neuen Generation ein verbundenes System, um Kunden zu gewinnen und zurückzuholen, Daten für Standort- und Investitionsentscheidungen und Compliance, die online wie offline aktuell bleibt.',
     servicesPanel: 'Unsere Schwerpunkte',
     proof: ['Sitz in Berlin', 'Deutsch, Englisch, Chinesisch', 'Berater und Ingenieure in einem Team', 'Umfang und Preis schriftlich vereinbart'],
     biz: {
-      caption: 'Drei Segel',
-      title: 'Drei Geschäftsfelder, ein Schiff.',
-      lead: 'Unser Logo ist ein Schiff, das mit drei Segeln gegen den Wind fährt. Jedes Segel steht für ein Geschäftsfeld. Darunter trägt KI den Rumpf.',
-      boat: 'Tervero-Schiff: drei Segel für drei Geschäftsfelder, KI als Rumpf',
-      hull: 'KI',
+      caption: 'Was wir tun',
+      title: 'Verkaufen und wachsen in Europa, aus einer Hand.',
+      lead: 'Von der Kundengewinnung über Standortentscheidungen bis zur Compliance: ein verbundenes System für Läden, Workshops und Studios der neuen Generation, bei dem KI die Routinearbeit übernimmt.',
       items: [
         {
           motto: 'Entspannt verkaufen in Europa.',
@@ -61,18 +59,16 @@ const de: Dictionary = {
           title: 'Standort- und Betriebsanalyse',
           short: 'Für alle unsere Kunden: entscheiden, wo Sie Filialen eröffnen oder schließen, den Betrieb in Echtzeit verfolgen und Standorte geografisch analysieren, damit Investitionen auf Daten beruhen.',
           points: ['Filialen eröffnen und schließen', 'Betriebsanalyse in Echtzeit', 'Geografische Standortanalyse'],
-          note: 'Die Daten stammen aus unserem ersten Geschäftsfeld: den Filialen und Kanälen, die darauf laufen.',
+          note: 'Auf Basis echter Betriebsdaten aus Filialen und Vertriebskanälen, nicht nur Schätzungen.',
         },
         {
           motto: 'Sorgenfrei verkaufen in Europa.',
           title: 'Laufende Compliance',
           short: 'Compliance, die mit Ihrem Verkauf Schritt hält, online wie offline: Produkte, Kassen, Rechnungen und Daten bleiben konform, während sich EU-Regeln ändern.',
           points: ['Online- und Offline-Vertriebskanäle', 'Produktvorschriften und Registrierungen', 'Laufend aktuell bei Regeländerungen'],
-          note: 'Zusammen mit den anderen beiden Feldern angeboten, damit Sie kein eigenes Compliance-Projekt allein finanzieren müssen.',
+          note: 'Zusammen mit Kassensystem und Vertriebskanälen geliefert, damit Compliance kein eigenes Projekt wird.',
         },
       ],
-      hullTitle: 'KI trägt den Rumpf',
-      hullText: 'KI ist kein viertes Segel. Sie trägt alle drei und automatisiert die tägliche Arbeit hinter Filialen, Analysen und Compliance.',
     },
     journey: {
       caption: 'So wachsen Kunden mit uns',

@@ -41,15 +41,13 @@ const en = {
   home: {
     h1: 'Sell, invest and stay compliant in Europe.',
     caption: 'Retail, analytics and compliance in Europe',
-    lead: 'Tervero is built like its logo: a ship with three sails, carried by AI. We give the new generation of retail stores, workshops and studios one connected setup to win customers and bring them back, data to decide where to open and invest, and compliance that stays current, online and offline.',
+    lead: 'We give the new generation of retail stores, workshops and studios one connected setup to win customers and bring them back, data to decide where to open and invest, and compliance that stays current, online and offline.',
     servicesPanel: 'What we do',
     proof: ['Based in Berlin', 'English, German and Chinese', 'Consultants and engineers in one team', 'Scope and price agreed in writing'],
     biz: {
-      caption: 'Three sails',
-      title: 'Three businesses, one ship.',
-      lead: 'Our logo is a ship sailing into the wind with three sails. Each sail is one of our businesses. Beneath them, AI carries the hull.',
-      boat: 'Tervero ship: three sails for three businesses, with AI as the hull',
-      hull: 'AI',
+      caption: 'What we do',
+      title: 'Selling and growing in Europe, covered end to end.',
+      lead: 'From winning and keeping customers to deciding where to open and staying compliant, we give new retail stores, workshops and studios one connected setup, with AI automating the routine work behind it.',
       items: [
         {
           motto: 'Sell in Europe with ease.',
@@ -63,18 +61,16 @@ const en = {
           title: 'Store opening and operations analytics',
           short: 'For all our clients: decide where to open or close a store, follow operations in real time and analyse locations geographically, so investment decisions rest on data.',
           points: ['Opening and closing stores', 'Real-time operations analytics', 'Geographic and location analysis'],
-          note: 'The data comes from our first business: the stores and channels that run on it.',
+          note: 'Based on real operating data from stores and sales channels, not just estimates.',
         },
         {
           motto: 'Sell in Europe with peace of mind.',
           title: 'Ongoing compliance',
           short: 'Compliance that keeps up with what you sell, online and offline: products, tills, invoices and data stay in line with EU rules as they change.',
           points: ['Online and offline sales channels', 'Product rules and registrations', 'Kept current as rules change'],
-          note: 'Offered alongside the other two, so you do not have to fund a separate compliance project on your own.',
+          note: 'Delivered together with your store systems and sales channels, so compliance is not a separate project.',
         },
       ],
-      hullTitle: 'AI carries the hull',
-      hullText: 'AI is not a fourth sail. It carries all three, automating the day-to-day work behind the stores, the analytics and the compliance.',
     },
     journey: {
       caption: 'How clients grow with us',
