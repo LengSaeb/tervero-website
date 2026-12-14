@@ -110,7 +110,7 @@ const zh: Dictionary = {
     items: [
       { name: 'Novawerk', kind: '合作伙伴 · AI 运营', d: '开放的非营利社区。我们为 Novawerk 搭建了日常运营用的 AI 智能体：起草邮件、准备会议、维护任务看板。所有对外内容都由成员审核后才发出。', url: 'https://novawerk.io', logo: '/logos/novawerk.svg' },
       { name: 'Aaden POS', kind: '项目案例 · AI 运营', d: '面向欧洲零售和餐饮门店的收银系统。我们在 Aaden 的日常运营中部署了多个 AI 智能体，降低运营成本和自动化开销。', url: 'https://aaden-pos.com', logo: '/logos/aaden.png' },
-      { name: 'Lengsaeb Booking', kind: '自研产品 · 合规与 AI', d: '面向蹦床馆、攀岩馆等休闲场馆的票务、收银与会员系统，符合德国收银法规（TSE、DSFinV-K）。我们正在为它开发 AI 电话助理：自动接听来电、回答问题并直接完成预订。', url: 'https://site.lengsaeb.com', logo: '/logos/lengsaeb.svg' },
+      { name: 'Lengsaeb Booking', kind: '自研产品 · 合规与 AI', d: '面向蹦床馆、攀岩馆等休闲场馆的票务、收银与会员系统，符合德国收银法规（TSE、DSFinV-K）。我们正在为它开发 AI 电话助理：自动接听来电、回答问题并直接完成预订。', url: 'https://lengsaeb.com', logo: '/logos/lengsaeb.svg' },
     ],
   },
   steps: [
