@@ -14,7 +14,7 @@ const insights = defineCollection({
     /** Last substantive update, shown as "Updated" and used as dateModified. */
     updated: z.coerce.date().optional(),
     /** The core service the article relates to; drives the tag and the closing CTA. */
-    service: z.enum(['retail', 'compliance', 'ai']),
+    service: z.enum(['retail', 'analytics', 'compliance']),
     /** 3 to 5 short answers shown at the top ("In brief"). Answer-first helps readers and AI engines. */
     summary: z.array(z.string()).default([]),
     /** Official sources the article relies on (laws, authority pages). Listed at the end and as citations. */

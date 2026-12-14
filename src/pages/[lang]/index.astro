@@ -8,12 +8,14 @@ const locale = Astro.params.lang as Locale;
 const d = t(locale);
 const h = d.home;
 const b = h.biz;
+// The three businesses are equal: no numbers or ranking. Each links to its service page.
+const bizKeys = ['retail', 'analytics', 'compliance'] as const;
 const bizIds = ['sell', 'invest', 'comply'] as const;
-// Where each business is explained in more depth: Lengsaeb.com for community retail, the service pages for the other two.
-const bizLinks = [
-  { url: 'https://lengsaeb.com', label: 'lengsaeb.com', external: true },
-  { url: href(locale, 'services/retail'), label: d.cta.more, external: false },
-  { url: href(locale, 'services/compliance'), label: d.cta.more, external: false },
+// Line icons (24px grid): storefront with people, map pin with bars, shield with check.
+const icons = [
+  'M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M8 20v-5h8v5',
+  'M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10zM12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3zM8.5 12l2.5 2.5 4.5-5',
 ];
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
@@ -34,7 +36,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     </div>
     <div class="wrap pillars">
       {b.items.map((x, i) => (
-        <a href={`#${bizIds[i]}`}><span class="n">{num(i)}</span><span><b>{x.motto}</b><small>{x.title}</small></span><span class="go" aria-hidden="true">↓</span></a>
+        <a href={`#${bizIds[i]}`}><span><b>{x.motto}</b><small>{x.title}</small></span><span class="go" aria-hidden="true">↓</span></a>
       ))}
     </div>
   </section>
@@ -48,16 +50,20 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
         <h2>{b.title}</h2>
         <p class="lead">{b.lead}</p>
       </div>
-      <div class="biz-grid">
+      <div class="rows">
         {b.items.map((x, i) => (
-          <article class="biz" id={bizIds[i]}>
-            <span class="n">{num(i)}</span>
-            <p class="motto">{x.motto}</p>
-            <h3>{x.title}</h3>
-            <p>{x.short}</p>
-            <ul>{x.points.map((pt) => <li>{pt}</li>)}</ul>
-            <p class="note">{x.note}</p>
-            <a class="arrow" href={bizLinks[i].url} {...(bizLinks[i].external ? { target: '_blank', rel: 'noopener' } : {})}>{bizLinks[i].label}</a>
+          <article class="row" id={bizIds[i]}>
+            <div class="row-text">
+              <p class="motto">{x.motto}</p>
+              <h3>{x.title}</h3>
+              <p>{x.short}</p>
+              <p class="note">{x.note}</p>
+              <a class="arrow" href={href(locale, `services/${bizKeys[i]}`)}>{d.cta.more}</a>
+            </div>
+            <div class="row-panel">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={icons[i]} /></svg>
+              <ul>{x.points.map((pt) => <li>{pt}</li>)}</ul>
+            </div>
           </article>
         ))}
       </div>
@@ -165,8 +171,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .hero .lead { color: #c3cedb; margin-top: 24px; }
   .hero-map { max-width: 620px; justify-self: center; width: 100%; margin-bottom: -24px; }
   .pillars { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid rgba(255, 255, 255, 0.14); margin-top: clamp(32px, 4vw, 56px); }
-  .pillars a { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 26px 0; text-decoration: none; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
-  .pillars .n { font: 600 14px/1.6 var(--sans); color: #8fb0ff; }
+  .pillars a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 26px 0; text-decoration: none; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
   .pillars b { display: block; font: 600 18px/1.35 var(--sans); }
   .pillars small { display: block; font-size: 14px; color: #9fb0c4; margin-top: 4px; }
   .pillars .go { color: #8fb0ff; transition: transform 0.15s; }
@@ -184,19 +189,18 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .pills a:hover { background: rgba(255, 255, 255, 0.08); border-color: #fff; }
   .pills span { color: #8fb0ff; }
 
-  .biz-grid { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
-  .biz { display: flex; flex-direction: column; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 28px; background: #fff; scroll-margin-top: 96px; }
-  .biz:nth-child(1) { border-top-color: #0b1f33; }
-  .biz:nth-child(3) { border-top-color: #5b84f0; }
-  .biz .n { font: 600 14px/1 var(--sans); color: var(--accent); margin-bottom: 18px; }
-  .biz .motto { font: var(--hw) 15px/1.4 var(--sans); color: var(--accent); margin-bottom: 6px; }
-  .biz h3 { font-size: 22px; margin-bottom: 12px; }
-  .biz p { font-size: 16px; }
-  .biz ul { list-style: none; margin: 8px 0 16px; padding: 0; border-top: 1px solid var(--line); }
-  .biz li { padding: 10px 0 10px 22px; border-bottom: 1px solid var(--line); font-size: 15px; position: relative; }
-  .biz li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
-  .biz .note { font-size: 15px; color: var(--mute); margin-bottom: 24px; }
-  .biz .arrow { margin-top: auto; }
+  .rows { display: grid; gap: 20px; }
+  .row { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4vw, 48px); scroll-margin-top: 96px; }
+  .row .motto { font: var(--hw) 15px/1.4 var(--sans); color: var(--accent); margin-bottom: 8px; }
+  .row h3 { font-size: clamp(22px, 2.2vw, 28px); margin-bottom: 14px; }
+  .row p { font-size: 16px; }
+  .row .note { font-size: 15px; color: var(--mute); }
+  .row .arrow { display: inline-block; margin-top: 6px; }
+  .row-panel { position: relative; background: var(--night); color: #fff; border-radius: var(--radius); padding: 28px 28px 24px; overflow: hidden; }
+  .row-panel .ico { position: absolute; right: -14px; bottom: -18px; width: 140px; height: 140px; fill: none; stroke: rgba(143, 176, 255, 0.22); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .row-panel ul { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .row-panel li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.45; }
+  .row-panel li::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #8fb0ff; }
   .journey { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); counter-reset: j; }
   .journey li { position: relative; border-top: 2px solid var(--ink); padding-top: 20px; }
   .journey .n { display: block; font: 600 14px/1 var(--sans); color: var(--accent); margin-bottom: 14px; }
@@ -229,7 +233,9 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     }
   @media (min-width: 960px) {
     .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); }
-    .biz-grid, .cases, .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cases, .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .row { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); }
+    .row:nth-child(even) .row-text { order: 2; }
       .journey li:not(:last-child)::after { content: '→'; position: absolute; top: 16px; right: 0; color: var(--accent); font-size: 20px; }
     .why { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .t-grid { grid-template-columns: minmax(0, 1.4fr) auto; }

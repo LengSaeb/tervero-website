@@ -3,20 +3,20 @@
 
 const en = {
   meta: {
-    title: 'Tervero: retail operations, ongoing compliance and AI deployment in Europe',
+    title: 'Tervero: community retail, store analytics and ongoing compliance in Europe',
     // Search-result titles (the <title> tag) for inner pages; " · Tervero" is appended.
     titles: {
       insights: 'Insights: doing business in Europe, explained',
-      services: 'Consulting services in Europe: retail, compliance, AI',
-      retail: 'Retail expansion in Europe: entity, locations, VAT, PSP',
-      compliance: 'Ongoing EU compliance: GPSR, CRA, AI Act, EPR',
-      ai: 'AI deployment: AI agents in production, AI Act ready',
+      services: 'Services in Europe: community retail, store analytics, compliance',
+      retail: 'Community retail in Europe: CRM, POS, bookings and online shop',
+      analytics: 'Store opening and location analytics in Europe',
+      compliance: 'Ongoing EU compliance: tills, VAT, GPSR, CRA, AI Act, EPR',
       engagement: 'How we engage: projects, FDE and ongoing support',
       about: 'About Tervero, consulting and delivery firm in Berlin',
       contact: 'Contact Tervero in Berlin',
     },
     description:
-      'Retail business operation and deployment, ongoing EU compliance and AI deployment for companies doing business in Europe. Consultants and engineers based in Berlin.',
+      'Community retail, store opening and operations analytics, and ongoing compliance for retail stores, workshops and studios doing business in Europe. Based in Berlin.',
   },
   nav: {
     services: 'Services',
@@ -47,7 +47,7 @@ const en = {
     biz: {
       caption: 'What we do',
       title: 'Selling and growing in Europe, covered end to end.',
-      lead: 'From winning and keeping customers to deciding where to open and staying compliant, we give new retail stores, workshops and studios one connected setup, with AI automating the routine work behind it.',
+      lead: 'Win and keep customers, decide where to open and invest, stay compliant: three services for new retail stores, workshops and studios, used on their own or together, with AI automating the routine work behind them.',
       items: [
         {
           motto: 'Sell in Europe with ease.',
@@ -96,38 +96,38 @@ const en = {
     aboutTitle: 'A Berlin firm for companies doing business in Europe.',
     topicsCaption: 'Topics',
     topicsTitle: 'Quick access to our expertise.',
-    topics: [{ t: 'Company formation', k: 'retail' as const }, { t: 'Site selection', k: 'retail' as const }, { t: 'VAT and OSS', k: 'retail' as const }, { t: 'E-invoicing', k: 'retail' as const }, { t: 'Payment providers (PSP)', k: 'retail' as const }, { t: 'Fiscal tills (TSE)', k: 'retail' as const }, { t: 'GPSR', k: 'compliance' as const }, { t: 'Cyber Resilience Act', k: 'compliance' as const }, { t: 'Packaging and EPR', k: 'compliance' as const }, { t: 'AI Act', k: 'ai' as const }, { t: 'AI agents in operations', k: 'ai' as const }],
+    topics: [{ t: 'Community events and workshops', k: 'retail' as const }, { t: 'CRM and repeat purchases', k: 'retail' as const }, { t: 'Site selection', k: 'analytics' as const }, { t: 'Opening a store', k: 'analytics' as const }, { t: 'Company formation', k: 'analytics' as const }, { t: 'Payment providers (PSP)', k: 'analytics' as const }, { t: 'VAT and OSS', k: 'compliance' as const }, { t: 'E-invoicing', k: 'compliance' as const }, { t: 'Fiscal tills (TSE)', k: 'compliance' as const }, { t: 'GPSR', k: 'compliance' as const }, { t: 'Packaging and EPR', k: 'compliance' as const }, { t: 'AI Act', k: 'compliance' as const }],
     ctaTitle: 'Talk to our consultants.',
     ctaText: 'Tell us what you are planning in Europe. In a first 30-minute call we assess where you stand and suggest the next steps.',
   },
   services: {
     retail: {
-      title: 'Retail business operation & deployment',
-      tag: 'Entity, locations, tax and payments',
-      short: 'We take your retail brand into Europe: setting up the legal entity, choosing and expanding locations based on geographic data, and keeping tax and payments (PSP) compliant across EU countries.',
-      advise: ['Market entry and entity structure in Europe', 'Location strategy based on geographic and market data', 'Tax and payment set-up across EU countries (VAT, OSS, PSP)'],
-      deliver: ['Legal entity set up, registered and ready to trade', 'Location shortlist with catchment and competitor analysis', 'VAT registrations, filings and fiscal till compliance', 'Payment service providers selected and integrated'],
+      title: 'Community retail, end to end',
+      tag: 'Experience offline, sales online',
+      short: 'For retail stores, workshops and studios built around a community: one connected setup of in-store system, website and CRM that brings customers in and brings them back.',
+      advise: ['Where your customers come from and which channels bring them back', 'Events, bookings and on-site sales set up as one flow', 'A start without a heavyweight system'],
+      deliver: ['Lightweight CRM', 'Venue subscriptions and bookings', 'On-site POS with refunds', 'Online shop for repeat orders'],
+    },
+    analytics: {
+      title: 'Store opening and operations analytics',
+      tag: 'Where to open, how stores perform',
+      short: 'Decide where to open or close a store, follow operations in real time and analyse locations geographically, so investment decisions in Europe rest on data.',
+      advise: ['Location strategy based on geographic and market data', 'Opening and closing decisions with a business case', 'The figures to follow in daily operations'],
+      deliver: ['Location shortlist with catchment and competitor analysis', 'Real-time view of store operations', 'Entity, registrations and payments for new locations', 'Review of underperforming locations'],
     },
     compliance: {
       title: 'Ongoing compliance',
-      tag: 'Kept current, not checked once',
-      short: 'EU rules keep changing. We identify which apply to your products and business, handle what they require, and keep documents, registrations and systems current as rules and products change.',
-      advise: ['Applicable rules and gap assessment', 'Compliance roadmap and priorities', 'Monitoring of rule changes (GPSR, CRA, AI Act, EPR)'],
+      tag: 'Online and offline, kept current',
+      short: 'Compliance for what you sell, online and offline. We identify which EU rules apply, handle what they require, and keep tills, invoices, products, documents and registrations current as rules change.',
+      advise: ['Applicable rules and gap assessment', 'VAT, e-invoicing and fiscal till rules (TSE)', 'Monitoring of rule changes (GPSR, CRA, AI Act, EPR)'],
       deliver: ['Technical files, declarations and labels', 'Registrations, filings and EU representatives', 'Requirements built into processes and systems', 'Regular reviews and updates as rules change'],
-    },
-    ai: {
-      title: 'AI deployment',
-      tag: 'Into the systems you already run',
-      short: 'We put AI agents to work inside the systems you already run, with monitoring, evaluation and the controls the EU AI Act requires.',
-      advise: ['Use-case selection and feasibility', 'Architecture, data and AI Act design'],
-      deliver: ['AI agents integrated into existing production systems', 'Assistants, document processing and automation in live workflows', 'Monitoring, evaluation and rollback in production'],
     },
   },
   servicesPage: {
     title: 'Services',
-    lead: 'Each service has two parts. First we advise and agree the plan and scope with you in writing. Then our consultants and engineers carry it out.',
-    advise: 'Advise',
-    deliver: 'Deliver',
+    lead: 'Three services, side by side: community retail to win and keep customers, analytics to decide where to open and invest, and compliance that stays current. Use one or combine them, with AI automating the routine work behind them.',
+    advise: 'Focus',
+    deliver: 'What you get',
   },
   engagement: {
     title: 'How we engage',
@@ -168,7 +168,7 @@ const en = {
       ['Company', 'Tervero UG (haftungsbeschränkt)'],
       ['Based in', 'Berlin, Germany'],
       ['Working languages', 'English, German, Chinese'],
-      ['What we do', 'Retail operations, ongoing compliance, AI deployment'],
+      ['What we do', 'Community retail, store analytics, ongoing compliance'],
     ],
   },
   contact: {
@@ -236,7 +236,7 @@ const en = {
     confirmedBack: 'Read the latest insights',
   },
   footer: {
-    tagline: 'Retail operations, ongoing compliance and AI deployment for companies doing business in the EU.',
+    tagline: 'Community retail, store analytics and ongoing compliance for businesses selling in Europe.',
   },
   notFound: { title: 'Page not found', text: 'This page does not exist.', home: 'Back to home' },
 };

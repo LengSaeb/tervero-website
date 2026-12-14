@@ -19,8 +19,8 @@ export function details(locale: Locale) {
   return detailDictionaries[locale];
 }
 
-/** The three core services, in display order. Each has a page at /<lang>/services/<key>/. */
-export const serviceKeys = ['retail', 'compliance', 'ai'] as const;
+/** The three services. They are equal: no numbering or ranking on the site. Each has a page at /<lang>/services/<key>/. */
+export const serviceKeys = ['retail', 'analytics', 'compliance'] as const;
 export type ServiceKey = (typeof serviceKeys)[number];
 
 export function isLocale(value: string | undefined): value is Locale {

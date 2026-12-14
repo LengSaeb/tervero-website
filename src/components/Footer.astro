@@ -1,5 +1,5 @@
 ---
-import { t, href, locales, type Locale } from '../i18n';
+import { t, href, locales, serviceKeys, type Locale } from '../i18n';
 import { site, localeLabel } from '../config';
 import Newsletter from './Newsletter.astro';
 interface Props { locale: Locale; langLinks: Record<Locale, string>; hasInsights: boolean }
@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
     </div>
     <nav aria-label={d.nav.services}>
       <span class="h">{d.nav.services}</span>
-      {(['retail', 'compliance', 'ai'] as const).map((k) => <a href={href(locale, `services/${k}`)}>{d.services[k].title}</a>)}
+      {serviceKeys.map((k) => <a href={href(locale, `services/${k}`)}>{d.services[k].title}</a>)}
     </nav>
     <nav aria-label={site.brand}>
       <span class="h">{site.brand}</span>
