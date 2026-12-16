@@ -80,22 +80,12 @@ const en = {
         },
       ],
     },
-    journey: {
-      caption: 'How clients grow with us',
-      title: 'From the first customer to repeat purchases at scale.',
-      steps: [
-        { t: 'Acquire', d: 'Workshops, studio sessions and events turn the store into an experience hub. Customers book a time in advance, and you see where each of them came from.' },
-        { t: 'Repeat', d: 'During the event customers buy extras on site, paid by card, from stock you have prepared. The CRM shows who comes back and through which channel.' },
-        { t: 'Repeat at scale', d: 'After the event your website sells in volume through your own community channels. We set up the platform and support you on product compliance.' },
-      ],
-    },
     whyCaption: 'Why Tervero',
     whyTitle: 'Advice you can act on, delivery you can rely on.',
     why: [
       { t: 'One team, plan to operation', d: 'The consultants who map the rules work alongside the engineers who change the systems. Nothing gets lost in a handover.' },
       { t: 'Engineers inside your team', d: 'Our engineers work on your real systems and stay until things run, then hand over with documentation and training.' },
-      { t: 'Five working languages', d: 'We work in English, Spanish, German, French and Chinese, with your headquarters, your partners in Europe and the authorities.' },
-      { t: 'Fixed scope, in writing', d: 'Every project starts with a 30-minute diagnosis. Scope, milestones and price are agreed before work starts.' },
+      { t: 'International team', d: 'We work in English, Spanish, German, French and Chinese, with your headquarters, your partners in Europe and the authorities.' },
     ],
     engageCaption: 'Approach',
     engageTitle: 'How a project runs.',
