@@ -60,7 +60,7 @@ const de: Dictionary = {
           title: 'Community-Retail aus einer Hand',
           headline: 'Aus jedem Besuch wird ein Stammkunde',
           short: 'Event-Buchung, Kasse, Mitgliedschaft und Online-Shop in einem verbundenen System. Vor Ort begeistern, online weiterverkaufen, und das ohne große Anfangsinvestition.',
-          points: ['Sehen, woher jeder Kunde kommt', 'Wissen, welche Kanäle ihn zurückbringen', 'Buchung, Kasse, CRM und Online-Shop in einem'],
+          points: ['Kundengewinnung und Wiederkauf: sehen, woher Kunden kommen und was sie zurückbringt', 'CRM und Loyal Membership', 'Buchung, Kasse und Online-Shop in einem'],
         },
         {
           motto: 'Sicher investieren in Europa.',
