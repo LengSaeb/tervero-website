@@ -62,7 +62,7 @@ const en = {
           title: 'Community retail, end to end',
           headline: 'Turn every visit into a regular',
           short: 'Event booking, checkout, membership and an online shop, connected in one setup. Create the experience in store, keep selling online, and get started without a big upfront investment.',
-          points: ['Acquisition and repeat purchase: see where customers come from and what brings them back', 'CRM and loyal membership', 'Booking, POS and online shop in one'],
+          points: ['Acquisition and repeat purchase: see where customers come from and what brings them back', 'CRM: customer relationship management and automated marketing emails', 'Loyalties & Membership: member and customer reward programmes', 'Booking, POS and online shop in one'],
         },
         {
           motto: 'Invest in Europe with confidence.',
