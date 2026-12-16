@@ -1,10 +1,14 @@
 import type { APIRoute } from 'astro';
-import { locales, href, type Locale } from '../i18n';
+import { locales, href, t, type Locale } from '../i18n';
 import { htmlLang } from '../config';
 import { insights, insightLocales, parseId, isoDate } from '../insights';
 
 // Every localized page, with hreflang alternates. Keep in sync with src/pages/[lang]/.
-const pages = ['', 'services/retail', 'services/analytics', 'services/compliance', 'careers', 'contact', 'impressum', 'privacy'];
+const pages = [
+  '', 'services/retail', 'services/analytics', 'services/compliance', 'careers',
+  ...t('en').careers.jobs.list.map((j) => `careers/${j.slug}`),
+  'contact', 'impressum', 'privacy',
+];
 
 type Entry = { versions: Partial<Record<Locale, string>>; lastmod?: Partial<Record<Locale, string>> };
 

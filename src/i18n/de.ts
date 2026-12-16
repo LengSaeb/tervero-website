@@ -1,4 +1,5 @@
 import type { Dictionary } from './en';
+import jobs from './jobs/de';
 
 const de: Dictionary = {
   meta: {
@@ -171,21 +172,7 @@ const de: Dictionary = {
     fullTime: 'Vollzeit',
     apply: 'Bewerben',
     applyNote: 'Schreiben Sie uns kurz, wer Sie sind und welche Stelle Sie interessiert, mit Lebenslauf. Wir antworten innerhalb von zwei Wochen.',
-    jobs: [
-      [
-        { t: 'Business Development Manager (m/w/d)', d: 'Gewinnen Sie neue Kunden unter Erlebnisräumen vor Ort in Deutschland und Europa und bauen Sie unser Partnernetzwerk aus.', points: ['Erfahrung im B2B-Vertrieb oder in der Beratung, idealerweise Retail oder SaaS', 'Fließend Deutsch und Englisch, Chinesisch von Vorteil', 'Sie treffen Kunden gern persönlich'] },
-        { t: 'EU-Compliance-Spezialist (m/w/d)', d: 'Beraten Sie Kunden zu Umsatzsteuer und OSS, GPSR, Verpackungsgesetz und TSE-Kassen und halten Sie ihre Compliance aktuell.', points: ['Hintergrund in Steuern, Außenhandel oder Recht', 'Kenntnis der EU- und deutschen Produkt- und Steuerregeln', 'Fließend Englisch, Deutsch oder Chinesisch von Vorteil'] },
-        { t: 'Forward Deployed Engineer (FDE) (m/w/d)', d: 'Arbeiten Sie in Kundenteams, richten Sie Buchung, Kasse und CRM ein, verbinden Sie Systeme und automatisieren Sie Routinearbeit.', points: ['Solide Erfahrung in der Softwareentwicklung (TypeScript, Python o. Ä.)', 'Direkte Zusammenarbeit mit Kunden liegt Ihnen', 'Fließend Englisch, Deutsch oder Chinesisch von Vorteil'] },
-      ],
-      [
-        { t: 'Business Development Manager Süddeutschland (m/w/d)', d: 'Bauen Sie unseren Kundenstamm in Bayern und Baden-Württemberg auf, vom ersten Termin bis zum unterschriebenen Projekt.', points: ['Erfahrung im B2B-Vertrieb in der DACH-Region', 'Fließend Deutsch und Englisch', 'Wohnort in oder bei München'] },
-        { t: 'Forward Deployed Engineer (FDE) (m/w/d)', d: 'Setzen Sie Ladensysteme und Datenanalyse-Projekte vor Ort bei Kunden in Süddeutschland um.', points: ['Erfahrung in der Softwareentwicklung, Datenkenntnisse von Vorteil', 'Direkte Zusammenarbeit mit Kunden liegt Ihnen', 'Fließend Englisch, Deutsch von Vorteil'] },
-      ],
-      [
-        { t: 'Marketing-Spezialist (m/w/d)', d: 'Verantworten Sie Inhalte und Kampagnen für chinesische Unternehmen, die nach Europa expandieren, auf WeChat, Xiaohongshu und unserer Website.', points: ['Erfahrung im B2B- oder Cross-Border-Marketing', 'Sehr gutes Chinesisch in Wort und Schrift, gutes Englisch', 'Interesse an europäischen Märkten'] },
-        { t: 'Forward Deployed Engineer (FDE) (m/w/d)', d: 'Entwickeln und integrieren Sie die Systeme hinter unseren Kundenprojekten, in enger Zusammenarbeit mit dem Team in Deutschland.', points: ['Solide Erfahrung in der Softwareentwicklung', 'Gutes Englisch für die Zusammenarbeit mit Berlin', 'Interesse an Retail- und E-Commerce-Systemen'] },
-      ],
-    ],
+    jobs,
   },
   about: {
     title: 'Über Tervero',
