@@ -101,7 +101,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
       <div class="s-head">
         <span class="cap">{h.engageCaption}</span>
         <h2>{h.engageTitle}</h2>
-        <div><p class="lead">{h.engageLead}</p><a class="arrow" href={href(locale, 'engagement')}>{d.cta.engagement}</a></div>
+        <p class="lead">{h.engageLead}</p>
       </div>
       <ol class="steps">{d.steps.map((s) => <li><b>{s.t}</b><span>{s.d}</span></li>)}</ol>
     </div>
@@ -130,16 +130,22 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     </div>
   </section>
 
-  <section class="band">
+  <section class="band" id="about">
     <div class="wrap split">
       <div>
         <span class="cap">{h.aboutCaption}</span>
         <h2>{h.aboutTitle}</h2>
         <p class="lead">{d.about.lead}</p>
         {d.about.paras.map((p) => <p>{p}</p>)}
-        <a class="arrow" href={href(locale, 'about')}>{d.cta.about}</a>
+        <a class="arrow" href={href(locale, 'careers')}>{d.nav.careers}</a>
       </div>
       <dl class="facts">{d.about.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+    <div class="wrap" id="offices">
+      <h3 class="off-h">{d.about.offices.title}</h3>
+      <ul class="offices">
+        {d.about.offices.items.map((o) => <li><b>{o.city}</b><small>{o.country}</small></li>)}
+      </ul>
     </div>
   </section>
 
@@ -151,13 +157,19 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
       </div>
       <div class="ctas">
         <a class="btn light primary" {...bookLink(locale)}>{d.cta.book}</a>
-        <a class="btn light" href={href(locale, 'engagement')}>{d.cta.engagement}</a>
+        <a class="btn light" href={href(locale, 'contact')}>{d.cta.contact}</a>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
+  .off-h { margin: clamp(48px, 6vw, 72px) 0 20px; }
+  .offices { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .offices li { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 22px 24px; display: grid; gap: 4px; }
+  .offices b { font: 600 20px/1.3 var(--sans); color: var(--ink); }
+  .offices small { font-size: 14px; color: var(--mute); }
+  @media (min-width: 720px) { .offices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .hero { background: var(--night); color: var(--on-night); padding: clamp(140px, 13vw, 180px) var(--gutter) 0; overflow: hidden; }
   .hero-grid { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); align-items: center; }
   .hero h1 { color: #fff; max-width: 13em; }

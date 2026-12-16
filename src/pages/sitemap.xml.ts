@@ -4,7 +4,7 @@ import { htmlLang } from '../config';
 import { insights, insightLocales, parseId, isoDate } from '../insights';
 
 // Every localized page, with hreflang alternates. Keep in sync with src/pages/[lang]/.
-const pages = ['', 'services/retail', 'services/analytics', 'services/compliance', 'engagement', 'about', 'contact', 'impressum', 'privacy'];
+const pages = ['', 'services/retail', 'services/analytics', 'services/compliance', 'careers', 'contact', 'impressum', 'privacy'];
 
 type Entry = { versions: Partial<Record<Locale, string>>; lastmod?: Partial<Record<Locale, string>> };
 

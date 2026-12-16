@@ -16,8 +16,7 @@ const d = t(locale);
 const path = Astro.url.pathname;
 const links = [
   ...(hasInsights ? ([['insights', d.nav.insights]] as const) : []),
-  ['engagement', d.nav.engagement],
-  ['about', d.nav.about],
+  ['careers', d.nav.careers],
   ['contact', d.nav.contact],
 ] as const;
 ---
