@@ -163,3 +163,28 @@ export function breadcrumbs(locale: Locale, base: URL | undefined, trail: [strin
 export function ldJson(graph: Json[]): string {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
+
+const officeGeo = [
+  { city: 'Berlin', country: 'DE' },
+  { city: 'Munich', country: 'DE' },
+  { city: 'Nanjing', country: 'CN' },
+] as const;
+
+/** JobPosting for one careers page. No street address or salary is published yet. */
+export function jobGraph(locale: Locale, slug: string, base: URL | undefined): Json {
+  const d = t(locale);
+  const j = d.careers.jobs.list.find((x) => x.slug === slug)!;
+  const L = d.careers.jobs.labels;
+  const list = (h: string, items: string[]) => `<h3>${h}</h3><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+  return {
+    '@type': 'JobPosting',
+    title: j.t,
+    description: `<p>${j.about}</p>${list(L.responsibilities, j.resp)}${list(L.requirements, j.req)}${list(L.niceToHave, j.plus)}`,
+    datePosted: '2026-12-16',
+    employmentType: 'FULL_TIME',
+    hiringOrganization: { '@id': orgId(base), '@type': 'Organization', name: site.legalName, sameAs: abs('/', base) },
+    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: officeGeo[j.office].city, addressCountry: officeGeo[j.office].country } },
+    inLanguage: htmlLang[locale],
+    url: abs(href(locale, `careers/${slug}`), base),
+  };
+}

@@ -1,13 +1,15 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { breadcrumbs } from '../../seo';
-import { t, href, localePaths, type Locale } from '../../i18n';
+import Base from '../../../layouts/Base.astro';
+import { breadcrumbs } from '../../../seo';
+import { t, href, localePaths, type Locale } from '../../../i18n';
 
 export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
 const d = t(locale);
 const c = d.careers;
 const offices = d.about.offices.items;
+const J = c.jobs;
+const byOffice = offices.map((_, i) => J.list.filter((j) => j.office === i));
 ---
 
 <Base locale={locale} schema={[breadcrumbs(locale, Astro.site, [[c.title, href(locale, 'careers')]])]} title={d.meta.titles.careers} description={c.lead}>
@@ -15,7 +17,7 @@ const offices = d.about.offices.items;
     <div class="wrap">
       <h1>{c.title}</h1>
       <p class="lead">{c.lead}</p>
-      <ul class="jump">{offices.map((o, i) => <li><a href={`#office-${i}`}>{o.city}<span>{c.jobs[i].length}</span></a></li>)}</ul>
+      <ul class="jump">{offices.map((o, i) => <li><a href={`#office-${i}`}>{o.city}<span>{byOffice[i].length}</span></a></li>)}</ul>
     </div>
   </section>
 
@@ -33,14 +35,13 @@ const offices = d.about.offices.items;
         <div class="office" id={`office-${i}`}>
           <h3 class="city">{o.city}<small>{o.country}</small></h3>
           <div class="jobs">
-            {c.jobs[i].map((j) => (
-              <article class="job">
+            {byOffice[i].map((j) => (
+              <a class="job" href={href(locale, `careers/${j.slug}`)}>
                 <div class="meta"><span>{c.fullTime}</span></div>
                 <h4>{j.t}</h4>
                 <p>{j.d}</p>
-                <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
-                <a class="btn primary sm" href={href(locale, 'contact')}>{c.apply}</a>
-              </article>
+                <span class="more">{J.labels.details}<span aria-hidden="true">→</span></span>
+              </a>
             ))}
           </div>
         </div>
@@ -62,14 +63,13 @@ const offices = d.about.offices.items;
   .city { display: flex; align-items: baseline; gap: 12px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
   .city small { font: 400 15px/1 var(--sans); color: var(--mute); }
   .jobs { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
-  .job { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .job { text-decoration: none; color: inherit; transition: border-color 0.15s, box-shadow 0.15s; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
   .job .meta { display: flex; gap: 8px; }
   .job .meta span { font: 500 12px/1 var(--sans); letter-spacing: 0.04em; color: var(--accent); background: rgba(31, 79, 209, 0.08); padding: 6px 9px; border-radius: 4px; }
   .job h4 { margin: 4px 0 0; font: 600 19px/1.35 var(--sans); color: var(--ink); }
   .job p { margin: 0; color: var(--text); }
-  .job ul { margin: 0; padding-left: 18px; color: var(--mute); font-size: 15px; display: grid; gap: 4px; }
-  .job .btn { align-self: flex-start; margin-top: auto; }
-  .job ul + .btn { margin-top: 10px; }
+  .job:hover { border-color: var(--accent); box-shadow: 0 12px 28px rgba(11, 31, 51, 0.08); }
+  .job .more { margin-top: auto; padding-top: 8px; display: inline-flex; gap: 6px; font: 600 15px/1 var(--sans); color: var(--accent); }
   .note { margin-top: 36px; color: var(--mute); max-width: 40em; }
   @media (min-width: 720px) { .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .why { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1024px) { .jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

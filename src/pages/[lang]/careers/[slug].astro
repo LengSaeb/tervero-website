@@ -1,0 +1,117 @@
+---
+// One job description: role summary, responsibilities, requirements, nice to have, what we offer, apply.
+import Base from '../../../layouts/Base.astro';
+import { breadcrumbs, jobGraph } from '../../../seo';
+import { t, href, locales, type Locale } from '../../../i18n';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) => t(lang).careers.jobs.list.map((j) => ({ params: { lang, slug: j.slug } })));
+}
+
+const locale = Astro.params.lang as Locale;
+const slug = Astro.params.slug as string;
+const d = t(locale);
+const c = d.careers;
+const J = c.jobs;
+const L = J.labels;
+const j = J.list.find((x) => x.slug === slug)!;
+const office = d.about.offices.items[j.office];
+const others = J.list.filter((x) => x.slug !== slug);
+---
+
+<Base
+  locale={locale}
+  title={`${j.t} · ${office.city}`}
+  description={j.d}
+  schema={[jobGraph(locale, slug, Astro.site), breadcrumbs(locale, Astro.site, [[c.title, href(locale, 'careers')], [j.t, href(locale, `careers/${slug}`)]])]}
+>
+  <section class="band page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={href(locale)}>Tervero</a><span aria-hidden="true">/</span><a href={href(locale, 'careers')}>{c.title}</a><span aria-hidden="true">/</span><span aria-current="page">{office.city}</span>
+      </nav>
+      <h1>{j.t}</h1>
+      <p class="lead">{j.d}</p>
+      <ul class="chips">
+        <li>{office.city}, {office.country}</li>
+        <li>{c.fullTime}</li>
+        <li>{j.langs}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap jd">
+      <article>
+        <h2>{L.about}</h2>
+        <p>{j.about}</p>
+        <h2>{L.responsibilities}</h2>
+        <ul class="ticks">{j.resp.map((x) => <li>{x}</li>)}</ul>
+        <h2>{L.requirements}</h2>
+        <ul class="ticks">{j.req.map((x) => <li>{x}</li>)}</ul>
+        <h2>{L.niceToHave}</h2>
+        <ul class="ticks plus">{j.plus.map((x) => <li>{x}</li>)}</ul>
+        <h2>{L.offer}</h2>
+        <ul class="ticks">{J.offer.map((x) => <li>{x}</li>)}</ul>
+      </article>
+      <aside>
+        <div class="box">
+          <dl>
+            <div><dt>{L.location}</dt><dd>{office.city}, {office.country}</dd></div>
+            <div><dt>{L.type}</dt><dd>{c.fullTime}</dd></div>
+            <div><dt>{L.languages}</dt><dd>{j.langs}</dd></div>
+          </dl>
+          <p>{L.applyText}</p>
+          <a class="btn primary" href={href(locale, 'contact')}>{L.apply}</a>
+          <a class="back" href={href(locale, 'careers')}>← {L.back}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap">
+      <h2>{L.other}</h2>
+      <ul class="others">
+        {others.map((o) => (
+          <li><a href={href(locale, `careers/${o.slug}`)}><b>{o.t}</b><small>{d.about.offices.items[o.office].city} · {c.fullTime}</small><span aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; margin-bottom: 20px; color: #c3cedb; }
+  .crumbs a { color: #c3cedb; }
+  .page-head h1 { max-width: 22em; }
+  .chips { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { padding: 8px 14px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; color: #fff; font-size: 14px; }
+  .jd { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .jd article h2 { font-size: clamp(20px, 2vw, 24px); margin: 40px 0 14px; }
+  .jd article h2:first-child { margin-top: 0; }
+  .jd article p { margin: 0; max-width: 42em; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 46em; }
+  .ticks li { position: relative; padding-left: 28px; line-height: 1.6; }
+  .ticks li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 12px; height: 7px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+  .ticks.plus li::before { width: 10px; height: 10px; border: 2px solid var(--accent); border-radius: 50%; transform: none; top: 0.45em; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 24px; background: var(--paper); display: grid; gap: 16px; }
+  .box dl { margin: 0; display: grid; gap: 12px; }
+  .box dt { font-size: 13px; color: var(--mute); }
+  .box dd { margin: 2px 0 0; color: var(--ink); font-weight: 500; }
+  .box p { margin: 0; font-size: 15px; color: var(--text); }
+  .box .btn { justify-content: center; }
+  .back { font-size: 14px; color: var(--mute); text-decoration: none; }
+  .back:hover { color: var(--ink); }
+  .others { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  .others a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: inherit; }
+  .others a:hover { border-color: var(--accent); }
+  .others b { color: var(--ink); font-weight: 600; }
+  .others small { grid-row: 2; color: var(--mute); font-size: 14px; margin-top: 4px; }
+  .others span { grid-row: 1 / 3; grid-column: 2; color: var(--accent); }
+  @media (min-width: 960px) {
+    .jd { grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; }
+    .jd aside { position: sticky; top: 100px; }
+    .others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
