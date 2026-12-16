@@ -1,7 +1,9 @@
 {
   "redirects": [
-    { "source": "/:lang(en|zh|de)/services/ai", "destination": "/:lang/services/", "permanent": true },
-    { "source": "/:lang(en|zh|de)/services/ai/", "destination": "/:lang/services/", "permanent": true }
+    { "source": "/:lang(en|zh|de)/services", "destination": "/:lang/#business", "permanent": true },
+    { "source": "/:lang(en|zh|de)/services/", "destination": "/:lang/#business", "permanent": true },
+    { "source": "/:lang(en|zh|de)/services/ai", "destination": "/:lang/#business", "permanent": true },
+    { "source": "/:lang(en|zh|de)/services/ai/", "destination": "/:lang/#business", "permanent": true }
   ],
   "rewrites": [
     {

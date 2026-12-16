@@ -5,7 +5,6 @@ const de: Dictionary = {
     title: 'Tervero: Buchung, Kasse und CRM, Standortanalyse und EU-Compliance für Läden in Europa',
     titles: {
       insights: 'Insights: Geschäft in Europa, verständlich erklärt',
-      services: 'Leistungen: Buchung, Kasse und CRM, Standortanalyse, EU-Compliance',
       retail: 'Buchungssystem, Kasse mit TSE und CRM für Workshops, Studios und Läden',
       analytics: 'Standortanalyse im Einzelhandel: Standortwahl und Filialplanung in Europa',
       compliance: 'EU-Compliance für Händler: Umsatzsteuer und OSS, GPSR, Verpackungsgesetz, TSE',
@@ -129,12 +128,6 @@ const de: Dictionary = {
       advise: ['Anwendbare Vorschriften und Gap-Analyse', 'Umsatzsteuer, E-Rechnung und Kassenregeln (TSE)', 'Beobachtung von Regeländerungen (GPSR, CRA, AI Act, EPR)'],
       deliver: ['Technische Unterlagen, Erklärungen und Kennzeichnungen', 'Registrierungen, Meldungen und EU-Vertreter', 'Anforderungen in Prozesse und Systeme integriert', 'Regelmäßige Reviews und Updates bei Regeländerungen'],
     },
-  },
-  servicesPage: {
-    title: 'Leistungen',
-    lead: 'Drei Leistungen nebeneinander: Community-Retail, um Kunden zu gewinnen und zu halten, Analysen für Standort- und Investitionsentscheidungen und Compliance, die aktuell bleibt. Einzeln oder kombiniert, und KI übernimmt die Routinearbeit dahinter.',
-    advise: 'Schwerpunkte',
-    deliver: 'Was Sie bekommen',
   },
   engagement: {
     title: 'Zusammenarbeit',

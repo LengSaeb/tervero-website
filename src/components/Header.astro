@@ -30,10 +30,9 @@ const links = [
     </a>
     <nav class="main" id="site-menu" aria-label="Main">
       <div class="dd">
-        <a href={href(locale, 'services')} aria-current={path.startsWith(href(locale, 'services')) ? 'page' : undefined}>{d.nav.services}<span class="chev" aria-hidden="true"></span></a>
+        <button class="dd-btn" type="button" aria-haspopup="true" aria-current={path.startsWith(href(locale, 'services')) ? 'page' : undefined}>{d.nav.services}<span class="chev" aria-hidden="true"></span></button>
         <div class="panel">
           <div class="panel-in">
-            <a class="ov" href={href(locale, 'services')}><b>{d.cta.servicesShort}</b><small>{d.home.biz.title}</small></a>
             {serviceKeys.map((k) => (
               <a href={href(locale, `services/${k}`)}><b>{d.services[k].title}</b><small>{d.services[k].tag}</small></a>
             ))}
@@ -97,15 +96,14 @@ const links = [
   .main > a:not(.btn) { text-decoration: none; color: var(--text); font: 500 15px/1 var(--sans); padding: 8px 0; }
   .main > a:not(.btn):hover, .main > a[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
   .dd { position: relative; }
-  .dd > a { text-decoration: none; color: var(--text); font: 500 15px/1 var(--sans); padding: 8px 0; display: inline-flex; align-items: center; gap: 6px; }
-  .dd > a:hover, .dd > a[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+  .dd-btn { border: 0; background: none; cursor: pointer; text-decoration: none; color: var(--text); font: 500 15px/1 var(--sans); padding: 8px 0; display: inline-flex; align-items: center; gap: 6px; }
+  .dd-btn:hover, .dd-btn[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
   .chev { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
   .panel { display: none; }
   .panel-in a { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; text-decoration: none; padding: 16px; border-radius: var(--radius); }
   .panel-in a:hover { background: var(--paper); }
   .panel-in b { font: 600 15px/1.35 var(--sans); color: var(--ink); }
   .panel-in small { font-size: 13px; line-height: 1.45; color: var(--mute); margin-top: 4px; }
-  .panel-in .ov { grid-template-columns: minmax(0, 1fr); background: var(--paper); }
   /* Language switch: globe button with a small menu on desktop, segmented control in the mobile menu */
   .lang { position: relative; }
   .lang-btn { display: none; }
@@ -120,12 +118,18 @@ const links = [
   :global(.menu-open) .main { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 72px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 24px; box-shadow: 0 12px 24px rgba(14, 31, 47, 0.08); }
   :global(.menu-open) .main > a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); box-shadow: none; }
   :global(.menu-open) .lang { padding: 16px 0 20px; }
-  :global(.menu-open) .dd > a { padding: 14px 0; border-bottom: 1px solid var(--line); box-shadow: none; display: flex; }
+  @media (max-width: 959px) {
+    /* Mobile menu: "Services" is a plain label with the three services listed under it */
+    :global(.menu-open) .dd-btn { padding: 16px 0 4px; box-shadow: none; display: flex; width: 100%; color: var(--mute); font-size: 13px; cursor: default; }
+    :global(.menu-open) .panel { display: block; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+    :global(.menu-open) .panel-in a { padding: 10px 0; }
+    :global(.menu-open) .panel-in a:hover { background: none; }
+  }
   :global(.menu-open) .chev { display: none; }
   @media (min-width: 960px) {
     .dd { padding: 24px 0; }
-    .dd:hover .panel, .dd:focus-within .panel { display: block; position: absolute; top: 100%; left: -24px; width: min(860px, 80vw); background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 24px 48px rgba(11, 31, 51, 0.14); padding: 12px; }
-    .panel-in { display: grid; grid-template-columns: 1.1fr repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .dd:hover .panel, .dd:focus-within .panel { display: block; position: absolute; top: 100%; left: -24px; width: min(720px, 80vw); background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 24px 48px rgba(11, 31, 51, 0.14); padding: 12px; }
+    .panel-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
     .menu-btn { display: none; }
     .main, :global(.menu-open) .main { display: flex; flex-direction: row; align-items: center; gap: 28px; position: static; padding: 0; border: 0; box-shadow: none; background: none; }
     .lang, :global(.menu-open) .lang { padding: 0 0 0 20px; border-left: 1px solid var(--line); }
@@ -142,7 +146,7 @@ const links = [
     .lang-menu a[aria-current='true'] { background: var(--paper); box-shadow: none; }
     .lang-menu a[aria-current='true'] .cd { color: var(--accent); }
   }
-  .main > a:not(.btn), .dd > a { white-space: nowrap; }
+  .main > a:not(.btn), .dd-btn { white-space: nowrap; }
   @media (min-width: 960px) and (max-width: 1279px) {
     .main, :global(.menu-open) .main { gap: 20px; }
     .zh { display: none; }
