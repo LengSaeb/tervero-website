@@ -45,11 +45,11 @@ const de: Dictionary = {
     about: 'Über Tervero',
   },
   home: {
-    h1: 'In Europa entspannt verkaufen, sicher investieren, konform bleiben.',
+    h1: 'Ihr Komplettanbieter für Retail-Lösungen in Europa',
     caption: 'Retail, Analysen und Compliance in Europa',
     lead: 'Wir geben Erlebnisräumen vor Ort ein verbundenes System, um Kunden zu gewinnen und zurückzuholen, Daten für Standort- und Investitionsentscheidungen und Compliance, die online wie offline aktuell bleibt.',
     servicesPanel: 'Unsere Schwerpunkte',
-    proof: ['Büros in Berlin, München und Nanjing', 'Englisch, Spanisch, Deutsch, Französisch, Chinesisch', 'Berater und Ingenieure in einem Team', 'Umfang und Preis schriftlich vereinbart'],
+    proof: ['Mit Sitz in Europa', 'Internationales Team, viele Arbeitssprachen', 'Alles aus einer Hand'],
     biz: {
       caption: 'Was wir tun',
       title: 'Verkaufen und wachsen in Europa, aus einer Hand.',
