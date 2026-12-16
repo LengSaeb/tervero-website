@@ -6,7 +6,7 @@ const en = {
     title: 'Tervero: booking, POS and CRM, site selection and EU compliance for stores in Europe',
     // Search-result titles (the <title> tag) for inner pages; " · Tervero" is appended.
     titles: {
-      insights: 'Insights: doing business in Europe, explained',
+      insights: 'Blog: doing business in Europe, explained',
       retail: 'Booking, POS and CRM for workshops, studios and stores in Europe',
       analytics: 'Retail site selection and location analytics in Europe',
       compliance: 'EU compliance for sellers: VAT and OSS, GPSR, EPR packaging, TSE tills',
@@ -25,7 +25,7 @@ const en = {
   },
   nav: {
     services: 'Services',
-    insights: 'Insights',
+    insights: 'Blogs',
     engagement: 'How we engage',
     about: 'About',
     contact: 'Contact',
@@ -48,7 +48,7 @@ const en = {
     caption: 'Retail, analytics and compliance in Europe',
     lead: 'We give the new generation of retail stores, workshops and studios one connected setup to win customers and bring them back, data to decide where to open and invest, and compliance that stays current, online and offline.',
     servicesPanel: 'What we do',
-    proof: ['Based in Berlin', 'English, German and Chinese', 'Consultants and engineers in one team', 'Scope and price agreed in writing'],
+    proof: ['Offices in Berlin, Munich and Nanjing', 'English, Spanish, German, French, Chinese', 'Consultants and engineers in one team', 'Scope and price agreed in writing'],
     biz: {
       caption: 'What we do',
       title: 'Selling and growing in Europe, covered end to end.',
@@ -91,7 +91,7 @@ const en = {
     why: [
       { t: 'One team, plan to operation', d: 'The consultants who map the rules work alongside the engineers who change the systems. Nothing gets lost in a handover.' },
       { t: 'Engineers inside your team', d: 'Our engineers work on your real systems and stay until things run, then hand over with documentation and training.' },
-      { t: 'Three working languages', d: 'We work in English, German and Chinese, with your headquarters, your partners in Europe and the authorities.' },
+      { t: 'Five working languages', d: 'We work in English, Spanish, German, French and Chinese, with your headquarters, your partners in Europe and the authorities.' },
       { t: 'Fixed scope, in writing', d: 'Every project starts with a 30-minute diagnosis. Scope, milestones and price are agreed before work starts.' },
     ],
     engageCaption: 'Approach',
@@ -163,13 +163,22 @@ const en = {
     title: 'About Tervero',
     lead: 'Tervero (泰帆诺) is a consulting and delivery firm based in Berlin, working with companies that sell, operate or expand in the EU.',
     paras: [
-      'We work in English, German and Chinese and talk directly with your headquarters, your partners in Europe and the authorities.',
+      'We work in English, Spanish, German, French and Chinese and talk directly with your headquarters, your partners in Europe and the authorities.',
     ],
+    offices: {
+      caption: 'Offices',
+      title: 'Our offices',
+      items: [
+        { city: 'Berlin', country: 'Germany' },
+        { city: 'Munich', country: 'Germany' },
+        { city: 'Nanjing', country: 'China' },
+      ],
+    },
     factsTitle: 'At a glance',
     facts: [
       ['Company', 'Tervero UG (haftungsbeschränkt)'],
-      ['Based in', 'Berlin, Germany'],
-      ['Working languages', 'English, German, Chinese'],
+      ['Offices', 'Berlin, Munich, Nanjing'],
+      ['Working languages', 'English, Spanish, German, French, Chinese'],
       ['What we do', 'Community retail, store analytics, ongoing compliance'],
     ],
   },
@@ -203,8 +212,8 @@ const en = {
     draft: 'Draft. Company details will be completed after commercial register entry.',
   },
   insights: {
-    caption: 'Insights',
-    title: 'Insights',
+    caption: 'Blogs',
+    title: 'Blogs',
     lead: 'Practical answers on setting up, operating and staying compliant in Europe: tax registration, payments, product rules and AI regulation. Written by our consultants and engineers, with links to the official sources.',
     inBrief: 'In brief',
     published: 'Published',
@@ -212,8 +221,8 @@ const en = {
     minRead: 'min read',
     sources: 'Sources',
     related: 'Related service',
-    more: 'More insights',
-    all: 'All insights',
+    more: 'More articles',
+    all: 'All articles',
     read: 'Read article',
     disclaimer: 'This article is general information, not legal or tax advice. Rules change; check the sources and get advice for your specific case.',
     ctaTitle: 'Questions about your case?',
@@ -221,7 +230,7 @@ const en = {
     empty: 'The first articles are in preparation.',
   },
   newsletter: {
-    title: 'Get new Insights by email',
+    title: 'Get new blog posts by email',
     text: 'One email when a new article is published, usually once a week. No advertising, unsubscribe at any time.',
     label: 'Email address',
     placeholder: 'name@company.com',
@@ -235,7 +244,7 @@ const en = {
     error: 'That did not work. Please try again later.',
     confirmedTitle: 'Subscription confirmed',
     confirmedText: 'Thank you. You will receive an email whenever we publish a new article. Every email contains a link to unsubscribe.',
-    confirmedBack: 'Read the latest insights',
+    confirmedBack: 'Read the latest articles',
   },
   footer: {
     tagline: 'Community retail, store analytics and ongoing compliance for businesses selling in Europe.',

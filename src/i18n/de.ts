@@ -4,7 +4,7 @@ const de: Dictionary = {
   meta: {
     title: 'Tervero: Buchung, Kasse und CRM, Standortanalyse und EU-Compliance für Läden in Europa',
     titles: {
-      insights: 'Insights: Geschäft in Europa, verständlich erklärt',
+      insights: 'Blog: Geschäft in Europa, verständlich erklärt',
       retail: 'Buchungssystem, Kasse mit TSE und CRM für Workshops, Studios und Läden',
       analytics: 'Standortanalyse im Einzelhandel: Standortwahl und Filialplanung in Europa',
       compliance: 'EU-Compliance für Händler: Umsatzsteuer und OSS, GPSR, Verpackungsgesetz, TSE',
@@ -23,7 +23,7 @@ const de: Dictionary = {
   },
   nav: {
     services: 'Leistungen',
-    insights: 'Insights',
+    insights: 'Blogs',
     engagement: 'Zusammenarbeit',
     about: 'Über uns',
     contact: 'Kontakt',
@@ -46,7 +46,7 @@ const de: Dictionary = {
     caption: 'Retail, Analysen und Compliance in Europa',
     lead: 'Wir geben Läden, Workshops und Studios der neuen Generation ein verbundenes System, um Kunden zu gewinnen und zurückzuholen, Daten für Standort- und Investitionsentscheidungen und Compliance, die online wie offline aktuell bleibt.',
     servicesPanel: 'Unsere Schwerpunkte',
-    proof: ['Sitz in Berlin', 'Deutsch, Englisch, Chinesisch', 'Berater und Ingenieure in einem Team', 'Umfang und Preis schriftlich vereinbart'],
+    proof: ['Büros in Berlin, München und Nanjing', 'Englisch, Spanisch, Deutsch, Französisch, Chinesisch', 'Berater und Ingenieure in einem Team', 'Umfang und Preis schriftlich vereinbart'],
     biz: {
       caption: 'Was wir tun',
       title: 'Verkaufen und wachsen in Europa, aus einer Hand.',
@@ -89,7 +89,7 @@ const de: Dictionary = {
     why: [
       { t: 'Ein Team vom Plan bis zum Betrieb', d: 'Die Berater, die die Regeln klären, arbeiten mit den Ingenieuren, die die Systeme anpassen. Bei der Übergabe geht nichts verloren.' },
       { t: 'Ingenieure in Ihrem Team', d: 'Unsere Ingenieure arbeiten auf Ihren echten Systemen, bis alles läuft, und übergeben mit Dokumentation und Schulung.' },
-      { t: 'Drei Arbeitssprachen', d: 'Wir arbeiten auf Deutsch, Englisch und Chinesisch, mit Ihrer Zentrale, Ihren Partnern in Europa und den Behörden.' },
+      { t: 'Fünf Arbeitssprachen', d: 'Wir arbeiten auf Englisch, Spanisch, Deutsch, Französisch und Chinesisch, mit Ihrer Zentrale, Ihren Partnern in Europa und den Behörden.' },
       { t: 'Fester Umfang, schriftlich', d: 'Jedes Projekt beginnt mit einer 30-minütigen Analyse. Umfang, Meilensteine und Preis stehen vor Projektstart fest.' },
     ],
     engageCaption: 'Vorgehen',
@@ -160,13 +160,22 @@ const de: Dictionary = {
     title: 'Über Tervero',
     lead: 'Tervero (泰帆诺) ist ein Beratungs- und Umsetzungsunternehmen mit Sitz in Berlin für Unternehmen, die in der EU verkaufen, tätig sind oder expandieren.',
     paras: [
-      'Wir arbeiten auf Deutsch, Englisch und Chinesisch und sprechen direkt mit Ihrer Zentrale, Ihren Partnern in Europa und den Behörden.',
+      'Wir arbeiten auf Englisch, Spanisch, Deutsch, Französisch und Chinesisch und sprechen direkt mit Ihrer Zentrale, Ihren Partnern in Europa und den Behörden.',
     ],
+    offices: {
+      caption: 'Büros',
+      title: 'Unsere Büros',
+      items: [
+        { city: 'Berlin', country: 'Deutschland' },
+        { city: 'München', country: 'Deutschland' },
+        { city: 'Nanjing', country: 'China' },
+      ],
+    },
     factsTitle: 'Auf einen Blick',
     facts: [
       ['Unternehmen', 'Tervero UG (haftungsbeschränkt)'],
-      ['Sitz', 'Berlin, Deutschland'],
-      ['Arbeitssprachen', 'Deutsch, Englisch, Chinesisch'],
+      ['Büros', 'Berlin, München, Nanjing'],
+      ['Arbeitssprachen', 'Englisch, Spanisch, Deutsch, Französisch, Chinesisch'],
       ['Leistungen', 'Community-Retail, Standortanalyse, laufende Compliance'],
     ],
   },
@@ -200,8 +209,8 @@ const de: Dictionary = {
     draft: 'Entwurf. Die Unternehmensangaben werden nach der Eintragung ins Handelsregister ergänzt.',
   },
   insights: {
-    caption: 'Insights',
-    title: 'Insights',
+    caption: 'Blogs',
+    title: 'Blogs',
     lead: 'Praxisnahe Antworten zu Gründung, Betrieb und Compliance in Europa: steuerliche Registrierung, Zahlungen, Produktvorschriften und KI-Regulierung. Von unseren Beratern und Engineers, mit Links zu den amtlichen Quellen.',
     inBrief: 'Kurz gefasst',
     published: 'Veröffentlicht',
@@ -209,8 +218,8 @@ const de: Dictionary = {
     minRead: 'Min. Lesezeit',
     sources: 'Quellen',
     related: 'Passende Leistung',
-    more: 'Weitere Insights',
-    all: 'Alle Insights',
+    more: 'Weitere Artikel',
+    all: 'Alle Artikel',
     read: 'Artikel lesen',
     disclaimer: 'Dieser Artikel ist eine allgemeine Information und keine Rechts- oder Steuerberatung. Regeln ändern sich; prüfen Sie die Quellen und lassen Sie sich im Einzelfall beraten.',
     ctaTitle: 'Fragen zu Ihrem Fall?',
@@ -218,7 +227,7 @@ const de: Dictionary = {
     empty: 'Die ersten Artikel sind in Vorbereitung.',
   },
   newsletter: {
-    title: 'Neue Insights per E-Mail',
+    title: 'Neue Blogartikel per E-Mail',
     text: 'Eine E-Mail, wenn ein neuer Artikel erscheint, in der Regel einmal pro Woche. Keine Werbung, jederzeit abbestellbar.',
     label: 'E-Mail-Adresse',
     placeholder: 'name@unternehmen.de',
@@ -232,7 +241,7 @@ const de: Dictionary = {
     error: 'Das hat nicht geklappt. Bitte versuchen Sie es später erneut.',
     confirmedTitle: 'Anmeldung bestätigt',
     confirmedText: 'Vielen Dank. Sie erhalten eine E-Mail, sobald wir einen neuen Artikel veröffentlichen. Jede E-Mail enthält einen Link zum Abbestellen.',
-    confirmedBack: 'Zu den aktuellen Insights',
+    confirmedBack: 'Zu den aktuellen Artikeln',
   },
   footer: {
     tagline: 'Community-Retail, Standortanalyse und laufende Compliance für Unternehmen, die in Europa verkaufen.',
