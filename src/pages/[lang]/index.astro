@@ -46,7 +46,6 @@ const icons = bizKeys.map((k) => serviceIcons[k]);
               <p class="motto">{x.title}</p>
               <h3>{x.headline}</h3>
               <p>{x.short}</p>
-              <p class="note">{x.note}</p>
               <a class="arrow" href={href(locale, `services/${bizKeys[i]}`)}>{d.cta.more}</a>
             </div>
             <div class="row-panel">
@@ -183,7 +182,6 @@ const icons = bizKeys.map((k) => serviceIcons[k]);
   .row .motto { font: var(--hw) 15px/1.4 var(--sans); color: var(--accent); margin-bottom: 8px; }
   .row h3 { font-size: clamp(22px, 2.2vw, 28px); margin-bottom: 14px; }
   .row p { font-size: 16px; }
-  .row .note { font-size: 15px; color: var(--mute); }
   .row .arrow { display: inline-block; margin-top: 6px; }
   .row-panel { position: relative; background: var(--night); color: #fff; border-radius: var(--radius); padding: 28px 28px 24px; overflow: hidden; }
   .row-panel .ico { position: absolute; right: -14px; bottom: -18px; width: 140px; height: 140px; fill: none; stroke: rgba(143, 176, 255, 0.22); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
