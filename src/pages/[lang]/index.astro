@@ -43,8 +43,8 @@ const icons = bizKeys.map((k) => serviceIcons[k]);
         {b.items.map((x, i) => (
           <article class="row" id={bizIds[i]}>
             <div class="row-text">
-              <p class="motto">{x.motto}</p>
-              <h3>{x.title}</h3>
+              <p class="motto">{x.title}</p>
+              <h3>{x.headline}</h3>
               <p>{x.short}</p>
               <p class="note">{x.note}</p>
               <a class="arrow" href={href(locale, `services/${bizKeys[i]}`)}>{d.cta.more}</a>
