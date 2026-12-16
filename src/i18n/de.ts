@@ -78,22 +78,12 @@ const de: Dictionary = {
         },
       ],
     },
-    journey: {
-      caption: 'So wachsen Kunden mit uns',
-      title: 'Vom ersten Kunden zum Wiederkauf in großem Stil.',
-      steps: [
-        { t: 'Gewinnen', d: 'Workshops, Studio-Sessions und Events machen den Laden zum Erlebnisort. Kunden buchen vorab einen Termin, und Sie sehen, woher jeder von ihnen kommt.' },
-        { t: 'Wiederkaufen', d: 'Während des Events kaufen Kunden vor Ort dazu, per Karte bezahlt, aus vorbereitetem Bestand. Das CRM zeigt, wer wiederkommt und über welchen Kanal.' },
-        { t: 'In großem Stil', d: 'Nach dem Event verkauft Ihre Website in großer Menge über Ihre eigenen Community-Kanäle. Wir bauen die Plattform auf und unterstützen Sie bei der Produkt-Compliance.' },
-      ],
-    },
     whyCaption: 'Warum Tervero',
     whyTitle: 'Beratung, die umsetzbar ist. Umsetzung, auf die Verlass ist.',
     why: [
       { t: 'Ein Team vom Plan bis zum Betrieb', d: 'Die Berater, die die Regeln klären, arbeiten mit den Ingenieuren, die die Systeme anpassen. Bei der Übergabe geht nichts verloren.' },
       { t: 'Ingenieure in Ihrem Team', d: 'Unsere Ingenieure arbeiten auf Ihren echten Systemen, bis alles läuft, und übergeben mit Dokumentation und Schulung.' },
-      { t: 'Fünf Arbeitssprachen', d: 'Wir arbeiten auf Englisch, Spanisch, Deutsch, Französisch und Chinesisch, mit Ihrer Zentrale, Ihren Partnern in Europa und den Behörden.' },
-      { t: 'Fester Umfang, schriftlich', d: 'Jedes Projekt beginnt mit einer 30-minütigen Analyse. Umfang, Meilensteine und Preis stehen vor Projektstart fest.' },
+      { t: 'Internationales Team', d: 'Wir arbeiten auf Englisch, Spanisch, Deutsch, Französisch und Chinesisch, mit Ihrer Zentrale, Ihren Partnern in Europa und den Behörden.' },
     ],
     engageCaption: 'Vorgehen',
     engageTitle: 'So läuft ein Projekt ab.',
