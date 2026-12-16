@@ -46,18 +46,18 @@ const de: Dictionary = {
   home: {
     h1: 'In Europa entspannt verkaufen, sicher investieren, konform bleiben.',
     caption: 'Retail, Analysen und Compliance in Europa',
-    lead: 'Wir geben Läden, Workshops und Studios der neuen Generation ein verbundenes System, um Kunden zu gewinnen und zurückzuholen, Daten für Standort- und Investitionsentscheidungen und Compliance, die online wie offline aktuell bleibt.',
+    lead: 'Wir geben Erlebnisräumen vor Ort ein verbundenes System, um Kunden zu gewinnen und zurückzuholen, Daten für Standort- und Investitionsentscheidungen und Compliance, die online wie offline aktuell bleibt.',
     servicesPanel: 'Unsere Schwerpunkte',
     proof: ['Büros in Berlin, München und Nanjing', 'Englisch, Spanisch, Deutsch, Französisch, Chinesisch', 'Berater und Ingenieure in einem Team', 'Umfang und Preis schriftlich vereinbart'],
     biz: {
       caption: 'Was wir tun',
       title: 'Verkaufen und wachsen in Europa, aus einer Hand.',
-      lead: 'Kunden gewinnen und halten, über Standorte und Investitionen entscheiden, konform bleiben: drei Leistungen für Läden, Workshops und Studios der neuen Generation, einzeln oder kombiniert, und KI übernimmt die Routinearbeit dahinter.',
+      lead: 'Kunden gewinnen und halten, über Standorte und Investitionen entscheiden, konform bleiben: drei Leistungen für Erlebnisräume vor Ort, einzeln oder kombiniert, und KI übernimmt die Routinearbeit dahinter.',
       items: [
         {
           motto: 'Entspannt verkaufen in Europa.',
           title: 'Community-Retail aus einer Hand',
-          short: 'Für die neue Art von Laden, Workshop und Studio rund um eine Community: intensives Erlebnis vor Ort, Verkauf online. Ein verbundenes System, das Kunden gewinnt und zurückbringt, damit kleine Unternehmen ohne große Anfangsinvestition starten können.',
+          short: 'Für Erlebnisräume vor Ort rund um eine Community: intensives Erlebnis vor Ort, Verkauf online. Ein verbundenes System, das Kunden gewinnt und zurückbringt, damit kleine Unternehmen ohne große Anfangsinvestition starten können.',
           points: ['Kundengewinnung: wissen, woher Ihre Kunden kommen', 'Wiederkauf: wissen, über welche Kanäle sie zurückkommen', 'Schlankes CRM, Raum-Abos, Kasse vor Ort mit Erstattung und Online-Shop'],
           note: 'Keine schwergewichtige Suite und keine Sammlung von Funktionen. Wir lösen den schwierigsten Teil: Kassensystem, Website und CRM zu verbinden, wenn es allein zu teuer ist oder unklar, wo man anfangen soll.',
         },
@@ -110,7 +110,7 @@ const de: Dictionary = {
       title: 'Community-Retail aus einer Hand',
       h1: 'Buchung, Kasse und CRM für Workshops, Studios und Läden',
       tag: 'Erlebnis vor Ort, Verkauf online',
-      short: 'Für Läden, Workshops und Studios rund um eine Community: Kassensystem, Website und CRM als ein verbundenes System, das Kunden gewinnt und zurückbringt.',
+      short: 'Für Erlebnisräume vor Ort rund um eine Community: Kassensystem, Website und CRM als ein verbundenes System, das Kunden gewinnt und zurückbringt.',
       advise: ['Woher Ihre Kunden kommen und welche Kanäle sie zurückbringen', 'Events, Buchungen und Verkauf vor Ort als ein Ablauf', 'Ein Start ohne schwergewichtiges System'],
       deliver: ['Schlankes CRM', 'Raum-Abos und Buchungen', 'Kasse vor Ort mit Erstattung', 'Online-Shop für Nachbestellungen'],
     },
@@ -173,7 +173,7 @@ const de: Dictionary = {
     applyNote: 'Schreiben Sie uns kurz, wer Sie sind und welche Stelle Sie interessiert, mit Lebenslauf. Wir antworten innerhalb von zwei Wochen.',
     jobs: [
       [
-        { t: 'Business Development Manager (m/w/d)', d: 'Gewinnen Sie neue Kunden unter Händlern, Workshops und Studios in Deutschland und Europa und bauen Sie unser Partnernetzwerk aus.', points: ['Erfahrung im B2B-Vertrieb oder in der Beratung, idealerweise Retail oder SaaS', 'Fließend Deutsch und Englisch, Chinesisch von Vorteil', 'Sie treffen Kunden gern persönlich'] },
+        { t: 'Business Development Manager (m/w/d)', d: 'Gewinnen Sie neue Kunden unter Erlebnisräumen vor Ort in Deutschland und Europa und bauen Sie unser Partnernetzwerk aus.', points: ['Erfahrung im B2B-Vertrieb oder in der Beratung, idealerweise Retail oder SaaS', 'Fließend Deutsch und Englisch, Chinesisch von Vorteil', 'Sie treffen Kunden gern persönlich'] },
         { t: 'EU-Compliance-Spezialist (m/w/d)', d: 'Beraten Sie Kunden zu Umsatzsteuer und OSS, GPSR, Verpackungsgesetz und TSE-Kassen und halten Sie ihre Compliance aktuell.', points: ['Hintergrund in Steuern, Außenhandel oder Recht', 'Kenntnis der EU- und deutschen Produkt- und Steuerregeln', 'Fließend Englisch, Deutsch oder Chinesisch von Vorteil'] },
         { t: 'Forward Deployed Engineer (FDE) (m/w/d)', d: 'Arbeiten Sie in Kundenteams, richten Sie Buchung, Kasse und CRM ein, verbinden Sie Systeme und automatisieren Sie Routinearbeit.', points: ['Solide Erfahrung in der Softwareentwicklung (TypeScript, Python o. Ä.)', 'Direkte Zusammenarbeit mit Kunden liegt Ihnen', 'Fließend Englisch, Deutsch oder Chinesisch von Vorteil'] },
       ],

@@ -28,8 +28,8 @@ const en = {
     otherTitle: 'Other services',
   },
   retail: {
-    intro: 'New retail stores, workshops and studios sell an experience first: customers come for an event, buy on site and order again online. That takes an in-store system, a website and a CRM that work together, which most small businesses find too expensive or do not know where to start with. We set it up as one lightweight, connected solution.',
-    audience: 'Retail stores, workshops, studios and leisure venues in Europe that build a community around in-store experiences.',
+    intro: 'Offline experience spaces sell an experience first: customers come for an event, buy on site and order again online. That takes an in-store system, a website and a CRM that work together, which most small businesses find too expensive or do not know where to start with. We set it up as one lightweight, connected solution.',
+    audience: 'Offline experience spaces in Europe that build a community around in-person experiences: retail stores, workshops, studios and leisure venues.',
     engagement: 'Scope and price agreed in writing before work starts. Built on our own product, Lengsaeb.',
     rules: 'KassenSichV (TSE), DSFinV-K, GDPR, e-invoicing',
     challenges: [

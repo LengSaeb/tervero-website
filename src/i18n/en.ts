@@ -48,18 +48,18 @@ const en = {
   home: {
     h1: 'Sell, invest and stay compliant in Europe.',
     caption: 'Retail, analytics and compliance in Europe',
-    lead: 'We give the new generation of retail stores, workshops and studios one connected setup to win customers and bring them back, data to decide where to open and invest, and compliance that stays current, online and offline.',
+    lead: 'We give offline experience spaces one connected setup to win customers and bring them back, data to decide where to open and invest, and compliance that stays current, online and offline.',
     servicesPanel: 'What we do',
     proof: ['Offices in Berlin, Munich and Nanjing', 'English, Spanish, German, French, Chinese', 'Consultants and engineers in one team', 'Scope and price agreed in writing'],
     biz: {
       caption: 'What we do',
       title: 'Selling and growing in Europe, covered end to end.',
-      lead: 'Win and keep customers, decide where to open and invest, stay compliant: three services for new retail stores, workshops and studios, used on their own or together, with AI automating the routine work behind them.',
+      lead: 'Win and keep customers, decide where to open and invest, stay compliant: three services for offline experience spaces, used on their own or together, with AI automating the routine work behind them.',
       items: [
         {
           motto: 'Sell in Europe with ease.',
           title: 'Community retail, end to end',
-          short: 'For the new kind of retail store, workshop and studio, built around a community: a rich experience offline, sales online. One connected setup that brings customers in and brings them back, so small businesses can get started without a big upfront investment.',
+          short: 'For offline experience spaces built around a community: a rich experience offline, sales online. One connected setup that brings customers in and brings them back, so small businesses can get started without a big upfront investment.',
           points: ['Acquisition: know where your customers come from', 'Repeat purchase: know which channels bring them back', 'Lightweight CRM, venue subscriptions, on-site POS with refunds and an online shop'],
           note: 'Not a heavyweight suite and not a pile of features. We solve the hardest part: connecting the in-store system, the website and the CRM, when doing it yourself costs too much or it is unclear where to start.',
         },
@@ -112,7 +112,7 @@ const en = {
       title: 'Community retail, end to end',
       h1: 'Booking, POS and CRM for workshops, studios and community stores',
       tag: 'Experience offline, sales online',
-      short: 'For retail stores, workshops and studios built around a community: one connected setup of in-store system, website and CRM that brings customers in and brings them back.',
+      short: 'For offline experience spaces built around a community: one connected setup of in-store system, website and CRM that brings customers in and brings them back.',
       advise: ['Where your customers come from and which channels bring them back', 'Events, bookings and on-site sales set up as one flow', 'A start without a heavyweight system'],
       deliver: ['Lightweight CRM', 'Venue subscriptions and bookings', 'On-site POS with refunds', 'Online shop for repeat orders'],
     },
@@ -176,7 +176,7 @@ const en = {
     applyNote: 'Send us a short note about yourself and the role you are interested in, with your CV. We reply within two weeks.',
     jobs: [
       [
-        { t: 'Business Development Manager', d: 'Win new clients among retailers, workshops and studios in Germany and Europe, and grow our partner network.', points: ['B2B sales or consulting experience, ideally in retail or SaaS', 'Fluent German and English; Chinese is a plus', 'You enjoy meeting clients in person'] },
+        { t: 'Business Development Manager', d: 'Win new clients among offline experience spaces in Germany and Europe, and grow our partner network.', points: ['B2B sales or consulting experience, ideally in retail or SaaS', 'Fluent German and English; Chinese is a plus', 'You enjoy meeting clients in person'] },
         { t: 'EU Compliance Specialist', d: 'Advise clients on VAT and OSS, GPSR, EPR packaging rules and fiscal tills, and keep their compliance current.', points: ['Background in tax, trade compliance or law', 'Know EU and German product and tax rules', 'Fluent English; German or Chinese is a plus'] },
         { t: 'Forward Deployed Engineer (FDE)', d: 'Work inside client teams to set up booking, POS and CRM, connect their systems and automate the routine work.', points: ['Solid software engineering experience (TypeScript, Python or similar)', 'Comfortable working directly with clients', 'Fluent English; German or Chinese is a plus'] },
       ],
