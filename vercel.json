@@ -3,7 +3,11 @@
     { "source": "/:lang(en|zh|de)/services", "destination": "/:lang/#business", "permanent": true },
     { "source": "/:lang(en|zh|de)/services/", "destination": "/:lang/#business", "permanent": true },
     { "source": "/:lang(en|zh|de)/services/ai", "destination": "/:lang/#business", "permanent": true },
-    { "source": "/:lang(en|zh|de)/services/ai/", "destination": "/:lang/#business", "permanent": true }
+    { "source": "/:lang(en|zh|de)/services/ai/", "destination": "/:lang/#business", "permanent": true },
+    { "source": "/:lang(en|zh|de)/about", "destination": "/:lang/#about", "permanent": true },
+    { "source": "/:lang(en|zh|de)/about/", "destination": "/:lang/#about", "permanent": true },
+    { "source": "/:lang(en|zh|de)/engagement", "destination": "/:lang/", "permanent": true },
+    { "source": "/:lang(en|zh|de)/engagement/", "destination": "/:lang/", "permanent": true }
   ],
   "rewrites": [
     {

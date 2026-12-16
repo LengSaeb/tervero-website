@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import { breadcrumbs } from '../../seo';
+import { t, href, localePaths, type Locale } from '../../i18n';
+
+export const getStaticPaths = localePaths;
+const locale = Astro.params.lang as Locale;
+const d = t(locale);
+const c = d.careers;
+const offices = d.about.offices.items;
+---
+
+<Base locale={locale} schema={[breadcrumbs(locale, Astro.site, [[c.title, href(locale, 'careers')]])]} title={d.meta.titles.careers} description={c.lead}>
+  <section class="band page-head">
+    <div class="wrap">
+      <h1>{c.title}</h1>
+      <p class="lead">{c.lead}</p>
+      <ul class="jump">{offices.map((o, i) => <li><a href={`#office-${i}`}>{o.city}<span>{c.jobs[i].length}</span></a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>{c.whyTitle}</h2>
+      <div class="why">{c.why.map((w) => <div><h3>{w.t}</h3><p>{w.d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap">
+      <h2>{c.openTitle}</h2>
+      {offices.map((o, i) => (
+        <div class="office" id={`office-${i}`}>
+          <h3 class="city">{o.city}<small>{o.country}</small></h3>
+          <div class="jobs">
+            {c.jobs[i].map((j) => (
+              <article class="job">
+                <div class="meta"><span>{c.fullTime}</span></div>
+                <h4>{j.t}</h4>
+                <p>{j.d}</p>
+                <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+                <a class="btn primary sm" href={href(locale, 'contact')}>{c.apply}</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p class="note">{c.applyNote}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jump { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .jump a { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; color: #fff; text-decoration: none; font: 500 15px/1 var(--sans); }
+  .jump a:hover { border-color: #fff; }
+  .jump span { font-size: 12px; min-width: 20px; height: 20px; display: grid; place-items: center; border-radius: 10px; background: rgba(255, 255, 255, 0.15); }
+  .why { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .why h3 { margin: 0 0 8px; }
+  .why p { margin: 0; color: var(--text); }
+  .office { margin-top: clamp(36px, 5vw, 56px); scroll-margin-top: 96px; }
+  .city { display: flex; align-items: baseline; gap: 12px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+  .city small { font: 400 15px/1 var(--sans); color: var(--mute); }
+  .jobs { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .job { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .job .meta { display: flex; gap: 8px; }
+  .job .meta span { font: 500 12px/1 var(--sans); letter-spacing: 0.04em; color: var(--accent); background: rgba(31, 79, 209, 0.08); padding: 6px 9px; border-radius: 4px; }
+  .job h4 { margin: 4px 0 0; font: 600 19px/1.35 var(--sans); color: var(--ink); }
+  .job p { margin: 0; color: var(--text); }
+  .job ul { margin: 0; padding-left: 18px; color: var(--mute); font-size: 15px; display: grid; gap: 4px; }
+  .job .btn { align-self: flex-start; margin-top: auto; }
+  .job ul + .btn { margin-top: 10px; }
+  .note { margin-top: 36px; color: var(--mute); max-width: 40em; }
+  @media (min-width: 720px) { .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .why { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

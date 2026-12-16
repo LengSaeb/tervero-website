@@ -6,6 +6,7 @@ const en = {
     title: 'Tervero: booking, POS and CRM, site selection and EU compliance for stores in Europe',
     // Search-result titles (the <title> tag) for inner pages; " · Tervero" is appended.
     titles: {
+      careers: 'Careers at Tervero: jobs in Berlin, Munich and Nanjing',
       insights: 'Blog: doing business in Europe, explained',
       retail: 'Booking, POS and CRM for workshops, studios and stores in Europe',
       analytics: 'Retail site selection and location analytics in Europe',
@@ -28,6 +29,7 @@ const en = {
     insights: 'Blogs',
     engagement: 'How we engage',
     about: 'About',
+    careers: 'Careers',
     contact: 'Contact',
     menu: 'Open menu',
     close: 'Close menu',
@@ -159,6 +161,35 @@ const en = {
     { t: 'Deliver', d: 'Our consultants and engineers work with your team' },
     { t: 'Support', d: 'Handover, training and iteration' },
   ],
+  careers: {
+    title: 'Careers',
+    lead: 'We are building a team of consultants and engineers who help businesses sell, open and stay compliant in Europe. Join us in Berlin, Munich or Nanjing.',
+    whyTitle: 'Why Tervero',
+    why: [
+      { t: 'Real projects, real systems', d: 'You work on live stores, tills and compliance processes for our clients, not on slide decks.' },
+      { t: 'Consultants and engineers in one team', d: 'Business, compliance and engineering sit together, so you learn the whole picture.' },
+      { t: 'Europe and China', d: 'Offices in Germany and China, and a team that works in English, Spanish, German, French and Chinese.' },
+    ],
+    openTitle: 'Open positions',
+    fullTime: 'Full-time',
+    apply: 'Apply',
+    applyNote: 'Send us a short note about yourself and the role you are interested in, with your CV. We reply within two weeks.',
+    jobs: [
+      [
+        { t: 'Business Development Manager', d: 'Win new clients among retailers, workshops and studios in Germany and Europe, and grow our partner network.', points: ['B2B sales or consulting experience, ideally in retail or SaaS', 'Fluent German and English; Chinese is a plus', 'You enjoy meeting clients in person'] },
+        { t: 'EU Compliance Specialist', d: 'Advise clients on VAT and OSS, GPSR, EPR packaging rules and fiscal tills, and keep their compliance current.', points: ['Background in tax, trade compliance or law', 'Know EU and German product and tax rules', 'Fluent English; German or Chinese is a plus'] },
+        { t: 'Forward Deployed Engineer (FDE)', d: 'Work inside client teams to set up booking, POS and CRM, connect their systems and automate the routine work.', points: ['Solid software engineering experience (TypeScript, Python or similar)', 'Comfortable working directly with clients', 'Fluent English; German or Chinese is a plus'] },
+      ],
+      [
+        { t: 'Business Development Manager, Southern Germany', d: 'Build our client base in Bavaria and Baden-Württemberg, from first meeting to signed project.', points: ['B2B sales experience in the DACH region', 'Fluent German and English', 'Based in or near Munich'] },
+        { t: 'Forward Deployed Engineer (FDE)', d: 'Deliver store systems and data analytics projects on site with clients in southern Germany.', points: ['Software engineering experience, data skills a plus', 'Comfortable working directly with clients', 'Fluent English; German is a plus'] },
+      ],
+      [
+        { t: 'Marketing Specialist', d: 'Run our content and campaigns for Chinese businesses expanding to Europe, across WeChat, Xiaohongshu and our website.', points: ['Experience in B2B or cross-border marketing', 'Strong writing in Chinese, good English', 'Interest in European markets'] },
+        { t: 'Forward Deployed Engineer (FDE)', d: 'Build and integrate the systems behind our client projects, working closely with our team in Germany.', points: ['Solid software engineering experience', 'Good English for working with the Berlin team', 'Interest in retail and e-commerce systems'] },
+      ],
+    ],
+  },
   about: {
     title: 'About Tervero',
     lead: 'Tervero (泰帆诺) is a consulting and delivery firm based in Berlin, working with companies that sell, operate or expand in the EU.',
