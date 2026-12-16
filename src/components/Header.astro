@@ -1,7 +1,7 @@
 ---
 // Standard consultancy header: logo left, inline navigation, language switch and CTA right.
 // Below 960px the navigation collapses into a dropdown panel.
-import { t, href, bookLink, locales, serviceKeys, type Locale } from '../i18n';
+import { t, href, bookLink, locales, serviceKeys, serviceIcons, type Locale } from '../i18n';
 import { localeLabel, localeName, site } from '../config';
 
 interface Props {
@@ -34,7 +34,7 @@ const links = [
         <div class="panel">
           <div class="panel-in">
             {serviceKeys.map((k) => (
-              <a href={href(locale, `services/${k}`)}><b>{d.services[k].title}</b><small>{d.services[k].tag}</small></a>
+              <a href={href(locale, `services/${k}`)}><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={serviceIcons[k]} /></svg></span><span class="pt"><b>{d.services[k].title}</b><small>{d.services[k].tag}</small></span></a>
             ))}
           </div>
         </div>
@@ -100,10 +100,15 @@ const links = [
   .dd-btn:hover, .dd-btn[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
   .chev { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
   .panel { display: none; }
-  .panel-in a { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; text-decoration: none; padding: 16px; border-radius: var(--radius); }
+  .panel-in a { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: start; text-decoration: none; padding: 16px; border-radius: var(--radius); }
   .panel-in a:hover { background: var(--paper); }
   .panel-in b { font: 600 15px/1.35 var(--sans); color: var(--ink); }
-  .panel-in small { font-size: 13px; line-height: 1.45; color: var(--mute); margin-top: 4px; }
+  .panel-in small { display: block; font-size: 13px; line-height: 1.45; color: var(--mute); margin-top: 4px; }
+  .panel-in .pi { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; background: rgba(29, 78, 216, 0.08); color: var(--accent); transition: background 0.15s, color 0.15s; }
+  .panel-in .pi svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .panel-in a:hover .pi { background: var(--accent); color: #fff; }
+  .panel-in .pt { display: block; min-width: 0; }
+  .panel-in .pt b { display: block; }
   /* Language switch: globe button with a small menu on desktop, segmented control in the mobile menu */
   .lang { position: relative; }
   .lang-btn { display: none; }
@@ -128,7 +133,7 @@ const links = [
   :global(.menu-open) .chev { display: none; }
   @media (min-width: 960px) {
     .dd { padding: 24px 0; }
-    .dd:hover .panel, .dd:focus-within .panel { display: block; position: absolute; top: 100%; left: -24px; width: min(720px, 80vw); background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 24px 48px rgba(11, 31, 51, 0.14); padding: 12px; }
+    .dd:hover .panel, .dd:focus-within .panel { display: block; position: absolute; top: 100%; left: -24px; width: min(800px, 80vw); background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 24px 48px rgba(11, 31, 51, 0.14); padding: 12px; }
     .panel-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
     .menu-btn { display: none; }
     .main, :global(.menu-open) .main { display: flex; flex-direction: row; align-items: center; gap: 28px; position: static; padding: 0; border: 0; box-shadow: none; background: none; }

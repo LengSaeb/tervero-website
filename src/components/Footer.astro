@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
     <div class="brand">
       <span class="logo"><svg class="mark" viewBox="18 35 220 186" height="26" width="30.8" aria-hidden="true"><path fill="currentColor" d="M30.9 61.61L91.08 54.24C110.49 110.75 98.07 162.56 69.91 212.43L20.5 218.51C47.19 167.89 52.06 117.74 30.9 61.61ZM100.7 53.23L160.87 45.87C176.79 103.11 160.18 156.93 129.08 205.33L79.67 211.41C109.3 162.27 118.36 110.1 100.7 53.23ZM170.49 44.86L230.67 37.49C243.1 95.47 222.3 151.3 188.25 198.23L138.84 204.31C171.41 156.64 184.67 102.46 170.49 44.86Z" /></svg>{site.brand}<span>{site.brandZh}</span></span>
       <p>{d.footer.tagline}</p>
-      <p class="loc">{site.legalName} · {site.city}</p>
+      <p class="loc">{d.about.offices.items.map((o) => o.city).join(' · ')}</p>
     </div>
     <nav aria-label={d.nav.services}>
       <span class="h">{d.nav.services}</span>

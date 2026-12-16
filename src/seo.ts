@@ -26,7 +26,7 @@ export function siteGraph(locale: Locale, base: URL | undefined): Json[] {
     description: d.meta.description,
     address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'DE' },
     areaServed: { '@type': 'Place', name: 'Europe' },
-    knowsLanguage: ['en', 'de', 'zh'],
+    knowsLanguage: ['en', 'es', 'de', 'fr', 'zh'],
     knowsAbout: d.home.topics.map((x) => x.t),
     makesOffer: serviceKeys.map((k) => ({
       '@type': 'Offer',
