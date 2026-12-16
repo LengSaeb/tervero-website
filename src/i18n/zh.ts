@@ -87,7 +87,6 @@ const zh: Dictionary = {
     ],
     engageCaption: '方法',
     engageTitle: '项目流程',
-    engageLead: '按项目交付，开工前书面确认范围、里程碑和价格。',
     aboutCaption: '关于我们',
     aboutTitle: '扎根柏林，服务在欧洲开展业务的企业',
     topicsCaption: '专题',
@@ -124,7 +123,7 @@ const zh: Dictionary = {
   },
   engagement: {
     title: '合作方式',
-    lead: '所有合作都按项目交付。每个项目从 30 分钟诊断开始，开工前书面确认范围、里程碑和价格。根据您所处的阶段，有三种方式。',
+    lead: '所有合作都按项目交付。每个项目从 30 分钟诊断开始。根据您所处的阶段，有三种方式。',
     fitLabel: '适合',
     billingLabel: '计费',
     models: [
@@ -145,7 +144,7 @@ const zh: Dictionary = {
   },
   steps: [
     { t: '诊断', d: '30 分钟通话，明确目标与约束' },
-    { t: '方案', d: '范围、架构与报价，书面确认' },
+    { t: '方案', d: '明确范围、架构与实施路径' },
     { t: '落地', d: '我们的顾问和工程师与您的团队协作实施' },
     { t: '运营', d: '上线后我们帮您日常运营，并持续优化' },
   ],
