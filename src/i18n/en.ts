@@ -47,11 +47,11 @@ const en = {
     about: 'About Tervero',
   },
   home: {
-    h1: 'Sell, invest and stay compliant in Europe.',
+    h1: 'The one-stop retail solutions provider in Europe',
     caption: 'Retail, analytics and compliance in Europe',
     lead: 'We give offline experience spaces one connected setup to win customers and bring them back, data to decide where to open and invest, and compliance that stays current, online and offline.',
     servicesPanel: 'What we do',
-    proof: ['Offices in Berlin, Munich and Nanjing', 'English, Spanish, German, French, Chinese', 'Consultants and engineers in one team', 'Scope and price agreed in writing'],
+    proof: ['Based in Europe', 'International team, many working languages', 'One-stop solutions'],
     biz: {
       caption: 'What we do',
       title: 'Selling and growing in Europe, covered end to end.',
