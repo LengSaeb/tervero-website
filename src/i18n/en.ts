@@ -89,7 +89,6 @@ const en = {
     ],
     engageCaption: 'Approach',
     engageTitle: 'How a project runs.',
-    engageLead: 'Project-based. Scope, milestones and price agreed in writing up front.',
     aboutCaption: 'About us',
     aboutTitle: 'A Berlin firm for companies doing business in Europe.',
     topicsCaption: 'Topics',
@@ -126,7 +125,7 @@ const en = {
   },
   engagement: {
     title: 'How we engage',
-    lead: 'We work on a project basis. Every project starts with a 30-minute diagnosis, and scope, milestones and price are agreed in writing before work starts. There are three ways to work with us, depending on where you are.',
+    lead: 'We work on a project basis. Every project starts with a 30-minute diagnosis. There are three ways to work with us, depending on where you are.',
     fitLabel: 'Suits',
     billingLabel: 'Billing',
     models: [
@@ -148,7 +147,7 @@ const en = {
   },
   steps: [
     { t: 'Diagnose', d: '30-minute call on goals and constraints' },
-    { t: 'Plan', d: 'Scope, architecture and price, in writing' },
+    { t: 'Plan', d: 'Scope, architecture and approach' },
     { t: 'Deliver', d: 'Our consultants and engineers work with your team' },
     { t: 'Operate', d: 'We run it with you day to day and keep improving it' },
   ],

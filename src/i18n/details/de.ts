@@ -28,7 +28,7 @@ const de: ServiceDetails = {
   retail: {
     intro: 'Erlebnisräume vor Ort verkaufen zuerst ein Erlebnis: Kunden kommen zu einem Event, kaufen vor Ort und bestellen später online nach. Dafür müssen Kassensystem, Website und CRM zusammenarbeiten, was für die meisten kleinen Unternehmen zu teuer ist oder unklar, wo man anfangen soll. Wir richten es als eine schlanke, verbundene Lösung ein.',
     audience: 'Erlebnisräume vor Ort in Europa, die eine Community aufbauen: Läden, Workshops, Studios und Freizeitanlagen.',
-    engagement: 'Umfang und Preis werden vor Projektstart schriftlich vereinbart. Basis ist unser eigenes Produkt Lengsaeb.',
+    engagement: 'Basis ist unser eigenes Produkt Lengsaeb.',
     rules: 'KassenSichV (TSE), DSFinV-K, DSGVO, E-Rechnung',
     challenges: [
       { t: 'Tools, die nicht miteinander reden', d: 'Kasse, Buchungen, Website und Kundenliste liegen in getrennten Tools, niemand sieht das ganze Bild eines Kunden.' },

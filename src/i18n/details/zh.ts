@@ -28,7 +28,7 @@ const zh: ServiceDetails = {
   retail: {
     intro: '线下体验空间卖的首先是体验：客户来参加活动，现场消费，之后再在线上回购。这需要线下门店系统、网站和 CRM 协同工作，而大多数中小商户要么觉得成本太高，要么不知道从哪里开始。我们把它做成一套轻量、打通的方案。',
     audience: '在欧洲以线下体验构建社群的线下体验空间：零售门店、workshop、studio 和休闲场馆。',
-    engagement: '开工前书面确认范围和价格。基于我们自己的产品 Lengsaeb。',
+    engagement: '基于我们自己的产品 Lengsaeb。',
     rules: 'KassenSichV（TSE）、DSFinV-K、GDPR、电子发票',
     challenges: [
       { t: '工具之间不互通', d: '收银、预约、网站和客户名单分散在不同工具里，没人能看到一位客户的全貌。' },

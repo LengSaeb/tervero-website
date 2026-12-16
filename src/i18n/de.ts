@@ -87,7 +87,6 @@ const de: Dictionary = {
     ],
     engageCaption: 'Vorgehen',
     engageTitle: 'So läuft ein Projekt ab.',
-    engageLead: 'Projektbasiert. Umfang, Meilensteine und Preis vorab schriftlich vereinbart.',
     aboutCaption: 'Über uns',
     aboutTitle: 'Ein Berliner Partner für Unternehmen mit Geschäft in Europa.',
     topicsCaption: 'Themen',
@@ -124,7 +123,7 @@ const de: Dictionary = {
   },
   engagement: {
     title: 'Zusammenarbeit',
-    lead: 'Wir arbeiten projektbasiert. Jedes Projekt beginnt mit einer 30-minütigen Analyse; Umfang, Meilensteine und Preis werden vor Projektstart schriftlich vereinbart. Je nachdem, wo Sie stehen, gibt es drei Formen der Zusammenarbeit.',
+    lead: 'Wir arbeiten projektbasiert. Jedes Projekt beginnt mit einer 30-minütigen Analyse. Je nachdem, wo Sie stehen, gibt es drei Formen der Zusammenarbeit.',
     fitLabel: 'Geeignet für',
     billingLabel: 'Abrechnung',
     models: [
@@ -145,7 +144,7 @@ const de: Dictionary = {
   },
   steps: [
     { t: 'Analyse', d: '30-Minuten-Gespräch zu Zielen und Rahmen' },
-    { t: 'Konzept', d: 'Umfang, Architektur und Preis, schriftlich' },
+    { t: 'Konzept', d: 'Umfang, Architektur und Vorgehen' },
     { t: 'Umsetzung', d: 'Unsere Berater und Ingenieure arbeiten mit Ihrem Team' },
     { t: 'Betrieb', d: 'Wir betreiben es im Alltag mit Ihnen und entwickeln es weiter' },
   ],
