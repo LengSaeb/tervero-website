@@ -1,6 +1,6 @@
 ---
-// Root: English by default (browser language is ignored). A language the visitor chose in the
-// switcher before is remembered. Works without JavaScript via the links.
+// Root: send visitors to their language. English is the default; Chinese and
+// German browsers go to /zh/ and /de/. Works without JavaScript via the links.
 import '../styles/global.css';
 ---
 
@@ -18,11 +18,16 @@ import '../styles/global.css';
     <link rel="alternate" hreflang="x-default" href={new URL('/en/', Astro.site)} />
     <script is:inline>
       (function () {
-        // English for everyone, unless the visitor picked another language in the switcher before.
         var pick = 'en';
         try {
           var saved = localStorage.getItem('lang');
-          if (saved === 'zh' || saved === 'de' || saved === 'en') pick = saved;
+          var langs = saved ? [saved] : navigator.languages || [navigator.language || 'en'];
+          for (var i = 0; i < langs.length; i++) {
+            var l = String(langs[i]).toLowerCase();
+            if (l.indexOf('zh') === 0) { pick = 'zh'; break; }
+            if (l.indexOf('de') === 0) { pick = 'de'; break; }
+            if (l.indexOf('en') === 0) { pick = 'en'; break; }
+          }
         } catch (e) {}
         location.replace('/' + pick + '/');
       })();
