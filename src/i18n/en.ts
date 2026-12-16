@@ -63,7 +63,6 @@ const en = {
           headline: 'Turn every visit into a regular',
           short: 'Event booking, checkout, membership and an online shop, connected in one setup. Create the experience in store, keep selling online, and get started without a big upfront investment.',
           points: ['See where every customer comes from', 'Know which channels bring them back', 'Booking, POS, CRM and online shop in one'],
-          note: 'No patchwork of tools, no heavyweight suite.',
         },
         {
           motto: 'Invest in Europe with confidence.',
@@ -71,7 +70,6 @@ const en = {
           headline: 'Open, close and invest on data, not guesswork',
           short: 'We combine your real store performance with location and catchment data, so every expansion, closure and investment decision is backed by numbers.',
           points: ['Site selection and catchment analysis', 'Live store performance dashboards', 'Opening, closing and investment decisions'],
-          note: 'Built on your real operating data, not estimates.',
         },
         {
           motto: 'Sell in Europe with peace of mind.',
@@ -79,7 +77,6 @@ const en = {
           headline: 'Rules keep changing. Your business keeps selling.',
           short: 'VAT, e-invoicing, fiscal tills, product safety, packaging: EU rules are many and they change often. We sort them out once and keep you current.',
           points: ['Online and offline channels covered', 'Product rules and registrations handled', 'Updates as soon as rules change'],
-          note: 'Delivered with your store systems, so compliance is never a separate project.',
         },
       ],
     },

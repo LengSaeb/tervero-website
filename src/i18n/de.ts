@@ -61,7 +61,6 @@ const de: Dictionary = {
           headline: 'Aus jedem Besuch wird ein Stammkunde',
           short: 'Event-Buchung, Kasse, Mitgliedschaft und Online-Shop in einem verbundenen System. Vor Ort begeistern, online weiterverkaufen, und das ohne große Anfangsinvestition.',
           points: ['Sehen, woher jeder Kunde kommt', 'Wissen, welche Kanäle ihn zurückbringen', 'Buchung, Kasse, CRM und Online-Shop in einem'],
-          note: 'Kein Flickenteppich aus Tools, keine schwerfällige Suite.',
         },
         {
           motto: 'Sicher investieren in Europa.',
@@ -69,7 +68,6 @@ const de: Dictionary = {
           headline: 'Eröffnen, schließen, investieren: mit Daten statt Bauchgefühl',
           short: 'Wir verbinden Ihre echten Filialzahlen mit Standort- und Einzugsgebietsdaten, damit jede Expansion, Schließung und Investition auf Zahlen beruht.',
           points: ['Standortwahl und Einzugsgebietsanalyse', 'Live-Dashboards zur Filialleistung', 'Entscheidungen zu Eröffnung, Schließung und Investition'],
-          note: 'Auf Basis Ihrer echten Betriebsdaten, nicht auf Schätzungen.',
         },
         {
           motto: 'Sorgenfrei verkaufen in Europa.',
@@ -77,7 +75,6 @@ const de: Dictionary = {
           headline: 'Die Regeln ändern sich. Ihr Geschäft läuft weiter.',
           short: 'Umsatzsteuer, E-Rechnung, TSE-Kassen, Produktsicherheit, Verpackung: EU-Regeln sind zahlreich und ändern sich oft. Wir bringen Ordnung hinein und halten Sie auf dem Laufenden.',
           points: ['Online- und Offline-Kanäle abgedeckt', 'Produktvorschriften und Registrierungen erledigt', 'Updates, sobald sich Regeln ändern'],
-          note: 'Zusammen mit Ihren Ladensystemen geliefert, damit Compliance kein eigenes Projekt wird.',
         },
       ],
     },
