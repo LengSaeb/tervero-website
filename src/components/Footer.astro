@@ -1,9 +1,9 @@
 ---
-import { t, href, locales, serviceKeys, type Locale } from '../i18n';
-import { site, localeLabel } from '../config';
+import { t, href, serviceKeys, type Locale } from '../i18n';
+import { site } from '../config';
 import Newsletter from './Newsletter.astro';
 interface Props { locale: Locale; langLinks: Record<Locale, string>; hasInsights: boolean }
-const { locale, langLinks, hasInsights } = Astro.props;
+const { locale, hasInsights } = Astro.props;
 const d = t(locale);
 const year = new Date().getFullYear();
 ---
@@ -35,7 +35,6 @@ const year = new Date().getFullYear();
   </div>
   <div class="wrap base">
     <span>© {year} {site.legalName}</span>
-    <span class="langs">{locales.map((l) => <a href={langLinks[l]} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a>)}</span>
   </div>
 </footer>
 
@@ -51,9 +50,6 @@ const year = new Date().getFullYear();
   nav a { color: var(--night-mute); text-decoration: none; padding: 5px 0; font-size: 15px; }
   nav a:hover { color: #fff; }
   .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding: 22px 0; border-top: 1px solid #1c2d3d; font-size: 13px; color: var(--night-mute); }
-  .langs { display: flex; gap: 16px; }
-  .langs a { color: var(--night-mute); text-decoration: none; }
-  .langs a[aria-current='true'] { color: #fff; }
   @media (min-width: 720px) { .top { grid-template-columns: repeat(3, minmax(0, 1fr)); } .brand { grid-column: 1 / -1; } }
   @media (min-width: 1024px) { .top { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); } .brand { grid-column: auto; } }
 </style>
