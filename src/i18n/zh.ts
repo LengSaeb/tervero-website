@@ -5,7 +5,6 @@ const zh: Dictionary = {
     title: '泰帆诺 Tervero：欧洲门店预约收银与会员 CRM、开店选址分析、欧盟合规服务',
     titles: {
       insights: '洞察：在欧洲开展业务的实务解答',
-      services: '服务：门店预约收银与会员 CRM、开店选址分析、欧盟合规',
       retail: '欧洲门店预约、收银与会员 CRM 一体化方案：workshop、studio、社群零售',
       analytics: '德国与欧洲开店选址分析、门店经营数据分析',
       compliance: '欧盟合规服务：VAT 与 OSS、GPSR、包装法 EPR、欧代、德国收银 TSE',
@@ -129,12 +128,6 @@ const zh: Dictionary = {
       advise: ['适用法规识别与差距评估', '增值税、电子发票与收银税控（TSE）', '法规变化跟踪（GPSR、CRA、AI 法案、EPR）'],
       deliver: ['技术文件、符合性声明与标签', '注册、申报与欧盟代表', '把合规要求落实到流程和系统中', '随法规变化定期复核与更新'],
     },
-  },
-  servicesPage: {
-    title: '服务',
-    lead: '三项业务并列：社群零售帮您获客和回购，经营分析帮您决定在哪开店、怎么投资，合规服务让您持续安心。可以单独使用，也可以组合，背后的日常工作由 AI 帮您自动化。',
-    advise: '关注点',
-    deliver: '您得到的',
   },
   engagement: {
     title: '合作方式',

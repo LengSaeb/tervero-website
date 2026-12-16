@@ -7,7 +7,6 @@ const en = {
     // Search-result titles (the <title> tag) for inner pages; " · Tervero" is appended.
     titles: {
       insights: 'Insights: doing business in Europe, explained',
-      services: 'Services: booking, POS and CRM, site selection, EU compliance',
       retail: 'Booking, POS and CRM for workshops, studios and stores in Europe',
       analytics: 'Retail site selection and location analytics in Europe',
       compliance: 'EU compliance for sellers: VAT and OSS, GPSR, EPR packaging, TSE tills',
@@ -131,12 +130,6 @@ const en = {
       advise: ['Applicable rules and gap assessment', 'VAT, e-invoicing and fiscal till rules (TSE)', 'Monitoring of rule changes (GPSR, CRA, AI Act, EPR)'],
       deliver: ['Technical files, declarations and labels', 'Registrations, filings and EU representatives', 'Requirements built into processes and systems', 'Regular reviews and updates as rules change'],
     },
-  },
-  servicesPage: {
-    title: 'Services',
-    lead: 'Three services, side by side: community retail to win and keep customers, analytics to decide where to open and invest, and compliance that stays current. Use one or combine them, with AI automating the routine work behind them.',
-    advise: 'Focus',
-    deliver: 'What you get',
   },
   engagement: {
     title: 'How we engage',

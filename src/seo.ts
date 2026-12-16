@@ -90,7 +90,6 @@ export function serviceGraph(locale: Locale, key: ServiceKey, base: URL | undefi
       })),
     },
     breadcrumbs(locale, base, [
-      [x.labels.breadcrumb, href(locale, 'services')],
       [s.title, href(locale, `services/${key}`)],
     ]),
   ];

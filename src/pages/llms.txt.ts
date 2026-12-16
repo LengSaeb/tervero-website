@@ -68,7 +68,6 @@ export const GET: APIRoute = async ({ site: base }) => {
     '## Pages',
     '',
     `- [Home](${url(href('en'))})`,
-    `- [Services](${url(href('en', 'services'))})`,
     `- [How we engage](${url(href('en', 'engagement'))})`,
     `- [About](${url(href('en', 'about'))})`,
     `- [Contact](${url(href('en', 'contact'))})`,
