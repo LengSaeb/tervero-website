@@ -39,7 +39,7 @@ export const site = {
     enabled: false,
     /** Address that receives applications, e.g. jobs@<domain>. */
     inbox: '',
-    /** Sender of the application and confirmation emails; must be a verified sender in Brevo. */
+    /** Sender of the application and confirmation emails; its domain must be verified in Resend. */
     sender: { name: 'Tervero Careers', email: '' },
   },
   // false adds noindex to every page and disallows crawling in robots.txt.
