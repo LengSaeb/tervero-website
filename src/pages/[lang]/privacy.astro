@@ -2,7 +2,7 @@
 // Privacy policy (Datenschutzerklärung). DRAFT, not legally reviewed. German text is binding.
 // Keep in sync with what the site actually does: no cookies, cookieless Vercel Web Analytics,
 // Cal.com booking (when site.bookingUrl is set), Brevo newsletter (when site.newsletter.enabled),
-// job applications via Brevo (when site.careers.enabled),
+// job applications via Resend (when site.careers.enabled),
 // self-hosted fonts.
 import Base from '../../layouts/Base.astro';
 import { t, localePaths, type Locale } from '../../i18n';
@@ -55,7 +55,7 @@ const num = { booking: site.bookingUrl ? ++n : 0, newsletter: site.newsletter.en
       {site.careers.enabled && (
         <>
           <h2>{num.careers}. Bewerbungen</h2>
-          <p>Wenn Sie sich über das Formular auf einer Stellenseite bewerben, verarbeiten wir Ihre Angaben (Name, E-Mail-Adresse, optional Telefonnummer, Link und Nachricht) und Ihren Lebenslauf, um über Ihre Bewerbung zu entscheiden (Art. 6 Abs. 1 lit. b DSGVO). Die Bewerbung wird über Brevo der Sendinblue SAS, 106 boulevard Haussmann, 75008 Paris, Frankreich, als Auftragsverarbeiter per E-Mail an unser Bewerbungspostfach übermittelt und Sie erhalten eine Eingangsbestätigung; auf der Website selbst wird nichts gespeichert. Wir löschen Ihre Unterlagen sechs Monate nach Abschluss des Bewerbungsverfahrens, soweit Sie nicht in eine längere Aufbewahrung eingewilligt haben oder wir Sie einstellen.</p>
+          <p>Wenn Sie sich über das Formular auf einer Stellenseite bewerben, verarbeiten wir Ihre Angaben (Name, E-Mail-Adresse, optional Telefonnummer, Link und Nachricht) und Ihren Lebenslauf, um über Ihre Bewerbung zu entscheiden (Art. 6 Abs. 1 lit. b DSGVO). Die Bewerbung wird über den E-Mail-Dienst Resend (Resend, Inc., USA) als Auftragsverarbeiter per E-Mail an unser Bewerbungspostfach übermittelt, und Sie erhalten eine Eingangsbestätigung; auf der Website selbst wird nichts gespeichert. Die Übermittlung in die USA stützt sich auf Standardvertragsklauseln bzw. das EU-US Data Privacy Framework. Wir löschen Ihre Unterlagen sechs Monate nach Abschluss des Bewerbungsverfahrens, soweit Sie nicht in eine längere Aufbewahrung eingewilligt haben oder wir Sie einstellen.</p>
         </>
       )}
       <h2>{num.rights}. Ihre Rechte</h2>

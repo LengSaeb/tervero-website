@@ -32,9 +32,9 @@ export const site = {
     sender: { name: 'Tervero', email: '' },
   },
   // Job applications. The form on every job page posts to /api/apply, which emails the
-  // application (CV attached) to inbox through Brevo and sends the candidate a confirmation.
-  // Nothing is stored on the website. Needs BREVO_API_KEY in the Vercel env (same key as the
-  // newsletter). While enabled is false the form is hidden and the Apply button links to /contact.
+  // application (CV attached) to inbox through Resend and sends the candidate a confirmation.
+  // Nothing is stored on the website. Needs RESEND_API_KEY in the Vercel env. While enabled is
+  // false the form is hidden and the Apply button links to /contact.
   careers: {
     enabled: false,
     /** Address that receives applications, e.g. jobs@<domain>. */
