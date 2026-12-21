@@ -6,11 +6,6 @@ export const site = {
   city: 'Berlin',
   // TODO: public contact address, e.g. hello@<domain>. Leave empty to hide email links.
   contactEmail: '',
-  // TODO: address that receives job applications, e.g. jobs@<domain>. The "Apply" button on
-  // every job page opens the visitor's mail app with this address and the role in the subject.
-  // Falls back to contactEmail. While both are empty the button links to /contact, whose form
-  // is disabled, so candidates cannot apply: set at least one of them.
-  careersEmail: '',
   // Cal.com booking page for the 30-minute call, e.g. https://cal.com/tervero/30min.
   // When set, every "Book a 30-minute call" button opens it; when empty they go to /contact.
   bookingUrl: 'https://cal.com/tervero/30min',
@@ -35,6 +30,17 @@ export const site = {
     doiTemplates: { en: 0, zh: 0, de: 0 },
     /** Sender of the article emails; the address must be a verified sender in Brevo. */
     sender: { name: 'Tervero', email: '' },
+  },
+  // Job applications. The form on every job page posts to /api/apply, which emails the
+  // application (CV attached) to inbox through Brevo and sends the candidate a confirmation.
+  // Nothing is stored on the website. Needs BREVO_API_KEY in the Vercel env (same key as the
+  // newsletter). While enabled is false the form is hidden and the Apply button links to /contact.
+  careers: {
+    enabled: false,
+    /** Address that receives applications, e.g. jobs@<domain>. */
+    inbox: '',
+    /** Sender of the application and confirmation emails; must be a verified sender in Brevo. */
+    sender: { name: 'Tervero Careers', email: '' },
   },
   // false adds noindex to every page and disallows crawling in robots.txt.
   indexable: true,

@@ -18,11 +18,10 @@ const L = J.labels;
 const j = J.list.find((x) => x.slug === slug)!;
 const office = d.about.offices.items[j.office];
 const others = J.list.filter((x) => x.slug !== slug);
-// Apply by email, with the role and office in the subject so applications can be sorted.
-const applyEmail = site.careersEmail || site.contactEmail;
-const applyHref = applyEmail
-  ? `mailto:${applyEmail}?subject=${encodeURIComponent(`${L.subject}: ${j.t} (${office.city})`)}`
-  : href(locale, 'contact');
+const F = J.form;
+// With careers enabled the Apply button jumps to the form below; otherwise it falls back to /contact.
+const formOn = site.careers.enabled;
+const applyHref = formOn ? '#apply' : href(locale, 'contact');
 ---
 
 <Base
@@ -69,12 +68,49 @@ const applyHref = applyEmail
           </dl>
           <p>{L.applyText}</p>
           <a class="btn primary" href={applyHref}>{L.apply}</a>
-          {applyEmail && <p class="mail">{L.orEmail} <a href={applyHref}>{applyEmail}</a></p>}
           <a class="back" href={href(locale, 'careers')}>← {L.back}</a>
         </div>
       </aside>
     </div>
   </section>
+
+  {formOn && (
+    <section class="band apply-band" id="apply">
+      <div class="wrap">
+        <h2>{F.title}</h2>
+        <form
+          class="apply"
+          novalidate
+          data-max={3 * 1024 * 1024}
+          data-msg-done={F.done}
+          data-msg-invalid={F.invalid}
+          data-msg-too-big={F.tooBig}
+          data-msg-type={F.type}
+          data-msg-error={F.error}
+          data-msg-sending={F.sending}
+        >
+          <input type="hidden" name="job" value={slug} />
+          <input type="hidden" name="lang" value={locale} />
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="grid">
+            <div class="field"><label for="a-name">{F.name} *</label><input id="a-name" name="name" autocomplete="name" required maxlength="120" /></div>
+            <div class="field"><label for="a-email">{F.email} *</label><input id="a-email" name="email" type="email" autocomplete="email" required maxlength="254" /></div>
+            <div class="field"><label for="a-phone">{F.phone}</label><input id="a-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" /></div>
+            <div class="field"><label for="a-link">{F.link}</label><input id="a-link" name="link" type="url" inputmode="url" placeholder="https://" maxlength="300" /></div>
+          </div>
+          <div class="field">
+            <label for="a-cv">{F.cv} *</label>
+            <input id="a-cv" name="cv" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="a-cv-hint" />
+            <small id="a-cv-hint">{F.cvHint}</small>
+          </div>
+          <div class="field"><label for="a-msg">{F.message}</label><textarea id="a-msg" name="message" rows="5" maxlength="5000"></textarea></div>
+          <label class="agree"><input type="checkbox" name="consent" value="yes" required /><span>{F.consent} <a href={href(locale, 'privacy')}>{F.privacy}</a>{F.end}</span></label>
+          <button class="btn primary" type="submit">{F.submit}</button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  )}
 
   <section class="band paper">
     <div class="wrap">
@@ -87,6 +123,48 @@ const applyHref = applyEmail
     </div>
   </section>
 </Base>
+
+<script>
+  // Posts the application as multipart form data to /api/apply (see api/apply.ts).
+  const form = document.querySelector<HTMLFormElement>('form.apply');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const label = button.textContent ?? '';
+    const max = Number(form.dataset.max);
+    const say = (key: string, kind: 'ok' | 'error') => {
+      status.textContent = form.dataset[key] ?? '';
+      status.dataset.kind = kind;
+    };
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) return say('msgInvalid', 'error');
+      const cv = (form.elements.namedItem('cv') as HTMLInputElement).files?.[0];
+      if (!cv) return say('msgInvalid', 'error');
+      if (cv.size > max) return say('msgTooBig', 'error');
+      if (!/\.(pdf|docx?)$/i.test(cv.name)) return say('msgType', 'error');
+      button.disabled = true;
+      button.textContent = form.dataset.msgSending ?? label;
+      status.textContent = '';
+      try {
+        const res = await fetch('/api/apply', { method: 'POST', body: new FormData(form) });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok) {
+          say('msgDone', 'ok');
+          form.reset();
+        } else {
+          const map: Record<string, string> = { size: 'msgTooBig', type: 'msgType', invalid: 'msgInvalid' };
+          say(map[body.error] ?? 'msgError', 'error');
+        }
+      } catch {
+        say('msgError', 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>
 
 <style>
   .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; margin-bottom: 20px; color: #c3cedb; }
@@ -108,7 +186,6 @@ const applyHref = applyEmail
   .box dd { margin: 2px 0 0; color: var(--ink); font-weight: 500; }
   .box p { margin: 0; font-size: 15px; color: var(--text); }
   .box .btn { justify-content: center; }
-  .box .mail { font-size: 14px; color: var(--mute); overflow-wrap: anywhere; }
   .back { font-size: 14px; color: var(--mute); text-decoration: none; }
   .back:hover { color: var(--ink); }
   .others { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
@@ -117,9 +194,22 @@ const applyHref = applyEmail
   .others b { color: var(--ink); font-weight: 600; }
   .others small { grid-row: 2; color: var(--mute); font-size: 14px; margin-top: 4px; }
   .others span { grid-row: 1 / 3; grid-column: 2; color: var(--accent); }
+  .apply-band { border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+  .apply-band h2 { margin: 0 0 24px; }
+  .apply { max-width: 760px; }
+  .apply .grid { display: grid; gap: 0 20px; grid-template-columns: minmax(0, 1fr); }
+  .apply input[type='file'] { padding: 10px; }
+  .apply small { font-size: 13px; color: var(--mute); }
+  .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--text); margin: 4px 0 20px; }
+  .agree input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+  .status { margin: 12px 0 0; font-size: 15px; font-weight: 500; min-height: 1.4em; }
+  .status[data-kind='ok'] { color: #1c6b3a; }
+  .status[data-kind='error'] { color: #b42318; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   @media (min-width: 960px) {
     .jd { grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; }
     .jd aside { position: sticky; top: 100px; }
     .others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .apply .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
