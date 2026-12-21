@@ -2,6 +2,7 @@
 // Privacy policy (Datenschutzerklärung). DRAFT, not legally reviewed. German text is binding.
 // Keep in sync with what the site actually does: no cookies, cookieless Vercel Web Analytics,
 // Cal.com booking (when site.bookingUrl is set), Brevo newsletter (when site.newsletter.enabled),
+// job applications via Resend (when site.careers.enabled),
 // self-hosted fonts.
 import Base from '../../layouts/Base.astro';
 import { t, localePaths, type Locale } from '../../i18n';
@@ -12,7 +13,7 @@ const locale = Astro.params.lang as Locale;
 const d = t(locale);
 // Section numbers shift with the optional sections.
 let n = 4;
-const num = { booking: site.bookingUrl ? ++n : 0, newsletter: site.newsletter.enabled ? ++n : 0, rights: ++n };
+const num = { booking: site.bookingUrl ? ++n : 0, newsletter: site.newsletter.enabled ? ++n : 0, careers: site.careers.enabled ? ++n : 0, rights: ++n };
 ---
 
 <Base locale={locale} title={d.legal.privacy}>
@@ -49,6 +50,12 @@ const num = { booking: site.bookingUrl ? ++n : 0, newsletter: site.newsletter.en
           <h2>{num.newsletter}. Newsletter</h2>
           <p>Sie können unsere Blogartikel per E-Mail abonnieren. Dafür verarbeiten wir Ihre E-Mail-Adresse und die gewählte Sprache. Wir nutzen das Double-Opt-in-Verfahren: Nach der Anmeldung erhalten Sie eine E-Mail mit einem Bestätigungslink, und erst nach dem Klick darauf werden Sie in den Verteiler aufgenommen. Zum Nachweis Ihrer Einwilligung werden Zeitpunkt und IP-Adresse von Anmeldung und Bestätigung gespeichert. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 7 Abs. 2 Nr. 2 UWG).</p>
           <p>Für den Versand nutzen wir Brevo der Sendinblue SAS, 106 boulevard Haussmann, 75008 Paris, Frankreich, als Auftragsverarbeiter; die Daten werden in der EU gespeichert. Mit Ihrer Einwilligung werten wir aus, ob ein Newsletter geöffnet und welche Links angeklickt wurden, um die Inhalte zu verbessern. Sie können den Newsletter jederzeit über den Abmeldelink in jeder E-Mail abbestellen; damit widerrufen Sie auch Ihre Einwilligung. Ihre Adresse wird dann aus dem Verteiler entfernt und nur so lange gesperrt gespeichert, wie es zum Nachweis der früheren Einwilligung erforderlich ist.</p>
+        </>
+      )}
+      {site.careers.enabled && (
+        <>
+          <h2>{num.careers}. Bewerbungen</h2>
+          <p>Wenn Sie sich über das Formular auf einer Stellenseite bewerben, verarbeiten wir Ihre Angaben (Name, E-Mail-Adresse, optional Telefonnummer, Link und Nachricht) und Ihren Lebenslauf, um über Ihre Bewerbung zu entscheiden (Art. 6 Abs. 1 lit. b DSGVO). Die Bewerbung wird über den E-Mail-Dienst Resend (Resend, Inc., USA) als Auftragsverarbeiter per E-Mail an unser Bewerbungspostfach übermittelt, und Sie erhalten eine Eingangsbestätigung; auf der Website selbst wird nichts gespeichert. Die Übermittlung in die USA stützt sich auf Standardvertragsklauseln bzw. das EU-US Data Privacy Framework. Wir löschen Ihre Unterlagen sechs Monate nach Abschluss des Bewerbungsverfahrens, soweit Sie nicht in eine längere Aufbewahrung eingewilligt haben oder wir Sie einstellen.</p>
         </>
       )}
       <h2>{num.rights}. Ihre Rechte</h2>
