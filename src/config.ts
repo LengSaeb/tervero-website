@@ -6,6 +6,11 @@ export const site = {
   city: 'Berlin',
   // TODO: public contact address, e.g. hello@<domain>. Leave empty to hide email links.
   contactEmail: '',
+  // TODO: address that receives job applications, e.g. jobs@<domain>. The "Apply" button on
+  // every job page opens the visitor's mail app with this address and the role in the subject.
+  // Falls back to contactEmail. While both are empty the button links to /contact, whose form
+  // is disabled, so candidates cannot apply: set at least one of them.
+  careersEmail: '',
   // Cal.com booking page for the 30-minute call, e.g. https://cal.com/tervero/30min.
   // When set, every "Book a 30-minute call" button opens it; when empty they go to /contact.
   bookingUrl: 'https://cal.com/tervero/30min',

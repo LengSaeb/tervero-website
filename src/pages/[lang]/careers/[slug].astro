@@ -3,6 +3,7 @@
 import Base from '../../../layouts/Base.astro';
 import { breadcrumbs, jobGraph } from '../../../seo';
 import { t, href, locales, type Locale } from '../../../i18n';
+import { site } from '../../../config';
 
 export function getStaticPaths() {
   return locales.flatMap((lang) => t(lang).careers.jobs.list.map((j) => ({ params: { lang, slug: j.slug } })));
@@ -17,6 +18,11 @@ const L = J.labels;
 const j = J.list.find((x) => x.slug === slug)!;
 const office = d.about.offices.items[j.office];
 const others = J.list.filter((x) => x.slug !== slug);
+// Apply by email, with the role and office in the subject so applications can be sorted.
+const applyEmail = site.careersEmail || site.contactEmail;
+const applyHref = applyEmail
+  ? `mailto:${applyEmail}?subject=${encodeURIComponent(`${L.subject}: ${j.t} (${office.city})`)}`
+  : href(locale, 'contact');
 ---
 
 <Base
@@ -62,7 +68,8 @@ const others = J.list.filter((x) => x.slug !== slug);
             <div><dt>{L.languages}</dt><dd>{j.langs}</dd></div>
           </dl>
           <p>{L.applyText}</p>
-          <a class="btn primary" href={href(locale, 'contact')}>{L.apply}</a>
+          <a class="btn primary" href={applyHref}>{L.apply}</a>
+          {applyEmail && <p class="mail">{L.orEmail} <a href={applyHref}>{applyEmail}</a></p>}
           <a class="back" href={href(locale, 'careers')}>← {L.back}</a>
         </div>
       </aside>
@@ -101,6 +108,7 @@ const others = J.list.filter((x) => x.slug !== slug);
   .box dd { margin: 2px 0 0; color: var(--ink); font-weight: 500; }
   .box p { margin: 0; font-size: 15px; color: var(--text); }
   .box .btn { justify-content: center; }
+  .box .mail { font-size: 14px; color: var(--mute); overflow-wrap: anywhere; }
   .back { font-size: 14px; color: var(--mute); text-decoration: none; }
   .back:hover { color: var(--ink); }
   .others { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }

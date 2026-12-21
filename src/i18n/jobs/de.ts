@@ -11,6 +11,8 @@ const jobs: Jobs = {
     niceToHave: 'Von Vorteil',
     offer: 'Was wir bieten',
     apply: 'Jetzt bewerben',
+    subject: 'Bewerbung',
+    orEmail: 'Oder per E-Mail an',
     applyText: 'Senden Sie uns Ihren Lebenslauf und ein paar Sätze, warum Sie zu dieser Stelle passen. Wir antworten innerhalb von zwei Wochen.',
     back: 'Alle Stellen',
     details: 'Details ansehen',

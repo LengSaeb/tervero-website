@@ -11,6 +11,8 @@ const jobs: Jobs = {
     niceToHave: '加分项',
     offer: '我们提供',
     apply: '申请这个岗位',
+    subject: '应聘',
+    orEmail: '也可以直接发邮件到',
     applyText: '请发送简历和一段简短的自我介绍，说明你为什么适合这个岗位。我们会在两周内回复。',
     back: '全部岗位',
     details: '查看详情',

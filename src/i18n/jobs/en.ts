@@ -12,6 +12,8 @@ const jobs = {
     niceToHave: 'Nice to have',
     offer: 'What we offer',
     apply: 'Apply for this role',
+    subject: 'Application',
+    orEmail: 'Or email us at',
     applyText: 'Send us your CV and a short note on why you are a good fit for this role. We reply within two weeks.',
     back: 'All positions',
     details: 'View details',
