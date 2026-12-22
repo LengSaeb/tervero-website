@@ -2,13 +2,14 @@
 title: "Verkauf an Verbraucher in Deutschland: Welche steuerlichen Registrierungen Händler brauchen"
 description: "Wer in Deutschland ein Geschäft oder einen Onlineshop für Verbraucher eröffnet, braucht mehrere Registrierungen: Gewerbeanzeige, steuerliche Erfassung beim Finanzamt, USt-IdNr., gegebenenfalls den One-Stop-Shop und die Regeln für elektronische Kassen. Was wann wo gilt, auch für Unternehmen mit Sitz im Ausland."
 date: 2026-12-15
+updated: 2026-12-22
 service: retail
 summary:
   - "Ein Geschäft oder eine Zweigniederlassung in Deutschland ist bei Betriebsbeginn beim Gewerbeamt anzuzeigen. Das Gewerbeamt übermittelt die Daten an das Finanzamt."
   - "Innerhalb eines Monats nach Betriebseröffnung ist der Fragebogen zur steuerlichen Erfassung elektronisch über ELSTER zu übermitteln. Unternehmen ohne Sitz in Deutschland registrieren sich bei einem zentral zuständigen Finanzamt für ihr Land."
   - "Die USt-IdNr. wird im selben Fragebogen beantragt und vom Bundeszentralamt für Steuern (BZSt) erteilt, sobald das Finanzamt das Unternehmen erfasst hat."
   - "Online-Verkäufe an Verbraucher in anderen EU-Staaten über 10.000 Euro im Jahr werden im Land des Kunden besteuert. Über den One-Stop-Shop beim BZSt werden sie in einer Quartalserklärung gemeldet."
-  - "Elektronische Kassen brauchen eine zertifizierte technische Sicherheitseinrichtung (TSE), müssen Belege ausgeben und sind binnen eines Monats dem Finanzamt mitzuteilen. Eine allgemeine Kassenpflicht ab 2028 liegt dem Parlament vor."
+  - "Elektronische Kassen brauchen eine zertifizierte technische Sicherheitseinrichtung (TSE), müssen Belege ausgeben und sind binnen eines Monats dem Finanzamt mitzuteilen. Ab 2028 gilt eine allgemeine Kassenpflicht."
 sources:
   - title: "Gewerbeordnung (GewO), § 14: Anzeigepflicht"
     url: https://www.gesetze-im-internet.de/gewo/__14.html
@@ -26,6 +27,8 @@ sources:
     url: https://www.finanzamt.nrw.de/node/1790
   - title: "DIHK: Bundesregierung beschließt Gesetzentwurf zu Registrierkassen (26. Oktober 2026)"
     url: https://www.dihk.de/de/newsroom/bundesregierung-beschliesst-gesetzentwurf-zu-registrierkassen-2-kassengesetz--189004
+  - title: "Finanzbehörde Hamburg: Neue Kassenregeln (21. Dezember 2026)"
+    url: https://www.hamburg.de/politik-und-verwaltung/behoerden/finanzbehoerde/aktuelles/neue-kassenregeln-1262208
 ---
 
 Dieser Überblick richtet sich an Unternehmen, die in Deutschland Waren an Verbraucher verkaufen, im eigenen Geschäft, im Onlineshop oder in beidem. Er behandelt zwei Konstellationen: eine deutsche Gesellschaft oder Zweigniederlassung und ein Unternehmen mit Sitz im Ausland, das direkt nach Deutschland verkauft. Die Gründung selbst (GmbH, UG oder Zweigniederlassung) ist ein eigenes Thema.
@@ -70,7 +73,7 @@ Eine allgemeine Kassenpflicht gibt es in Deutschland derzeit nicht. Wer eine ele
 - **Belegausgabe.** Für jeden Geschäftsvorfall ist ein Beleg auszugeben. Beim Verkauf von Waren an eine Vielzahl nicht bekannter Personen kann das Finanzamt auf Antrag befreien.
 - **Mitteilung.** Seit dem 1. Januar 2025 sind Kassen dem Finanzamt elektronisch über ELSTER oder zertifizierte Software mitzuteilen. Vor dem 1. Juli 2025 angeschaffte Systeme waren bis zum 31. Juli 2025 zu melden; Neuanschaffungen und Außerbetriebnahmen binnen eines Monats. Meldungen per E-Mail oder auf Papier sind unwirksam.
 
-**Was kommt.** Am 23. September 2026 hat das Bundeskabinett den Entwurf eines Zweiten Kassengesetzes beschlossen. Danach müssten ab dem 1. Januar 2028 Unternehmen mit mehr als 100.000 Euro Jahresumsatz eine elektronische Kasse verwenden, sofern ihr Barumsatz nicht unter 12.000 Euro liegt; die Belegausgabepflicht auf Papier würde durch eine Pflicht zur elektronischen Bereitstellung ersetzt. Die abschließenden Beschlüsse in Bundestag und Bundesrat sind für den 18. Dezember 2026 geplant. Wir aktualisieren diesen Artikel, sobald das Gesetz beschlossen ist.
+**Was kommt.** Der Bundesrat hat dem Zweiten Kassengesetz am 18. Dezember 2026 zugestimmt. Ab dem 1. Januar 2028 müssen Steuerpflichtige mit Gewinneinkünften eine elektronische Kasse verwenden, wenn ihr Gesamtumsatz 100.000 Euro und ihr Barumsatz 12.000 Euro im Jahr übersteigt. Wer beide Grenzen bereits 2026 überschreitet, ist ab dem 1. Januar 2028 betroffen; bei erstmaliger Überschreitung in einem späteren Jahr beginnt die Pflicht am 1. Juli des Folgejahres. Belege sollen grundsätzlich digital ausgegeben werden, Papierbelege bleiben möglich. Auch ein Wechsel der TSE ist binnen eines Monats mitzuteilen. Strengere Regeln gegen Manipulation und erweiterte Prüfungsbefugnisse gelten bereits ab dem 1. Januar 2027.
 
 ## 6. Empfang von E-Rechnungen
 

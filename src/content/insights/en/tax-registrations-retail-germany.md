@@ -2,13 +2,14 @@
 title: "Selling to consumers in Germany: the tax registrations a retailer needs"
 description: "Opening a store or an online shop for consumers in Germany means several registrations: trade notice, tax registration with the tax office, VAT ID, possibly the EU One-Stop-Shop, and rules for electronic cash registers. What applies, when and where, including for companies based outside Germany."
 date: 2026-12-15
+updated: 2026-12-22
 service: retail
 summary:
   - "A store or branch in Germany needs a trade notice (Gewerbeanzeige) when business starts. The trade office passes the data on to the tax office."
   - "Within one month of starting, the business must send the tax registration questionnaire to the tax office electronically via ELSTER. Companies without a seat in Germany register with a central tax office for their country."
   - "The VAT ID is requested in the same questionnaire and issued by the Federal Central Tax Office (BZSt) once the tax office has registered the business."
   - "Online sales to consumers in other EU countries above €10,000 a year are taxed in the customer's country. The One-Stop-Shop at the BZSt lets you declare them in one quarterly return."
-  - "Electronic cash registers need a certified security device (TSE), must issue receipts and must be reported to the tax office within one month. A general cash register obligation from 2028 is before parliament."
+  - "Electronic cash registers need a certified security device (TSE), must issue receipts and must be reported to the tax office within one month. A general cash register obligation applies from 2028."
 sources:
   - title: "Trade Regulation Act (GewO), § 14: trade notice"
     url: https://www.gesetze-im-internet.de/gewo/__14.html
@@ -26,6 +27,8 @@ sources:
     url: https://www.finanzamt.nrw.de/node/1790
   - title: "DIHK: Federal government adopts draft Second Cash Register Act (26 October 2026)"
     url: https://www.dihk.de/de/newsroom/bundesregierung-beschliesst-gesetzentwurf-zu-registrierkassen-2-kassengesetz--189004
+  - title: "Hamburg Ministry of Finance: new cash register rules (21 December 2026)"
+    url: https://www.hamburg.de/politik-und-verwaltung/behoerden/finanzbehoerde/aktuelles/neue-kassenregeln-1262208
 ---
 
 This overview is for companies that sell goods to consumers in Germany, through their own stores, an online shop or both. It covers two set-ups: a German company or branch, and a company based abroad that sells into Germany directly. Company formation itself (GmbH, UG or branch) is a separate topic.
@@ -70,7 +73,7 @@ There is currently no general obligation in Germany to use a cash register. If y
 - **Receipts.** A receipt must be issued for every transaction. For sales of goods to many unknown customers, the tax office can grant an exemption on request.
 - **Notification.** Since 1 January 2025, cash registers must be reported to the tax office electronically through ELSTER or certified software. Systems acquired before 1 July 2025 had to be reported by 31 July 2025. New and decommissioned systems must be reported within one month. Email or paper notices do not count.
 
-**What is coming.** On 23 September 2026 the federal cabinet adopted the draft Second Cash Register Act. From 1 January 2028, businesses with more than €100,000 annual turnover would have to use an electronic cash register unless their cash turnover is below €12,000, and the paper receipt obligation would be replaced by an obligation to provide electronic receipts. The final votes in the Bundestag and Bundesrat are planned for 18 December 2026. We will update this article once the law is passed.
+**What is coming.** The Bundesrat approved the Second Cash Register Act on 18 December 2026. From 1 January 2028, businesses with business income must use an electronic cash register if their annual total turnover exceeds €100,000 and their annual cash turnover exceeds €12,000. Businesses that exceed both thresholds in 2026 are covered from 1 January 2028; a first crossing in a later year triggers the obligation on 1 July of the following year. Receipts are to be issued digitally as a rule, though paper receipts remain possible. A change of security device must also be reported within one month. Stricter rules against manipulation and broader audit powers for the tax authorities apply from 1 January 2027.
 
 ## 6. Receiving e-invoices
 
