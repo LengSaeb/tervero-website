@@ -2,7 +2,7 @@
 // Privacy policy (Datenschutzerklärung). DRAFT, not legally reviewed. German text is binding.
 // Keep in sync with what the site actually does: no cookies, cookieless Vercel Web Analytics,
 // Cal.com booking (when site.bookingUrl is set), Brevo newsletter (when site.newsletter.enabled),
-// job applications via Resend (when site.careers.enabled),
+// job applications and contact form via Resend (site.careers / site.contactForm),
 // self-hosted fonts.
 import Base from '../../layouts/Base.astro';
 import { t, localePaths, type Locale } from '../../i18n';
@@ -38,7 +38,7 @@ const num = { booking: site.bookingUrl ? ++n : 0, newsletter: site.newsletter.en
         <p>Nur wenn Sie im Cookie-Hinweis auf „Akzeptieren“ klicken, nutzen wir zusätzlich Google Analytics 4 der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google Analytics setzt Cookies (z. B. „_ga“, Speicherdauer bis zu 2 Jahre) und verarbeitet Nutzungsdaten wie aufgerufene Seiten, Verweildauer, ungefähren Standort, Gerät und Browser; IP-Adressen werden von Google Analytics 4 nicht gespeichert. Daten können an Google LLC in die USA übermittelt werden; die Übermittlung stützt sich auf das EU-US Data Privacy Framework. Werbefunktionen sind deaktiviert. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ im Seitenfuß widerrufen.</p>
       )}
       <h2>4. Kontaktaufnahme</h2>
-      <p>Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. b und f DSGVO) und löschen sie, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+      <p>Wenn Sie uns per E-Mail{site.contactForm.enabled ? ' oder über das Kontaktformular' : ''} kontaktieren, verarbeiten wir Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. b und f DSGVO) und löschen sie, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.{site.contactForm.enabled && ' Nachrichten aus dem Kontaktformular werden über den E-Mail-Dienst Resend (Resend, Inc., USA) als Auftragsverarbeiter an unser Postfach übermittelt; die Übermittlung in die USA stützt sich auf Standardvertragsklauseln bzw. das EU-US Data Privacy Framework.'}</p>
       {site.bookingUrl && (
         <>
           <h2>{num.booking}. Terminbuchung</h2>

@@ -6,6 +6,7 @@ import { site, locales, type Locale } from '../src/config.js'; // .js: Vercel co
 import en from '../src/i18n/jobs/en.js';
 import zh from '../src/i18n/jobs/zh.js';
 import de from '../src/i18n/jobs/de.js';
+import { send, json, esc } from './_mail.js';
 
 const jobsByLang = { en, zh, de } as const;
 const offices = ['Berlin', 'Munich', 'Nanjing'];
@@ -14,28 +15,15 @@ const MAX_CV = 3 * 1024 * 1024;
 const CV_TYPES: Record<string, string> = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const json = (status: number, body: object) =>
-  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const field = (data: FormData, key: string, max: number) => {
   const v = data.get(key);
   return typeof v === 'string' ? v.trim().slice(0, max) : '';
 };
 
-async function send(key: string, payload: object): Promise<boolean> {
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) console.error('Resend send failed', res.status, await res.text());
-  return res.ok;
-}
-
 export async function POST(request: Request): Promise<Response> {
   const c = site.careers;
   const key = process.env.RESEND_API_KEY;
-  if (!c.enabled || !c.inbox || !c.sender.email || !key) return json(503, { ok: false, error: 'unavailable' });
+  if (!c.enabled || !c.inbox || !site.mailFrom.email || !key) return json(503, { ok: false, error: 'unavailable' });
 
   let data: FormData;
   try {
@@ -81,7 +69,7 @@ export async function POST(request: Request): Promise<Response> {
       .join('')}</table>` + (message ? `<p style="font-family:sans-serif;font-size:14px;white-space:pre-wrap">${esc(message)}</p>` : '');
   const safeName = name.replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/\s+/g, '_') || 'candidate';
 
-  const from = `${c.sender.name} <${c.sender.email}>`;
+  const from = `${site.mailFrom.name} Careers <${site.mailFrom.email}>`;
   const sent = await send(key, {
     from,
     to: [c.inbox],

@@ -31,16 +31,23 @@ export const site = {
     /** Sender of the article emails; the address must be a verified sender in Brevo. */
     sender: { name: 'Tervero', email: '' },
   },
-  // Job applications. The form on every job page posts to /api/apply, which emails the
-  // application (CV attached) to inbox through Resend and sends the candidate a confirmation.
-  // Nothing is stored on the website. Needs RESEND_API_KEY in the Vercel env. While enabled is
-  // false the form is hidden and the Apply button links to /contact.
+  // Site forms send email through Resend (RESEND_API_KEY in the Vercel env). Nothing is stored
+  // on the website. mailFrom is the sender of every form email; its domain must be verified in Resend.
+  mailFrom: { name: 'Tervero', email: '' },
+  // Job applications: the form on every job page posts to /api/apply, which emails the application
+  // (CV attached) to inbox and sends the candidate a confirmation. While enabled is false the form
+  // is hidden and the Apply button links to /contact.
   careers: {
     enabled: false,
     /** Address that receives applications, e.g. jobs@<domain>. */
     inbox: '',
-    /** Sender of the application and confirmation emails; its domain must be verified in Resend. */
-    sender: { name: 'Tervero Careers', email: '' },
+  },
+  // Contact form on /contact: posts to /api/contact, which emails the enquiry to inbox. While
+  // enabled is false the form is shown disabled with a notice (contact.pending).
+  contactForm: {
+    enabled: false,
+    /** Address that receives enquiries, e.g. hello@<domain>. */
+    inbox: '',
   },
   // false adds noindex to every page and disallows crawling in robots.txt.
   indexable: true,
