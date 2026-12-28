@@ -8,7 +8,7 @@ export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
 const d = t(locale);
 const c = d.contact;
-const live = site.contactEmail !== '';
+const live = site.contactForm.enabled && site.contactForm.inbox !== '';
 ---
 
 <Base locale={locale} schema={[breadcrumbs(locale, Astro.site, [[c.title, href(locale, 'contact')]])]} title={d.meta.titles.contact} description={c.lead}>
@@ -33,7 +33,9 @@ const live = site.contactEmail !== '';
       </div>
       <div>
         {!live && <p class="notice">{c.pending}</p>}
-        <form id="contact-form" data-email={site.contactEmail} aria-disabled={live ? undefined : 'true'}>
+        <form id="contact-form" novalidate aria-disabled={live ? undefined : 'true'} data-msg-done={c.done} data-msg-invalid={c.invalid} data-msg-error={c.error} data-msg-sending={c.sending}>
+          <input type="hidden" name="lang" value={locale} />
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
           <fieldset disabled={!live} style="border:0;padding:0;margin:0">
             <div class="field"><label for="f-name">{c.name}</label><input id="f-name" name="name" autocomplete="name" required /></div>
             <div class="field"><label for="f-company">{c.company}</label><input id="f-company" name="company" autocomplete="organization" /></div>
@@ -43,6 +45,7 @@ const live = site.contactEmail !== '';
             <div class="field"><label for="f-message">{c.message}</label><textarea id="f-message" name="message" rows="5"></textarea></div>
             <button class="btn primary" type="submit">{c.send}</button>
           </fieldset>
+          <p class="status" role="status" aria-live="polite"></p>
           <p class="small" style="margin-top:12px"><a href={href(locale, 'privacy')}>{c.privacy}</a></p>
         </form>
       </div>
@@ -51,15 +54,46 @@ const live = site.contactEmail !== '';
 </Base>
 
 <script>
-  // Until a form backend exists, submitting opens the visitor's mail app with the
-  // details pre-filled. Nothing is sent to a server from this page.
+  // Posts the enquiry as JSON to /api/contact (see api/contact.ts), which emails it to our inbox.
   const form = document.querySelector<HTMLFormElement>('#contact-form');
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const to = form.dataset.email;
-    if (!to) return;
-    const data = new FormData(form);
-    const body = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join('\n');
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`;
-  });
+  if (form && form.getAttribute('aria-disabled') !== 'true') {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const label = button.textContent ?? '';
+    const say = (key: string, kind: 'ok' | 'error') => {
+      status.textContent = form.dataset[key] ?? '';
+      status.dataset.kind = kind;
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) return say('msgInvalid', 'error');
+      button.disabled = true;
+      button.textContent = form.dataset.msgSending ?? label;
+      status.textContent = '';
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok) {
+          say('msgDone', 'ok');
+          form.reset();
+        } else say(body.error === 'invalid' ? 'msgInvalid' : 'msgError', 'error');
+      } catch {
+        say('msgError', 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
 </script>
+
+<style>
+  .status { margin: 12px 0 0; font-size: 15px; font-weight: 500; min-height: 1.4em; }
+  .status[data-kind='ok'] { color: #1c6b3a; }
+  .status[data-kind='error'] { color: #b42318; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+</style>
